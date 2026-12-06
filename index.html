@@ -137,6 +137,7 @@ El reconocimiento de voz a veces entiende mal: si algo no tiene sentido, adivin�
 const PROXY='https://tomy.elmandamas2012.workers.dev';/* URL del intermediario de Cloudflare; si está, no se pide clave */
 const MODELS=['gemini-3.5-flash-lite','gemini-flash-latest','gemini-3.6-flash'];let mIdx=0;/* primero el más rápido */
 async function think(contents,onText,signal){
+ mIdx=0;/* cada vez arranca por el más rápido */
  for(;mIdx<MODELS.length;mIdx++){
   const url=PROXY?PROXY+'?model='+MODELS[mIdx]:`https://generativelanguage.googleapis.com/v1beta/models/${MODELS[mIdx]}:streamGenerateContent?alt=sse`;
   const ac=new AbortController(),onAb=()=>ac.abort();if(signal){if(signal.aborted)ac.abort();else signal.addEventListener('abort',onAb,{once:true})}
@@ -147,6 +148,7 @@ async function think(contents,onText,signal){
   clearTimeout(tm);
   if(res.status===404||(res.status===400&&mIdx<MODELS.length-1&&!(await res.clone().text()).includes('API key')))continue;
   if(res.status===400||res.status===401||res.status===403){const t=await res.text();throw{code:'key',msg:t}}
+  if((res.status===429||res.status>=500)&&mIdx<MODELS.length-1)continue;/* modelo saturado: probar el siguiente */
   if(res.status===429)throw{code:'rate'};
   if(!res.ok)throw{code:'http',msg:res.status};
   const rd=res.body.getReader(),dec=new TextDecoder();let buf='',full='';
