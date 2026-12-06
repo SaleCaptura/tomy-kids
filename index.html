@@ -48,8 +48,9 @@ input:focus,select:focus{outline:none;border-color:var(--or)}
 .art .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.art .chip{text-decoration:none;font:700 15px 'Plus Jakarta Sans',sans-serif}
 .art .spin{width:54px;height:54px;border-radius:50%;border:6px solid rgba(255,255,255,.2);border-top-color:var(--or2);animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .msg img{display:block;max-width:100%;border-radius:12px;margin-top:6px}
-.say{display:flex;gap:8px;margin-top:10px}.say input{flex:1;padding:12px 14px}.say button{border:0;border-radius:16px;padding:0 18px;font:700 16px Outfit;color:#fff;background:linear-gradient(135deg,var(--or),var(--or2));cursor:pointer}
+.say{display:flex;flex-direction:column;gap:8px;margin-top:10px}.say textarea{width:100%;font:500 21px/1.4 'Plus Jakarta Sans',sans-serif;padding:14px 16px;border-radius:18px;border:2px solid #f1dcc6;background:#fffdf9;resize:none;min-height:110px;max-height:40vh}.say textarea:focus{outline:none;border-color:var(--or)}.say button{border:0;border-radius:18px;padding:14px 18px;font-size:19px!important;font:700 16px Outfit;color:#fff;background:linear-gradient(135deg,var(--or),var(--or2));cursor:pointer}
 .prefs label{display:flex;align-items:center;gap:10px;font-weight:600;margin:8px 0}.prefs input[type=checkbox]{width:22px;height:22px;accent-color:var(--or)}
+body.typing .cap,body.typing .state,body.typing .art{backdrop-filter:none!important}body.typing .film{transition:none}
 body.notext .cap,body.notext #logPanel{display:none}body.nomic #toggle,body.nomic #muteBtn{display:none!important}body.notype #sayBox{display:none}
 .note{background:#fff4d6;border-radius:16px;padding:10px 14px;font-size:14px}
 </style></head><body>
@@ -81,7 +82,7 @@ body.notext .cap,body.notext #logPanel{display:none}body.nomic #toggle,body.nomi
    <button class="big" id="toggle">Empezar charla</button>
    <button class="big" id="cutBtn" style="display:none;margin-top:10px;background:#ff7a1a;color:#fff;font-size:1.15rem">✋ Pará, Tomy · te quiero hablar</button>
    <button class="big" id="muteBtn" style="display:none;margin-top:10px;background:#fff;color:var(--ink);box-shadow:0 2px 12px rgba(120,60,10,.12)">🎤 Silenciar micrófono</button>
-   <form class="say" id="sayBox" autocomplete="off"><input id="sayIn" placeholder="Escribile a Tomy…" enterkeyhint="send"><button>Enviar</button></form>
+   <form class="say" id="sayBox" autocomplete="off"><textarea id="sayIn" rows="3" placeholder="Escribile a Tomy…" enterkeyhint="send" autocapitalize="sentences"></textarea><button>Enviar</button></form>
    <div class="note" id="note">Hablá tranquilo. Cuando terminás de hablar, Tomy te contesta solo. Si querés cortarlo mientras habla, tocalo o tocá el botón naranja.</div>
    <div class="panel"><b>Juguemos con Tomy</b><p class="small" style="margin:4px 0 10px">Decíselo con la voz o tocá uno:</p>
     <div class="games" id="games"></div></div>
@@ -208,7 +209,7 @@ const ad=new Uint8Array(256);
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const BARGE=!IOS;/* en iPhone el micrófono abierto apaga el parlante: ahí se corta tocando */
-function bargeStart(){if(!BARGE||!running||micMuted||listening||!rec||!(talking||phase==='speak'))return;heardFinal='';lastInterim='';try{rec.start()}catch(e){}}
+function bargeStart(){if(!BARGE||!running||micMuted||typing||listening||!rec||!(talking||phase==='speak'))return;heardFinal='';lastInterim='';try{rec.start()}catch(e){}}
 function isBarge(said){const mine=new Set(norm(tomySaid).split(/[^a-z0-9ñ]+/));const w=norm(said).split(/[^a-z0-9ñ]+/).filter(x=>x.length>2);if(/\b(para|basta|espera|stop|callate|pera)\b.{0,12}\btomy\b|\btomy\b.{0,6}\b(para|basta|espera)\b/.test(norm(said)))return true;return w.filter(x=>!mine.has(x)).length>=2}
 /* cortar a Tomy al instante y pasar a escuchar */
 function cutIn(keep){if(!running)return;shutUp();try{ctl&&ctl.abort()}catch(e){}byeNow=false;setMood('idle');
@@ -222,13 +223,13 @@ function makeRec(){rec=new SR();rec.lang='es-AR';rec.continuous=true;rec.interim
   heardT=setTimeout(endTurn,(interim?1700:1300)+(MOBILE?200:0))};/* los chicos hacen pausas: esperar bastante antes de contestar */
  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){stopAll();note('Chrome no me dejó usar el micrófono. Tocá el candadito de la barra de direcciones, permití el micrófono y volvé a empezar.')}
   else if(e.error==='network')note('El reconocimiento de voz necesita internet.')};
- rec.onend=()=>{listening=false;if(micMuted){paint();return}if(lastInterim){heardFinal+=' '+lastInterim;lastInterim=''}/* iPhone corta solo: no perder lo que dijo */paint();if(running&&phase==='listen')setTimeout(()=>{if(running&&phase==='listen')try{rec.start()}catch(e){}},150);else if(BARGE&&running&&talking)setTimeout(bargeStart,150)}}
+ rec.onend=()=>{listening=false;if(micMuted||typing){paint();return}if(lastInterim){heardFinal+=' '+lastInterim;lastInterim=''}/* iPhone corta solo: no perder lo que dijo */paint();if(running&&phase==='listen')setTimeout(()=>{if(running&&phase==='listen')try{rec.start()}catch(e){}},150);else if(BARGE&&running&&talking)setTimeout(bargeStart,150)}}
 let micMuted=false;
 function setMute(m){micMuted=m;const b=$('#muteBtn');b.textContent=m?'🔇 Micrófono apagado · tocá para hablar':'🎤 Silenciar micrófono';b.style.background=m?'#ffe3d6':'#fff';
  if(m){clearTimeout(heardT);clearTimeout(silenceT);try{rec&&rec.abort()}catch(e){}listening=false;$('#heard').textContent='';paint();note('Micrófono apagado. Tomy te espera: tocá el botón cuando quieras seguir.')}
  else{note('Te escucho.');if(running&&phase!=='think'&&phase!=='speak')listen()}}
-function listen(){if(!running)return;phase='listen';if(micMuted){paint();return}heardFinal='';lastInterim='';$('#heard').textContent='';try{rec.start()}catch(e){}paint();armSilence()}
-function armSilence(){clearTimeout(silenceT);silenceT=setTimeout(()=>{if(running&&phase==='listen'&&!$('#heard').textContent){if(quietCount<2){quietCount++;turn(null)}else{note('Tomy te espera. Cuando quieras, hablale.')}}},22000)}
+function listen(){if(!running)return;phase='listen';if(micMuted||typing){paint();return}heardFinal='';lastInterim='';$('#heard').textContent='';try{rec.start()}catch(e){}paint();armSilence()}
+function armSilence(){clearTimeout(silenceT);silenceT=setTimeout(()=>{if(running&&phase==='listen'&&!typing&&!$('#heard').textContent){if(quietCount<2){quietCount++;turn(null)}else{note('Tomy te espera. Cuando quieras, hablale.')}}},22000)}
 function endTurn(){const t=$('#heard').textContent.trim();if(!t||phase!=='listen')return;quietCount=0;turn(t)}
 function onSpeechDone(){if(!running||artBusy)return;if(byeNow){byeNow=false;stopAll();return}setMood('idle');listen()}
 
@@ -298,8 +299,14 @@ async function playVideo(titulo,sc,imgs,bufs){const a=artOpen('<canvas width="12
  if(!stopV)await run(imgs.find(Boolean),'¡Fin!',1500,true,null);
  if(recd&&recd.state!=='inactive'){recd.onstop=()=>{if(!chunks.length)return;const u=URL.createObjectURL(new Blob(chunks,{type:mime.split(';')[0]}));const row=$('#vidRow');if(row){const l=document.createElement('a');l.className='chip';l.href=u;l.download='video-de-tomy.'+(mime.includes('mp4')?'mp4':'webm');l.textContent='⬇ Guardar video';row.prepend(l)}};recd.stop()}
  if(!stopV){const row=$('#vidRow');if(row){const r2=document.createElement('button');r2.className='chip';r2.textContent='▶ Ver de nuevo';r2.onclick=()=>playVideo(titulo,sc,imgs,bufs);row.prepend(r2)}log('bot','🎬 Video de Tomy: '+titulo)}}
-/* escribirle a Tomy */
-$('#sayBox').addEventListener('submit',e=>{e.preventDefault();const t=$('#sayIn').value.trim();if(!t)return;$('#sayIn').value='';ensureAudio();unlockVoice();if(talking||phase==='think'){shutUp();try{ctl&&ctl.abort()}catch(x){}}clearTimeout(heardT);quietCount=0;turn(t)});
+/* escribirle a Tomy: mientras escribe, sin micrófono ni video para que no se trabe */
+let typing=false,typeT=0;
+function typeOn(){clearTimeout(typeT);if(typing)return;typing=true;document.body.classList.add('typing');clearTimeout(heardT);clearTimeout(silenceT);try{rec&&rec.abort()}catch(e){}listening=false;const v=$('#clip');try{v&&v.pause()}catch(e){}paint()}
+function typeOff(){clearTimeout(typeT);typeT=setTimeout(()=>{typing=false;document.body.classList.remove('typing');const v=$('#clip');try{v&&clipOn&&v.play()}catch(e){}if(running&&phase==='listen')listen()},400)}
+$('#sayIn').addEventListener('focus',typeOn);$('#sayIn').addEventListener('blur',typeOff);
+$('#sayIn').addEventListener('input',e=>{const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight+4,window.innerHeight*.4)+'px'});
+$('#sayIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#sayBox').requestSubmit()}});
+$('#sayBox').addEventListener('submit',e=>{e.preventDefault();const t=$('#sayIn').value.trim();if(!t)return;$('#sayIn').value='';$('#sayIn').style.height='';$('#sayIn').blur();ensureAudio();unlockVoice();if(talking||phase==='think'){shutUp();try{ctl&&ctl.abort()}catch(x){}}clearTimeout(heardT);quietCount=0;turn(t)});
 $('#pVoz').onchange=e=>{PREF.voz=e.target.checked;if(!PREF.voz)shutUp();applyPref()};$('#pTexto').onchange=e=>{PREF.texto=e.target.checked;applyPref()};
 $('#pModo').onchange=e=>{PREF.modo=e.target.value;if(PREF.modo==='texto'&&running)stopAll();applyPref()};applyPref();
 
@@ -340,7 +347,7 @@ $('#ytBtn').onclick=async()=>{let u='';try{u=await navigator.clipboard.readText(
 /* ---------- Tomy en video: segmentos del clip de Canva ---------- */
 const SEG={idle:[.3,2.7],wave:[3.1,6.9],laugh:[7.1,10.9],jump:[11.1,14.9]};
 const vid=$('#clip');let seg='idle',clipOn=false;
-function playSeg(n){if(!clipOn||!SEG[n])return;seg=n;try{vid.currentTime=SEG[n][0];vid.play().catch(()=>{})}catch(e){}}
+function playSeg(n){if(!clipOn||typing||!SEG[n])return;seg=n;try{vid.currentTime=SEG[n][0];vid.play().catch(()=>{})}catch(e){}}
 (function segLoop(){requestAnimationFrame(segLoop);if(!clipOn)return;const e=SEG[seg][1];if(vid.currentTime>=e||vid.ended){if(seg==='idle')vid.currentTime=SEG.idle[0];else playSeg('idle')}})();
 function useClip(blob){vid.src=URL.createObjectURL(blob);vid.onloadeddata=()=>{clipOn=true;film.classList.add('clip');playSeg('wave');$('#clipInfo').textContent='¡Listo! Tomy ya se mueve en video.'};vid.onerror=()=>{$('#clipInfo').textContent='No pude abrir ese video. Probá con el .mp4 que baja Canva.'}}
 const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('tomy',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
@@ -415,7 +422,7 @@ const _setMood=setMood;setMood=function(m,ms){const prev=mood;_setMood(m,ms);if(
  const rnd=(a,b)=>a+Math.random()*(b-a);
  function size(){const d=Math.min(devicePixelRatio||1,2),w=film.clientWidth,h=film.clientHeight;if(!w||!h)return false;
   if(w!==W||h!==H){W=w;H=h;cv.width=Math.round(w*d);cv.height=Math.round(h*d);gl.viewport(0,0,cv.width,cv.height)}return true}
- function loop(ms){requestAnimationFrame(loop);const t=ms/1000,dt=Math.min(.05,t-last||.016);last=t;if(!size())return;
+ function loop(ms){requestAnimationFrame(loop);if(clipOn||typing||document.hidden)return;/* con el video puesto, la malla no hace falta */const t=ms/1000,dt=Math.min(.05,t-last||.016);last=t;if(!size())return;
   const T={jaw:0,bl:0,br:0,ha:Math.sin(t*.7)*.025,hx:Math.sin(t*.45)*3,hy:Math.sin(t*1.4)*1.5,pl:0,pr:0,tail:Math.sin(t*2.1)*.55,el:0,er:0,brow:0,lx:look};
   const m=mood;let sp=10;
   if(talking){ /* sílabas: la boca se abre y cierra como hablando */
