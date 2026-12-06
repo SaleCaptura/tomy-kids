@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TOMY KIDS AI · El compañero de aventuras de los chicos</title>
+<meta name="description" content="Tomy es una IA completa para chicos de 1 a 15 años: les habla como a alguien de su edad, los ayuda con la escuela, crea con ellos y los cuida en cada paso.">
+<meta name="theme-color" content="#1c1030">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TOMY KIDS AI · Conocé a Tomy">
+<meta property="og:description" content="Una IA de verdad, hecha para chicos de 1 a 15 años. Escuela, creación y aventuras, con la seguridad siempre prendida.">
+<meta property="og:image" content="https://salecaptura.github.io/tomy-kids/conoce/og.jpg">
+<meta property="og:url" content="https://salecaptura.github.io/tomy-kids/conoce/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="tomy-face.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#170c28; --plum:#2a1442; --plum2:#3b1b55;
+  --sun:#ff8a3d; --sun2:#ff6a2b; --gold:#ffc24b; --rose:#ff6b8b; --sky:#7cc8ff; --mint:#4fd6a4;
+  --cream:#fff8ee; --cream2:#fdf0de; --ink:#1f1433; --ink2:#5a4b6e; --line:rgba(31,20,51,.10);
+  --r:28px; --shadow:0 30px 80px -30px rgba(42,20,66,.45);
+  --display:"Outfit",system-ui,sans-serif; --body:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.05;letter-spacing:-.02em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--sun2)}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
+.h2{font-size:clamp(34px,5.2vw,62px);font-weight:800;margin:14px 0 18px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:640px}
+.grad{background:linear-gradient(100deg,var(--gold),var(--sun) 45%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+section{position:relative}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 16px/1 var(--display);padding:18px 26px;border-radius:999px;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-sun{background:linear-gradient(135deg,var(--gold),var(--sun) 55%,var(--sun2));color:#2a1200;box-shadow:0 14px 40px -10px rgba(255,120,50,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-sun:hover{box-shadow:0 20px 50px -10px rgba(255,120,50,.85),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px)}
+.btn svg{width:18px;height:18px}
+
+/* NAV */
+.nav{position:fixed;inset:14px 0 auto;z-index:50;pointer-events:none}
+.nav .bar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 18px;border-radius:999px;background:rgba(23,12,40,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);color:#fff;transition:background .3s}
+.nav.solid .bar{background:rgba(23,12,40,.86)}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px/1 var(--display);letter-spacing:.02em}
+.logo img{width:36px;height:36px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,194,75,.8)}
+.logo small{font-weight:600;font-size:11px;letter-spacing:.2em;color:var(--gold);display:block;margin-top:3px}
+.nav ul{display:flex;gap:4px;list-style:none}
+.nav ul a{font:600 14px/1 var(--display);padding:10px 14px;border-radius:999px;color:rgba(255,255,255,.78);transition:.2s}
+.nav ul a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav .btn{padding:12px 18px;font-size:14px}
+@media(max-width:900px){.nav ul{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;color:#fff;overflow:hidden;background:
+  radial-gradient(1200px 700px at 75% 110%,rgba(255,138,61,.55),transparent 60%),
+  radial-gradient(900px 600px at 10% 0%,rgba(124,80,200,.45),transparent 60%),
+  linear-gradient(180deg,#140a24 0%,#2a1442 55%,#5a2148 100%);display:flex;align-items:center;padding:120px 0 80px}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.0;animation:tw 4s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:.9}}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;animation:drift 18s infinite alternate ease-in-out}
+.blob.b1{width:420px;height:420px;background:#ff7a3d;right:-80px;bottom:-120px}
+.blob.b2{width:360px;height:360px;background:#7a3cff;left:-120px;top:10%;animation-delay:-6s;opacity:.35}
+.blob.b3{width:260px;height:260px;background:#ff5f8f;left:45%;top:60%;animation-delay:-11s;opacity:.3}
+@keyframes drift{to{transform:translate(40px,-50px) scale(1.15)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{font-size:clamp(44px,5.6vw,82px);font-weight:900;margin:18px 0 22px}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s}
+.hero h1 .line:nth-child(3) span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hero p.sub{font-size:clamp(18px,1.8vw,21px);color:rgba(255,255,255,.8);max-width:560px;opacity:0;animation:fade 1s .5s forwards}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 30px;opacity:0;animation:fade 1s .7s forwards}
+.chips{display:flex;flex-wrap:wrap;gap:10px;opacity:0;animation:fade 1s .9s forwards}
+.chip{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--display);padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.88)}
+.chip b{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.stage{position:relative;perspective:1200px;opacity:0;animation:pop 1.2s .25s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.94)}to{opacity:1;transform:none}}
+.card3d{position:relative;transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform}
+.portrait{position:relative;border-radius:36px;overflow:hidden;aspect-ratio:844/1055;max-height:72vh;margin-inline:auto;box-shadow:0 50px 120px -30px rgba(255,120,50,.55),0 0 0 1px rgba(255,255,255,.18) inset}
+.portrait img{width:100%;height:100%;object-fit:cover;animation:breathe 5s infinite ease-in-out;transform-origin:50% 80%}
+@keyframes breathe{50%{transform:scale(1.035) translateY(-4px)}}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(23,12,40,.55));pointer-events:none}
+.ring{position:absolute;inset:-18px;border-radius:46px;border:1px solid rgba(255,194,75,.35);transform:translateZ(-40px);pointer-events:none}
+.ring.r2{inset:-38px;border-color:rgba(255,255,255,.1);border-radius:56px}
+.bubble{position:absolute;max-width:250px;padding:14px 18px;border-radius:22px;font:600 15px/1.35 var(--display);color:var(--ink);background:#fff;box-shadow:0 20px 50px -15px rgba(0,0,0,.45);transform:translateZ(60px);opacity:0;transition:opacity .5s,transform .5s}
+.bubble.show{opacity:1}
+.bubble.kid{left:-34px;top:12%;background:linear-gradient(135deg,#fff,#ffeede);border-bottom-left-radius:6px}
+.bubble.tomy{right:-26px;top:44%;background:linear-gradient(135deg,var(--gold),var(--sun));border-bottom-right-radius:6px}
+.bubble small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
+.listen{position:absolute;left:50%;bottom:24px;transform:translate(-50%,0) translateZ(70px);display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:999px;background:rgba(23,12,40,.72);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);font:600 14px/1 var(--display);white-space:nowrap}
+.wave{display:flex;gap:3px;align-items:center;height:20px}
+.wave i{width:3px;border-radius:3px;background:var(--gold);animation:wv 1s infinite ease-in-out}
+.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}
+@keyframes wv{0%,100%{height:5px}50%{height:20px}}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:600 12px/1 var(--display);letter-spacing:.2em;color:rgba(255,255,255,.5);text-transform:uppercase}
+@media(max-width:900px){
+  .hero{padding-top:110px}
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .stage{max-width:380px;margin-inline:auto;width:100%}
+  .bubble{font-size:13px;max-width:190px;padding:11px 14px}
+  .bubble.kid{left:-10px}.bubble.tomy{right:-10px}
+  .scroll-hint{display:none}
+}
+
+/* MARQUEE */
+.marquee{background:var(--night);color:#fff;padding:22px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.08)}
+.track{display:flex;gap:14px;width:max-content;animation:mq 50s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font:600 16px/1 var(--display);padding:14px 20px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);white-space:nowrap}
+.track span em{font-style:normal;color:var(--gold);margin-right:8px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* GENERIC SECTION */
+.sec{padding:clamp(90px,12vw,150px) 0}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* PRINCIPLE */
+.principle{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:54px}
+.pcard{background:#fff;border-radius:var(--r);padding:34px;border:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.8) inset;transition:transform .35s,box-shadow .35s}
+.pcard:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.pcard .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:22px;color:#fff}
+.pcard h3{font-size:24px;font-weight:700;margin-bottom:10px}
+.pcard p{color:var(--ink2)}
+@media(max-width:760px){.principle{grid-template-columns:1fr}}
+
+/* AGE DEMO */
+.age{background:linear-gradient(180deg,var(--cream) 0%,var(--cream2) 100%)}
+.age-box{margin-top:50px;display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:stretch}
+.age-ctrl{background:var(--ink);color:#fff;border-radius:32px;padding:36px;position:relative;overflow:hidden}
+.age-ctrl::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,61,.5),transparent 65%);right:-140px;top:-140px}
+.age-num{position:relative;font:900 clamp(90px,12vw,150px)/.9 var(--display);letter-spacing:-.05em}
+.age-num small{font-size:22px;font-weight:600;letter-spacing:0;color:rgba(255,255,255,.6);margin-left:8px}
+.tramo{position:relative;margin:10px 0 26px;font:700 22px/1.2 var(--display);color:var(--gold)}
+.tramo span{display:block;font:500 15px/1.5 var(--body);color:rgba(255,255,255,.7);margin-top:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:12px;background:linear-gradient(90deg,var(--gold) var(--p,40%),rgba(255,255,255,.14) var(--p,40%));outline:none;position:relative}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;border:6px solid var(--sun);box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:grab}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--sun);cursor:grab}
+.ticks{display:flex;justify-content:space-between;margin-top:12px;font:600 12px/1 var(--display);color:rgba(255,255,255,.45)}
+.mode{position:relative;display:inline-flex;gap:8px;align-items:center;margin-top:26px;font:600 14px/1 var(--display);padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.08)}
+.chat{background:#fff;border-radius:32px;padding:30px;border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;min-height:420px}
+.chat-head{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.chat-head img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.chat-head b{font:700 17px/1.2 var(--display);display:block}
+.chat-head span{font-size:13px;color:var(--mint);font-weight:600}
+.msg{max-width:86%;padding:16px 20px;border-radius:22px;font-size:16px;line-height:1.5}
+.msg.k{align-self:flex-end;background:var(--cream2);border-bottom-right-radius:6px;font-weight:600}
+.msg.t{align-self:flex-start;background:linear-gradient(135deg,#2a1442,#3d1a5a);color:#fff;border-bottom-left-radius:6px;min-height:58px}
+.msg.t .cur{display:inline-block;width:8px;height:18px;background:var(--gold);vertical-align:-3px;margin-left:2px;animation:bl .8s infinite}
+@keyframes bl{50%{opacity:0}}
+.chat-foot{margin-top:auto;font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+@media(max-width:900px){.age-box{grid-template-columns:1fr}}
+
+/* SCHOOL */
+.school-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:34px}
+.step{display:flex;gap:18px;align-items:flex-start;padding:20px 22px;border-radius:22px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:all .35s}
+.step .n{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 17px/1 var(--display);background:var(--cream2);color:var(--sun2);transition:.35s}
+.step h4{font-size:18px;font-weight:700;margin-bottom:4px}
+.step p{font-size:15px;color:var(--ink2);max-height:0;overflow:hidden;transition:max-height .5s}
+.step.on{border-color:transparent;box-shadow:var(--shadow);transform:translateX(8px)}
+.step.on .n{background:linear-gradient(135deg,var(--gold),var(--sun));color:#2a1200}
+.step.on p{max-height:120px}
+.phone{position:relative;margin-inline:auto;width:min(340px,82vw);aspect-ratio:9/18.5;border-radius:48px;background:#0f0820;padding:12px;box-shadow:0 60px 120px -40px rgba(42,20,66,.7),0 0 0 2px #2c2140 inset}
+.screen{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:linear-gradient(180deg,#fff8ee,#fde9d2)}
+.scr{position:absolute;inset:0;padding:54px 22px 22px;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(20px);transition:.6s cubic-bezier(.2,.8,.2,1)}
+.scr.on{opacity:1;transform:none}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:28px;border-radius:20px;background:#0f0820;z-index:3}
+.s-title{font:800 20px/1.15 var(--display)}
+.s-sub{font-size:13px;color:var(--ink2)}
+.paper{background:#fff;border-radius:18px;padding:16px;box-shadow:0 10px 30px -12px rgba(0,0,0,.25);font:600 15px/1.8 var(--display);transform:rotate(-2deg);position:relative;overflow:hidden}
+.paper::after{content:"";position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--sun),transparent);top:0;animation:scan 2s infinite ease-in-out}
+@keyframes scan{50%{top:100%}}
+.paper .ln{border-bottom:1px dashed #e6d9c5}
+.todo{display:flex;align-items:center;gap:10px;background:#fff;padding:12px 14px;border-radius:14px;font:600 14px/1.3 var(--display)}
+.todo i{width:22px;height:22px;border-radius:7px;border:2px solid #dccbb3;flex:none;display:grid;place-items:center}
+.todo.done i{background:var(--mint);border-color:var(--mint)}
+.todo.done i::after{content:"";width:9px;height:5px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.mini{display:flex;gap:10px;align-items:flex-end}
+.mini img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
+.mini div{background:linear-gradient(135deg,#2a1442,#3d1a5a);color:#fff;padding:12px 14px;border-radius:16px;border-bottom-left-radius:4px;font-size:14px;line-height:1.45}
+.mini.k{flex-direction:row-reverse}.mini.k div{background:#fff;color:var(--ink);border-radius:16px;border-bottom-right-radius:4px;font-weight:600}
+.candies{display:flex;gap:8px;justify-content:center;padding:6px 0}
+.bag{background:#fff;border-radius:14px;padding:8px;display:grid;grid-template-columns:repeat(2,14px);gap:5px}
+.bag b{width:14px;height:14px;border-radius:50%;background:var(--rose)}
+.bag b:nth-child(2n){background:var(--gold)}
+.star{margin:auto;text-align:center}
+.star .big{width:150px;height:150px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,var(--gold),var(--sun));box-shadow:0 0 0 14px rgba(255,194,75,.25),0 0 80px rgba(255,138,61,.7);animation:spin 6s linear infinite}
+.star .big svg{width:80px;height:80px;color:#fff;animation:spin 6s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.confetti{position:absolute;inset:0;pointer-events:none}
+.confetti i{position:absolute;width:8px;height:14px;top:-20px;border-radius:2px;animation:fall 3s linear infinite}
+@keyframes fall{to{transform:translateY(720px) rotate(540deg)}}
+@media(max-width:900px){.school-grid{grid-template-columns:1fr;gap:50px}}
+
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:70px}
+.extra{padding:30px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.extra h4{font-size:20px;font-weight:700;margin:16px 0 8px}
+.extra p{color:var(--ink2);font-size:15px}
+.tag{align-self:flex-start;display:inline-block;font:700 12px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:var(--cream2);color:var(--sun2)}
+@media(max-width:900px){.extras{grid-template-columns:1fr}}
+
+/* SEMAFORO */
+.sema{background:var(--ink);color:#fff;overflow:hidden}
+.sema .lead{color:rgba(255,255,255,.7)}
+.lights{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.light{position:relative;padding:32px;border-radius:30px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);overflow:hidden;transition:transform .4s}
+.light:hover{transform:translateY(-8px)}
+.light .dot{width:64px;height:64px;border-radius:50%;margin-bottom:24px;position:relative}
+.light .dot::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:inherit;opacity:.25;filter:blur(14px);animation:glow 2.4s infinite ease-in-out}
+@keyframes glow{50%{opacity:.55;transform:scale(1.15)}}
+.light.g .dot{background:var(--mint)}.light.y .dot{background:var(--gold)}.light.r .dot{background:#ff5d6c}
+.light h3{font-size:28px;font-weight:800;margin-bottom:6px}
+.light .when{font:600 14px/1.3 var(--display);color:rgba(255,255,255,.55);margin-bottom:18px;text-transform:uppercase;letter-spacing:.1em}
+.light p{color:rgba(255,255,255,.8);font-size:15px}
+.light .ex{margin-top:20px;padding:16px;border-radius:18px;background:rgba(255,255,255,.06);font-size:14px;line-height:1.5}
+.light .ex b{display:block;font:700 14px/1.3 var(--display);margin-bottom:6px;color:#fff}
+.light .ex span{color:rgba(255,255,255,.72)}
+@media(max-width:900px){.lights{grid-template-columns:1fr}}
+
+/* CREATORS */
+.create{background:radial-gradient(900px 500px at 80% 0%,rgba(124,80,200,.35),transparent 60%),radial-gradient(800px 500px at 0% 100%,rgba(255,138,61,.3),transparent 60%),#1a0d2e;color:#fff}
+.create .lead{color:rgba(255,255,255,.72)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(220px,auto);gap:18px;margin-top:56px}
+.tile{position:relative;border-radius:28px;padding:30px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;justify-content:flex-end;transition:transform .4s,border-color .4s}
+.tile:hover{transform:translateY(-6px);border-color:rgba(255,194,75,.45)}
+.tile h3{font-size:26px;font-weight:800;margin-bottom:8px}
+.tile p{color:rgba(255,255,255,.72);font-size:15px}
+.tile .art{position:absolute;inset:0;pointer-events:none}
+.t-game{grid-column:span 4;grid-row:span 2;background:linear-gradient(160deg,#3a1d63,#20103a)}
+.t-sprite{grid-column:span 2}
+.t-yt{grid-column:span 2;background:linear-gradient(160deg,#5a1f3d,#2a1030)}
+.t-mods{grid-column:span 2}
+.t-comic{grid-column:span 2}
+.t-music{grid-column:span 2}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.t-game,.t-yt{grid-column:span 2;grid-row:span 1}.t-game{min-height:460px}.t-sprite,.t-mods,.t-comic,.t-music{grid-column:span 1}}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.tile{grid-column:span 1!important}}
+/* game art */
+.lvl{position:absolute;left:30px;right:30px;top:30px;height:58%;border-radius:20px;background:linear-gradient(180deg,#6fc3ff,#b7e3ff);overflow:hidden}
+.lvl .ground{position:absolute;left:0;right:0;bottom:0;height:22%;background:repeating-linear-gradient(90deg,#4fbf6c 0 28px,#43ae5f 28px 56px);box-shadow:0 -6px 0 #2f8a46 inset}
+.lvl .plat{position:absolute;height:16px;border-radius:6px;background:#c0703a;box-shadow:0 4px 0 #8b4a1f}
+.lvl .coin{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #e6a52a inset;animation:coin 1.4s infinite}
+@keyframes coin{50%{transform:scaleX(.3)}}
+.lvl .hero-sp{position:absolute;bottom:22%;left:10%;width:34px;height:40px;animation:run 4s infinite cubic-bezier(.4,0,.6,1)}
+.lvl .hero-sp img{width:100%;height:100%;border-radius:10px;object-fit:cover}
+@keyframes run{0%{left:8%;bottom:22%}20%{bottom:52%}30%{left:34%;bottom:46%}45%{left:46%;bottom:46%}58%{bottom:72%}68%{left:66%;bottom:62%}85%{left:84%;bottom:22%}100%{left:8%;bottom:22%}}
+.lvl .cloud{position:absolute;width:70px;height:22px;border-radius:20px;background:#fff;opacity:.9;animation:cl 14s linear infinite}
+@keyframes cl{from{transform:translateX(-120px)}to{transform:translateX(700px)}}
+.pix{position:absolute;right:26px;top:26px;display:grid;grid-template-columns:repeat(8,12px);gap:2px}
+.pix i{width:12px;height:12px;border-radius:2px;background:rgba(255,255,255,.06);transition:background .3s}
+.yt{position:absolute;left:30px;right:30px;top:30px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:url(tomy.jpg) center 30%/cover}
+.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent)}
+.yt b{position:absolute;left:16px;top:16px;z-index:1;font:900 26px/1 var(--display);color:#fff;text-shadow:0 3px 0 #ff5d6c;max-width:60%;transform:rotate(-3deg)}
+.yt .play{position:absolute;right:16px;bottom:16px;z-index:1;width:54px;height:38px;border-radius:12px;background:#ff3b3b;display:grid;place-items:center}
+.yt .play::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.t-yt{justify-content:flex-start}.t-yt .yt{position:relative;left:auto;right:auto;top:auto;margin-bottom:20px;flex:none}
+.checklist{display:flex;flex-direction:column;gap:8px;margin-bottom:auto;padding-bottom:22px}
+.checklist span{font:600 13px/1.3 var(--display);display:flex;gap:8px;align-items:center;color:rgba(255,255,255,.85)}
+.checklist span::before{content:"";width:16px;height:16px;border-radius:5px;background:var(--mint);flex:none}
+.cube{position:absolute;right:26px;top:26px;width:60px;height:60px;transform-style:preserve-3d;animation:cube 8s linear infinite}
+.cube i{position:absolute;inset:0;border-radius:6px}
+.cube i:nth-child(1){background:#5fbf4a;transform:translateZ(30px)}
+.cube i:nth-child(2){background:#8a5a32;transform:rotateY(90deg) translateZ(30px)}
+.cube i:nth-child(3){background:#7a4e2b;transform:rotateY(180deg) translateZ(30px)}
+.cube i:nth-child(4){background:#9b6538;transform:rotateY(-90deg) translateZ(30px)}
+.cube i:nth-child(5){background:#6fd35a;transform:rotateX(90deg) translateZ(30px)}
+@keyframes cube{to{transform:rotateX(-20deg) rotateY(360deg)}}
+.panels{position:absolute;right:26px;top:26px;display:grid;grid-template-columns:34px 34px;gap:5px;transform:rotate(6deg)}
+.panels i{height:34px;border-radius:6px;border:2px solid rgba(255,255,255,.6);background:rgba(255,255,255,.06)}
+.panels i:first-child{grid-column:span 2;background:rgba(255,194,75,.35)}
+.eq{position:absolute;right:26px;top:30px;display:flex;gap:4px;align-items:flex-end;height:50px}
+.eq i{width:7px;border-radius:4px;background:linear-gradient(var(--gold),var(--rose));animation:wv 1.1s infinite ease-in-out}
+.eq i:nth-child(odd){animation-duration:.8s}.eq i:nth-child(3n){animation-duration:1.4s}
+
+/* INCLUSION */
+.incl-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:54px}
+.big-card{border-radius:32px;padding:clamp(30px,4vw,48px);position:relative;overflow:hidden;min-height:380px;display:flex;flex-direction:column}
+.big-card h3{font-size:clamp(28px,3vw,38px);font-weight:800;margin:16px 0 14px}
+.big-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.big-card li{display:flex;gap:12px;font-size:16px}
+.big-card li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;margin-top:9px;background:currentColor;opacity:.6}
+.bc-speak{background:linear-gradient(150deg,#ffe3c4,#ffd0b0)}
+.bc-able{background:linear-gradient(150deg,#d9ecff,#e8e0ff)}
+.words{position:absolute;right:28px;top:28px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;opacity:.9}
+.words span{font:800 15px/1 var(--display);padding:10px 14px;border-radius:999px;background:#fff;box-shadow:0 8px 20px -8px rgba(0,0,0,.2);animation:float 5s infinite ease-in-out}
+.words span:nth-child(2){animation-delay:-1.5s;margin-right:30px}.words span:nth-child(3){animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-8px)}}
+.note{margin-top:auto;padding-top:22px;font-size:14px;color:var(--ink2)}
+@media(max-width:900px){.incl-grid{grid-template-columns:1fr}.words{display:none}}
+
+/* PARENTS / SCHOOLS */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:54px}
+.panel{border-radius:32px;padding:clamp(30px,4vw,46px);background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.panel h3{font-size:clamp(26px,3vw,34px);font-weight:800}
+.panel .row{display:flex;gap:14px;align-items:flex-start}
+.panel .row .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--cream2);color:var(--sun2)}
+.panel .row .ic svg{width:20px;height:20px}
+.panel .row b{font:700 16px/1.3 var(--display);display:block}
+.panel .row span{font-size:15px;color:var(--ink2)}
+.dash{border-radius:22px;background:var(--ink);color:#fff;padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dash div{background:rgba(255,255,255,.06);border-radius:14px;padding:12px}
+.dash small{font-size:11px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.08em;display:block}
+.dash b{font:800 15px/1.3 var(--display)}
+.bar2{height:6px;border-radius:6px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}
+.bar2 i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--sun));width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.in .bar2 i{width:var(--w)}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
+
+/* SAFETY */
+.safe{background:linear-gradient(180deg,var(--cream2),var(--cream))}
+.safe-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start;margin-top:50px}
+.never{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.never div{display:flex;gap:12px;align-items:flex-start;padding:18px;border-radius:18px;background:#fff;border:1px solid var(--line);font:600 15px/1.4 var(--display)}
+.never div svg{flex:none;width:22px;height:22px;color:#ff5d6c}
+.layers{position:relative;display:flex;flex-direction:column;gap:14px}
+.layer{padding:24px 26px;border-radius:22px;color:#fff;position:relative}
+.layer b{font:800 19px/1.2 var(--display);display:block;margin-bottom:4px}
+.layer span{font-size:15px;opacity:.85}
+.layer:nth-child(1){background:linear-gradient(135deg,#3b1b55,#2a1442)}
+.layer:nth-child(2){background:linear-gradient(135deg,#6a2a6b,#3b1b55);margin-left:22px}
+.layer:nth-child(3){background:linear-gradient(135deg,#ff7a3d,#d9497a);margin-left:44px}
+.shield{display:flex;gap:14px;align-items:center;margin-top:26px;padding:20px 22px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.shield svg{flex:none;width:34px;height:34px;color:var(--mint)}
+@media(max-width:900px){.safe-grid{grid-template-columns:1fr}.never{grid-template-columns:1fr}}
+
+/* DEVICES */
+.devices{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.dev{padding:28px 24px;border-radius:24px;background:#fff;border:1px solid var(--line);text-align:left;transition:transform .35s}
+.dev:hover{transform:translateY(-6px)}
+.dev svg{width:40px;height:40px;color:var(--sun2);margin-bottom:16px}
+.dev b{font:700 18px/1.2 var(--display);display:block;margin-bottom:6px}
+.dev span{font-size:14px;color:var(--ink2)}
+.install{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.inst{padding:24px;border-radius:24px;background:var(--ink);color:#fff;display:flex;gap:16px;align-items:flex-start}
+.inst .k{flex:none;font:900 34px/1 var(--display);color:var(--gold)}
+.inst b{font:700 17px/1.25 var(--display);display:block;margin-bottom:4px}
+.inst span{font-size:14px;color:rgba(255,255,255,.7)}
+@media(max-width:900px){.devices{grid-template-columns:1fr 1fr}.install{grid-template-columns:1fr}}
+
+/* PLANS */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:54px;align-items:stretch}
+.plan{border-radius:32px;padding:clamp(30px,4vw,44px);border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.plan.pro{background:linear-gradient(160deg,#2a1442,#4a1d55 60%,#7a2a4a);color:#fff;border:0;box-shadow:0 40px 100px -40px rgba(122,42,74,.8);position:relative;overflow:hidden}
+.plan.pro::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,75,.45),transparent 65%);right:-100px;top:-100px}
+.plan h3{font-size:30px;font-weight:800}
+.plan .pz{font:600 15px/1.4 var(--display);margin:8px 0 26px;color:var(--ink2)}
+.plan.pro .pz{color:rgba(255,255,255,.7)}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:12px;position:relative}
+.plan li{display:flex;gap:12px;font-size:15px}
+.plan li svg{flex:none;width:20px;height:20px;color:var(--mint);margin-top:2px}
+.plan.pro li svg{color:var(--gold)}
+.always{margin-top:20px;text-align:center;font:600 16px/1.5 var(--display);padding:20px;border-radius:20px;background:#fff;border:1px dashed rgba(31,20,51,.2)}
+@media(max-width:800px){.plans{grid-template-columns:1fr}}
+
+/* FINAL */
+.final{background:radial-gradient(900px 500px at 50% 120%,rgba(255,138,61,.65),transparent 65%),linear-gradient(180deg,#2a1442,#170c28);color:#fff;text-align:center;overflow:hidden}
+.final h2{font-size:clamp(40px,6.4vw,84px);font-weight:900;max-width:900px;margin:18px auto 22px}
+.final p{color:rgba(255,255,255,.75);font-size:19px;max-width:600px;margin:0 auto 36px}
+.final .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.final .face{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto;box-shadow:0 0 0 6px rgba(255,194,75,.35),0 0 80px rgba(255,138,61,.8);animation:float 4s infinite ease-in-out}
+footer{background:#170c28;color:rgba(255,255,255,.55);padding:36px 0 46px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:999px;font:600 14px/1 var(--display);transition:transform .4s;z-index:60}
+.toast.show{transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero h1 .line span{transform:none}.hero p.sub,.hero .ctas,.chips,.stage{opacity:1}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="wrap bar">
+  <a href="#top" class="logo"><img src="tomy-face.jpg" alt=""><span>TOMY<small>KIDS AI</small></span></a>
+  <ul>
+    <li><a href="#edad">Cómo habla</a></li>
+    <li><a href="#escuela">Escuela</a></li>
+    <li><a href="#crear">Crear</a></li>
+    <li><a href="#familias">Familias y colegios</a></li>
+    <li><a href="#seguridad">Seguridad</a></li>
+  </ul>
+  <a class="btn btn-sun" href="../">Probar a Tomy</a>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="stars" id="stars"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Una IA de verdad, hecha para chicos</span>
+      <h1><span class="line"><span>Conocé a Tomy,</span></span><span class="line"><span>el compañero</span></span><span class="line"><span class="grad">de aventuras.</span></span></h1>
+      <p class="sub">Un leoncito que habla, enseña y crea con chicos de 1 a 15 años. Les habla como a alguien de su edad, los acompaña en la escuela y los cuida en cada paso.</p>
+      <div class="ctas">
+        <a class="btn btn-sun" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>Hablar con Tomy</a>
+        <a class="btn btn-ghost" href="#edad">Ver cómo funciona</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><b></b>De 1 a 15 años</span>
+        <span class="chip"><b></b>Habla en argentino</span>
+        <span class="chip"><b></b>Seguridad siempre prendida</span>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="card3d" id="card3d">
+        <div class="ring"></div><div class="ring r2"></div>
+        <div class="portrait"><img src="tomy.jpg" alt="Tomy, un leoncito animado de ojos grandes, sentado en la sabana al atardecer" fetchpriority="high"></div>
+        <div class="bubble kid" id="bk"><small>Sofi, 8</small><span>Tomy, ¿me ayudás con la tarea?</span></div>
+        <div class="bubble tomy" id="bt"><small>Tomy</small><span>¡Obvio! Sacale una foto a la hoja y arrancamos.</span></div>
+        <div class="listen"><div class="wave"><i></i><i></i><i></i><i></i><i></i></div>Tomy te escucha</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Deslizá</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<!-- PRINCIPLE -->
+<section class="sec">
+  <div class="wrap">
+    <span class="eyebrow reveal">La idea</span>
+    <h2 class="h2 reveal d1">Todo lo que hace una IA.<br><span class="grad">Pensado para cada chico.</span></h2>
+    <p class="lead reveal d2">Tomy no es un jueguito ni un chatbot con dibujitos. Es una inteligencia artificial completa, casi como la de los adultos, que contesta, explica, crea y enseña. La diferencia es cómo lo hace.</p>
+    <div class="principle">
+      <div class="pcard reveal d1"><div class="ico" style="background:linear-gradient(135deg,#ffc24b,#ff8a3d)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div><h3>El chico mete mano</h3><p>Pide, elige, crea y corrige él mismo. Tomy lo ayuda a lograr lo que quiere y, si algo no se puede, le explica por qué.</p></div>
+      <div class="pcard reveal d2"><div class="ico" style="background:linear-gradient(135deg,#ff6b8b,#b03a8a)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 20h18M6 20V10M12 20V4M18 20v-7"/></svg></div><h3>Crece con él</h3><p>A un nene de 6 le habla como a uno de 6; a uno de 14, como a un adolescente. Y va ajustando a medida que el chico avanza.</p></div>
+      <div class="pcard reveal d3"><div class="ico" style="background:linear-gradient(135deg,#7cc8ff,#5a5cff)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg></div><h3>Las ideas locas van en serio</h3><p>¿Quiere hacer su propio videojuego? La primera respuesta de Tomy es "¡vamos a ver cómo se puede!", con el paso a paso.</p></div>
+      <div class="pcard reveal d4"><div class="ico" style="background:linear-gradient(135deg,#4fd6a4,#1f9c8a)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Seguro de fábrica</h3><p>La seguridad no recorta lo que Tomy puede hacer: define cómo lo hace para que sea apto para cada edad. Y no se puede apagar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGE DEMO -->
+<section class="sec age" id="edad">
+  <div class="wrap">
+    <span class="eyebrow reveal">Probalo acá</span>
+    <h2 class="h2 reveal d1">La misma pregunta,<br>contestada a <span class="grad">cada edad.</span></h2>
+    <p class="lead reveal d2">Mové la edad y mirá cómo Tomy cambia las palabras, los ejemplos y hasta lo que propone después.</p>
+    <div class="age-box">
+      <div class="age-ctrl reveal d1">
+        <div class="age-num"><span id="ageN">7</span><small>años</small></div>
+        <div class="tramo" id="tramo">Aprendiz<span>Escribe o habla, y lee respuestas cortas.</span></div>
+        <input type="range" min="1" max="15" value="7" id="ageR" aria-label="Edad del chico">
+        <div class="ticks"><span>1</span><span>4</span><span>7</span><span>10</span><span>13</span><span>15</span></div>
+        <div class="mode" id="mode">Usa a Tomy solo</div>
+      </div>
+      <div class="chat reveal d2">
+        <div class="chat-head"><img src="tomy-face.jpg" alt=""><div><b>Tomy</b><span>● hablando</span></div></div>
+        <div class="msg k">Tomy, ¿por qué llueve?</div>
+        <div class="msg t" id="ans"></div>
+        <div class="chat-foot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Ejemplos escritos para mostrar la idea. Tomy lo dice en voz alta.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHOOL -->
+<section class="sec" id="escuela">
+  <div class="wrap">
+    <div class="school-grid">
+      <div>
+        <span class="eyebrow reveal">El pilar: la escuela</span>
+        <h2 class="h2 reveal d1">La tarea la hace él.<br><span class="grad">Con Tomy al lado.</span></h2>
+        <p class="lead reveal d2">El chico le muestra la tarea y Tomy le enseña a resolverla a su nivel, sin pasarle las respuestas. Lo motiva hasta el final, para que sienta que puede solo.</p>
+        <div class="steps" id="steps">
+          <div class="step on reveal d1" data-i="0"><div class="n">1</div><div><h4>Le saca una foto a la hoja</h4><p>O filma el libro, el cuaderno o el pizarrón. También la puede dictar.</p></div></div>
+          <div class="step reveal d2" data-i="1"><div class="n">2</div><div><h4>Tomy la ordena en casilleros</h4><p>Le dice qué pide cada consigna con palabras de su edad y arma la lista para ir tachando.</p></div></div>
+          <div class="step reveal d3" data-i="2"><div class="n">3</div><div><h4>Pistas en escalera</h4><p>Primero una pregunta, después una pista, después un ejemplo parecido. Nunca lo deja trabado.</p></div></div>
+          <div class="step reveal d4" data-i="3"><div class="n">4</div><div><h4>¡La terminaste vos solo!</h4><p>El chico le cuenta cómo lo resolvió y se gana su estrella. El adulto ve todo en el modo corrección.</p></div></div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="phone"><div class="screen"><div class="notch"></div>
+          <div class="scr on">
+            <div class="s-title">Mostrame la tarea</div><div class="s-sub">Leyendo la hoja…</div>
+            <div class="paper"><div class="ln">Matemática · 3er grado</div><div class="ln">1) 3 × 4 = ___</div><div class="ln">2) 5 × 2 = ___</div><div class="ln">3) Juan tiene 4 bolsitas con 3 figuritas…</div></div>
+            <div class="mini"><img src="tomy-face.jpg" alt=""><div>¡Buenísimo! Son 3 ejercicios. Vamos de a uno.</div></div>
+          </div>
+          <div class="scr">
+            <div class="s-title">Tu misión de hoy</div><div class="s-sub">Quedan 2. ¡Vas bárbaro!</div>
+            <div class="todo done"><i></i>Multiplicar 3 × 4</div>
+            <div class="todo"><i></i>Multiplicar 5 × 2</div>
+            <div class="todo"><i></i>Problema de las figuritas</div>
+            <div class="mini"><img src="tomy-face.jpg" alt=""><div>Multiplicar es sumar muchas veces lo mismo. ¿Probamos con el que sigue?</div></div>
+          </div>
+          <div class="scr">
+            <div class="s-title">3 × 4</div><div class="s-sub">Pista 2 de 3</div>
+            <div class="mini k"><img src="tomy-face.jpg" alt="" style="visibility:hidden"><div>No me sale 😕</div></div>
+            <div class="mini"><img src="tomy-face.jpg" alt=""><div>Imaginate 3 bolsitas con 4 caramelos cada una. ¿Cuántos hay en total?</div></div>
+            <div class="candies"><div class="bag"><b></b><b></b><b></b><b></b></div><div class="bag"><b></b><b></b><b></b><b></b></div><div class="bag"><b></b><b></b><b></b><b></b></div></div>
+            <div class="mini k"><img src="tomy-face.jpg" alt="" style="visibility:hidden"><div>¡12!</div></div>
+          </div>
+          <div class="scr">
+            <div class="confetti" id="confetti"></div>
+            <div class="star"><div class="big"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.7 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg></div>
+            <div class="s-title">¡La terminaste vos solo!</div><div class="s-sub" style="margin-top:6px">3 de 3 ejercicios · sin respuestas regaladas</div></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+    <div class="extras">
+      <div class="extra reveal d1"><span class="tag">Primaria y secundaria</span><h4>Maestra particular</h4><p>Clases cortas por materia, repaso para pruebas con simulacro, y Tomy se acuerda de lo que le cuesta para volver a practicarlo.</p></div>
+      <div class="extra reveal d2"><span class="tag">Para adultos</span><h4>Modo corrección</h4><p>Con su clave, el adulto ve la tarea terminada, qué está bien, qué revisar, las soluciones y cómo explicárselo.</p></div>
+      <div class="extra reveal d3"><span class="tag">Manos libres</span><h4>"Tomy, ..."</h4><p>Como un asistente de voz: el chico lo llama por su nombre y le habla. Así los que todavía no leen también lo usan solos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEMAFORO -->
+<section class="sec sema">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="color:var(--gold)">Compañero de aventuras</span>
+    <h2 class="h2 reveal d1">"Tomy, quiero hacer algo."</h2>
+    <p class="lead reveal d2">El chico dice lo que quiere hacer y Tomy le contesta con un semáforo que entiende al toque. Siempre con el porqué.</p>
+    <div class="lights">
+      <div class="light g reveal d1"><div class="dot"></div><h3>Verde</h3><div class="when">Se puede y es seguro</div><p>Lo guía paso a paso, con voz y dibujos, dejando que el chico haga cada paso.</p><div class="ex"><b>"Quiero hacer un avión de papel"</b><span>"¡Dale! Agarrá una hoja. Primero doblala por la mitad, a lo largo…"</span></div></div>
+      <div class="light y reveal d2"><div class="dot"></div><h3>Amarillo</h3><div class="when">Se puede, con un adulto</div><p>Le explica por qué hace falta un grande y le arma el pedido. El adulto lo ve en su panel.</p><div class="ex"><b>"Quiero bajar un juego"</b><span>"Buena idea. Para bajar juegos necesitamos a tu mamá o tu papá. ¿Le armamos el pedido?"</span></div></div>
+      <div class="light r reveal d3"><div class="dot"></div><h3>Rojo</h3><div class="when">No se puede</div><p>Le dice que no sin retarlo, le explica en palabras de su edad y le propone algo parecido que sí.</p><div class="ex"><b>"Quiero bajarlo de esta página"</b><span>"Esa página puede tener virus, que son como bichitos que rompen la tablet. Busquémoslo en la tienda oficial."</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CREATE -->
+<section class="sec create" id="crear">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="color:var(--gold)">Taller de creadores</span>
+    <h2 class="h2 reveal d1">De la idea al proyecto.<br><span class="grad">Hecho por el chico.</span></h2>
+    <p class="lead reveal d2">Videojuegos, personajes, canales de YouTube, mods. Los chicos quieren crear y no saben por dónde empezar. Tomy los lleva en pasos chiquitos que hacen ellos, no Tomy, y les enseña el oficio para hacerlo bien.</p>
+    <div class="bento">
+      <div class="tile t-game reveal d1">
+        <div class="lvl"><div class="cloud" style="top:14%"></div><div class="cloud" style="top:30%;animation-delay:-7s;width:50px"></div>
+          <div class="plat" style="left:28%;bottom:40%;width:22%"></div><div class="plat" style="left:60%;bottom:56%;width:20%"></div>
+          <div class="coin" style="left:36%;bottom:52%"></div><div class="coin" style="left:68%;bottom:68%"></div><div class="coin" style="left:86%;bottom:30%"></div>
+          <div class="ground"></div><div class="hero-sp"><img src="tomy-face.jpg" alt=""></div></div>
+        <h3>Su propio videojuego</h3><p>Del juego armado con bloques a los primeros pasos con código real y motores de juego, según la edad.</p>
+      </div>
+      <div class="tile t-sprite reveal d2"><div class="pix" id="pix"></div><h3>Sprites y personajes</h3><p>Pixel art, animaciones de caminar y saltar, el set completo para su juego.</p></div>
+      <div class="tile t-mods reveal d1"><div class="cube"><i></i><i></i><i></i><i></i><i></i></div><h3>Mods y mundos</h3><p>Le pasa el link de un mod o un YouTuber que admira, y Tomy le muestra cómo hacer el suyo.</p></div>
+      <div class="tile t-yt reveal d3">
+        <div class="yt"><b>¡MI PRIMER VIDEO!</b><div class="play"></div></div>
+        <div class="checklist"><span>Guion y título honesto</span><span>Miniatura que no engaña</span><span>Sin cara ni datos personales</span><span>Música libre de derechos</span></div>
+        <h3>Ser YouTuber</h3><p>Guion, miniatura, edición, y cómo cuidarse en internet. Los chicos publican solos y Tomy los acompaña a hacerlo seguro.</p>
+      </div>
+      <div class="tile t-comic reveal d2"><div class="panels"><i></i><i></i><i></i></div><h3>Historias y cómics</h3><p>Inventa personajes y Tomy lo ayuda a armar el cuento con ilustraciones.</p></div>
+      <div class="tile t-music reveal d3"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Música</h3><p>Ritmos con botones, melodías con bloques y una canción para su juego.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUSION -->
+<section class="sec">
+  <div class="wrap">
+    <span class="eyebrow reveal">Para todos los chicos</span>
+    <h2 class="h2 reveal d1">Tomy se adapta al chico.<br><span class="grad">No al revés.</span></h2>
+    <div class="incl-grid">
+      <div class="big-card bc-speak reveal d1">
+        <div class="words"><span>¡pe-rro!</span><span>quiero agua</span><span>tra · bla · pre</span></div>
+        <span class="tag" style="background:#fff">De 1 a 6 años</span>
+        <h3>Aprender a hablar</h3>
+        <ul><li>Palabras nuevas con imágenes, canciones y repetición.</li><li>Juegos con los sonidos que cuestan: la R, la S, "tra", "bla".</li><li>De una palabra a frases enteras.</li><li>Nunca corrige retando: repite bien la palabra con alegría.</li></ul>
+        <p class="note">Si nota algo, sugiere con cuidado consultar a un profesional. Tomy no diagnostica.</p>
+      </div>
+      <div class="big-card bc-able reveal d2">
+        <span class="tag" style="background:#fff;color:#5a5cff">Capacidades diferentes</span>
+        <h3>Un perfil de apoyos para cada chico</h3>
+        <ul><li>TEA: rutinas visuales, lenguaje claro, menos estímulos.</li><li>TDAH: tareas en pedacitos, pausas y recompensas frecuentes.</li><li>Dislexia, baja visión, audición o motricidad: letra grande, todo en voz alta, subtítulos, control por voz.</li><li>Tableros de pictogramas para chicos que no hablan.</li></ul>
+        <p class="note">Un complemento para las familias y los profesionales, nunca un reemplazo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILIES / SCHOOLS -->
+<section class="sec" id="familias" style="background:var(--cream2)">
+  <div class="wrap">
+    <span class="eyebrow reveal">Familias y colegios</span>
+    <h2 class="h2 reveal d1">El adulto pone el marco.<br><span class="grad">El chico se mueve libre adentro.</span></h2>
+    <div class="duo">
+      <div class="panel reveal d1">
+        <span class="tag">Para padres</span>
+        <h3>Tomy para los padres</h3>
+        <div class="dash"><div><small>Matemática</small><b>Va bien</b><div class="bar2"><i style="--w:78%"></i></div></div><div><small>Lengua</small><b>Repasar tildes</b><div class="bar2"><i style="--w:52%"></i></div></div><div><small>Esta semana</small><b>5 tareas</b><div class="bar2"><i style="--w:90%"></i></div></div></div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div><b>Ve todo, siempre</b><span>Cada charla, cada tarea y cada cosa creada, a cualquier edad. Con resumen semanal para no tener que leerlo todo.</span></div></div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><b>Le pregunta a Tomy</b><span>"¿Cómo viene en matemática?" "¿Cómo enseñan hoy a dividir?" Reportes a pedido y ayuda para acompañar sin hacerle la tarea.</span></div></div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><b>Tiempo, funciones y alertas</b><span>Minutos por día, horarios, qué se prende y qué no, y avisos al instante si hay una señal de riesgo.</span></div></div>
+      </div>
+      <div class="panel reveal d2">
+        <span class="tag">Para colegios</span>
+        <h3>TOMY en el aula</h3>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><div><b>Panel docente</b><span>El docente arma su aula y ve cómo avanza cada alumno y el grupo: qué dominan y qué cuesta.</span></div></div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><div><b>Consignas para todos</b><span>Manda una actividad y cada alumno la hace con Tomy a su ritmo, en clase o en casa.</span></div></div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><div><b>Modo aula</b><span>Tomy en la pantalla o la tele del aula, para preguntas, cuentos y desafíos por equipos.</span></div></div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></div><div><b>Inclusión y puente con la familia</b><span>Cada alumno trabaja la misma consigna adaptada a su perfil, y los padres ven lo que hizo en el colegio.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section class="sec safe" id="seguridad">
+  <div class="wrap">
+    <span class="eyebrow reveal">Seguridad infantil</span>
+    <h2 class="h2 reveal d1">Viene prendida.<br><span class="grad">Y el chico no la puede apagar.</span></h2>
+    <p class="lead reveal d2">El adulto puede hacerla más estricta, nunca más floja que el mínimo de cada edad. Y la seguridad no se paga: es igual en el plan gratis y en el pago.</p>
+    <div class="safe-grid">
+      <div>
+        <h3 class="reveal" style="font-size:24px;margin-bottom:18px">Lo que Tomy nunca hace</h3>
+        <div class="never">
+          <div class="reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg>Contenido adulto, violento, drogas o apuestas</div>
+          <div class="reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg>Pedir datos: apellido, dirección, escuela, teléfono</div>
+          <div class="reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg>Guardar secretos o decir que es "su mejor amigo"</div>
+          <div class="reveal d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg>Mandar links raros o bajar cosas por su cuenta</div>
+          <div class="reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg>Imágenes de personas reales o de otros chicos</div>
+          <div class="reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg>Notificaciones para que vuelva o "te extrañé"</div>
+        </div>
+        <div class="shield reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Si un chico cuenta algo que lo pone en riesgo, Tomy lo contiene, le dice que no es su culpa, le muestra a quién pedir ayuda y avisa al adulto al instante.</span></div>
+      </div>
+      <div>
+        <h3 class="reveal" style="font-size:24px;margin-bottom:18px">Filtros en tres capas</h3>
+        <div class="layers">
+          <div class="layer reveal d1"><b>1 · Lo que entra</b><span>Se revisa lo que el chico escribe, dice o sube antes de que llegue a la IA.</span></div>
+          <div class="layer reveal d2"><b>2 · Lo que sale</b><span>Cada respuesta e imagen se revisa antes de mostrarla. Si algo no pasa, Tomy dice otra cosa.</span></div>
+          <div class="layer reveal d3"><b>3 · El adulto</b><span>Resumen de la actividad y alertas, para acompañar sin tener que vigilar todo el tiempo.</span></div>
+        </div>
+        <div class="shield reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Sin publicidad, sin compras que el chico pueda tocar, y nada de lo que hace se vende ni se usa para publicidad.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVICES -->
+<section class="sec">
+  <div class="wrap">
+    <span class="eyebrow reveal">Dónde funciona</span>
+    <h2 class="h2 reveal d1">En todo lo que haya<br><span class="grad">en casa o en el aula.</span></h2>
+    <p class="lead reveal d2">Tomy es el mismo en todos lados, y el chico sigue donde dejó.</p>
+    <div class="devices">
+      <div class="dev reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><b>Celular y tablet</b><span>Android, iPhone y iPad</span></div>
+      <div class="dev reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg><b>Computadora</b><span>Windows, Mac y Chromebook</span></div>
+      <div class="dev reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg><b>Televisor</b><span>Android TV, Google TV, Fire TV, Samsung y LG</span></div>
+      <div class="dev reveal d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="9" width="10" height="6" rx="1.5"/><path d="M12 9V5M9 5h6"/></svg><b>Tele no tan smart</b><span>Con un stick tipo Chromecast o Fire TV</span></div>
+    </div>
+    <div class="install">
+      <div class="inst reveal d1"><div class="k">1</div><div><b>Se instala desde un link</b><span>Entrás a la página, tocás "Instalar" y queda con su ícono como cualquier app.</span></div></div>
+      <div class="inst reveal d2"><div class="k">2</div><div><b>Descarga directa</b><span>Archivo para Android y teles Android, e instaladores para compus.</span></div></div>
+      <div class="inst reveal d3"><div class="k">3</div><div><b>Tiendas, después</b><span>Google Play, App Store y tiendas de televisores, cuando esté probado.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="sec" style="background:var(--cream2)">
+  <div class="wrap">
+    <span class="eyebrow reveal">Gratis y pago</span>
+    <h2 class="h2 reveal d1">Gratis de verdad.<br><span class="grad">Y el pago, vale la pena.</span></h2>
+    <p class="lead reveal d2">Con la versión gratis un chico ya puede usar Tomy todos los días para la escuela. El plan pago suma más creación, más hermanos y más herramientas para el adulto.</p>
+    <div class="plans">
+      <div class="plan reveal d1"><h3>Gratis</h3><div class="pz">Para usar todos los días</div><ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Charla con Tomy por voz y texto, con un tope diario amplio</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Ayuda con la tarea en todas las materias</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Compañero de aventuras completo</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Desafío del día y juegos para aprender</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Algunos dibujos y cuentos cortos por día</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>1 perfil de chico y panel básico del adulto</li></ul></div>
+      <div class="plan pro reveal d2"><h3>TOMY Plus</h3><div class="pz">Para la familia que quiere todo</div><ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Charla sin tope práctico</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Muchos más dibujos, estilos, cuentos largos y cómics para imprimir</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Todos los juegos, con juegos nuevos cada mes</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Hasta 4 o 5 chicos en la misma cuenta</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Panel completo: progreso por materia y resumen semanal</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Ropa y accesorios extra para Tomy</li></ul></div>
+    </div>
+    <div class="always reveal">El chico nunca ve un cartel de pago. Si llega al tope, Tomy le dice "por hoy llegamos hasta acá, mañana seguimos".</div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="sec final">
+  <div class="wrap">
+    <img class="face reveal" src="tomy-face.jpg" alt="">
+    <h2 class="reveal d1">Su propia IA.<br><span class="grad">Su propio compañero.</span></h2>
+    <p class="reveal d2">TOMY KIDS AI está en desarrollo en Argentina. Ya podés charlar con un primer prototipo de Tomy.</p>
+    <div class="ctas reveal d3">
+      <a class="btn btn-sun" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>Probar el prototipo</a>
+      <button class="btn btn-ghost" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir esta página</button>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 TOMY KIDS AI · Hecho en Argentina</span><span>Las funciones que se muestran son el concepto del producto y pueden cambiar.</span></div></footer>
+<div class="toast" id="toast">¡Link copiado!</div>
+
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// stars
+(()=>{const s=document.getElementById('stars');for(let i=0;i<70;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.top=Math.random()*70+'%';e.style.animationDelay=(-Math.random()*4)+'s';e.style.animationDuration=(2+Math.random()*4)+'s';if(Math.random()>.85){e.style.width=e.style.height='3px'}s.appendChild(e)}})();
+// nav
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+// marquee
+(()=>{const q=["¿Por qué el cielo es celeste?","Ayudame con las fracciones","Quiero hacer mi propio juego","Contame un cuento de dragones","¿Cómo hago un mod de Minecraft?","Tomy, ¿jugamos a las adivinanzas?","No entiendo la tarea de lengua","Quiero tener un canal de YouTube","Dibujame un dinosaurio jugando al fútbol","¿Cómo se hace un volcán de bicarbonato?","Tengo prueba de historia el jueves","¿Qué es un agujero negro?"];const t=document.getElementById('track');const h=q.map(x=>'<span><em>“</em>'+x+'</span>').join('');t.innerHTML=h+h})();
+// hero bubbles
+(()=>{const conv=[["Sofi, 8","Tomy, ¿me ayudás con la tarea?","¡Obvio! Sacale una foto a la hoja y arrancamos."],["Benja, 11","Quiero hacer mi propio videojuego","¡Vamos! ¿De qué se trata? ¿Quién es el héroe?"],["Mati, 5","¿Por qué los leones tienen melena?","¡Para verse grandotes y valientes! Como yo cuando sea grande."],["Lu, 13","Quiero arrancar un canal de YouTube","Genial. Armemos el plan: tema, nombre y tu primer guion."]];
+const bk=document.getElementById('bk'),bt=document.getElementById('bt');let i=0;
+function show(){const c=conv[i%conv.length];bk.querySelector('small').textContent=c[0];bk.querySelector('span').textContent=c[1];bt.querySelector('span').textContent=c[2];bk.classList.add('show');setTimeout(()=>bt.classList.add('show'),1100);setTimeout(()=>{bk.classList.remove('show');bt.classList.remove('show')},5200);i++}
+setTimeout(()=>{show();setInterval(show,6000)},1200)})();
+// tilt
+(()=>{const c=document.getElementById('card3d');if(RM||matchMedia('(hover:none)').matches)return;addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`},{passive:true})})();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.panel').forEach(el=>io.observe(el));
+// age demo
+(()=>{const T=[
+ {r:[1,3],n:"Peque",d:"Botones grandes, imágenes, sonidos y voz. Sin texto.",m:"Siempre con un adulto",a:"¡Mirá, gotitas! Plic, plic, plic. Las nubes están llenas de agua y la dejan caer. ¿Hacemos juntos el ruido de la lluvia?"},
+ {r:[4,6],n:"Explorador",d:"Habla por voz y toca opciones con dibujos.",m:"Usa a Tomy solo, con opciones guiadas",a:"Las nubes son como esponjas gigantes que van juntando agüita. Cuando se llenan muchísimo… ¡splash!, la sueltan. ¿Querés que dibujemos una nube llena de gotas?"},
+ {r:[7,9],n:"Aprendiz",d:"Escribe o habla, y lee respuestas cortas.",m:"Usa a Tomy solo",a:"El sol calienta el agua de los ríos y del mar, y la convierte en vapor. Ese vapor sube, se enfría y forma las nubes. Cuando las gotitas se juntan y pesan mucho, caen. ¿Sabés cómo se llama ese viaje del agua?"},
+ {r:[10,12],n:"Inventor",d:"Chatea como con un asistente, con herramientas.",m:"Usa a Tomy solo",a:"Es el ciclo del agua: evaporación, condensación y precipitación. El vapor se condensa en gotitas alrededor de partículas de polvo, y cuando son muy pesadas para flotar, llueve. ¿Armamos un experimento con un frasco y hielo para verlo en tu casa?"},
+ {r:[13,15],n:"Creador",d:"Asistente casi completo, con tono más grande.",m:"Usa a Tomy solo",a:"Llueve cuando el aire húmedo sube y se enfría hasta su punto de rocío. El vapor se condensa sobre núcleos como polvo o sal, y las gotas crecen al chocar entre sí hasta que la corriente de aire ya no las sostiene. Si querés, lo conectamos con lo que estás viendo en Física o Geografía."}];
+const r=document.getElementById('ageR'),n=document.getElementById('ageN'),tr=document.getElementById('tramo'),md=document.getElementById('mode'),an=document.getElementById('ans');let cur=-1,timer;
+function type(txt){clearInterval(timer);if(RM){an.textContent=txt;return}let k=0;an.innerHTML='<span class="cur"></span>';timer=setInterval(()=>{k+=2;an.innerHTML=txt.slice(0,k)+'<span class="cur"></span>';if(k>=txt.length){clearInterval(timer);an.textContent=txt}},18)}
+function upd(){const v=+r.value;n.textContent=v;r.style.setProperty('--p',((v-1)/14*100)+'%');const i=T.findIndex(t=>v>=t.r[0]&&v<=t.r[1]);if(i!==cur){cur=i;const t=T[i];tr.innerHTML=t.n+' · '+t.r[0]+' a '+t.r[1]+'<span>'+t.d+'</span>';md.textContent=t.m;type(t.a)}}
+r.addEventListener('input',upd);
+const once=new IntersectionObserver(e=>{if(e[0].isIntersecting){upd();once.disconnect()}},{threshold:.3});once.observe(an);
+r.style.setProperty('--p',(6/14*100)+'%')})();
+// school steps
+(()=>{const steps=[...document.querySelectorAll('.step')],scr=[...document.querySelectorAll('.scr')];let i=0,auto;
+function go(k){i=k;steps.forEach((s,j)=>s.classList.toggle('on',j===k));scr.forEach((s,j)=>s.classList.toggle('on',j===k));if(k===3)confetti()}
+function start(){clearInterval(auto);auto=setInterval(()=>go((i+1)%4),3800)}
+steps.forEach((s,k)=>s.addEventListener('click',()=>{go(k);start()}));
+const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){start();o.disconnect()}},{threshold:.3});o.observe(document.querySelector('.phone'));
+function confetti(){const c=document.getElementById('confetti');c.innerHTML='';if(RM)return;const col=['#ffc24b','#ff8a3d','#ff6b8b','#4fd6a4','#7cc8ff'];for(let j=0;j<40;j++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=col[j%5];e.style.animationDelay=(-Math.random()*3)+'s';e.style.animationDuration=(2+Math.random()*2)+'s';c.appendChild(e)}}})();
+// pixel sprite
+(()=>{const p=document.getElementById('pix');const art=["..0000..",".011110.","01211210","01111110","01133110",".011110.","..1..1..",".11..11."];const col={0:'#8b4a1f',1:'#ffb347',2:'#2a1442',3:'#ff6b8b'};const cells=[];art.join('').split('').forEach(ch=>{const i=document.createElement('i');p.appendChild(i);cells.push([i,ch])});
+let drawn=false;const o=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!drawn){drawn=true;cells.forEach(([i,ch],k)=>{if(ch!=='.')setTimeout(()=>i.style.background=col[ch],RM?0:k*28)})}},{threshold:.4});o.observe(p)})();
+// share
+document.getElementById('share').addEventListener('click',async()=>{const d={title:'TOMY KIDS AI',text:'Mirá Tomy, una IA hecha para chicos:',url:location.href};try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(location.href);const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}}catch(e){}});
+</script>
+</body>
+</html>
