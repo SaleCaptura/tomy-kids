@@ -140,21 +140,21 @@ async function think(contents,onText,signal){
  mIdx=0;/* cada vez arranca por el más rápido */
  for(;mIdx<MODELS.length;mIdx++){
   const url=PROXY?PROXY+'?model='+MODELS[mIdx]:`https://generativelanguage.googleapis.com/v1beta/models/${MODELS[mIdx]}:streamGenerateContent?alt=sse`;
-  const ac=new AbortController(),onAb=()=>ac.abort();if(signal){if(signal.aborted)ac.abort();else signal.addEventListener('abort',onAb,{once:true})}
-  const tm=setTimeout(()=>ac.abort(),mIdx<MODELS.length-1?7000:20000);/* si un modelo tarda en arrancar, pasa al siguiente */
-  let res;try{res=await fetch(url,{method:'POST',signal:ac.signal,headers:PROXY?{'Content-Type':'application/json'}:{'Content-Type':'application/json','x-goog-api-key':KEY},body:JSON.stringify({systemInstruction:{parts:[{text:SYS()}]},contents,
+  let tm;const late=new Promise((_,no)=>tm=setTimeout(()=>no({name:'Late'}),mIdx<MODELS.length-1?7000:20000));/* si un modelo tarda en arrancar, pasa al siguiente */
+  let res;try{res=await Promise.race([late,fetch(url,{method:'POST',signal,headers:PROXY?{'Content-Type':'application/json'}:{'Content-Type':'application/json','x-goog-api-key':KEY},body:JSON.stringify({systemInstruction:{parts:[{text:SYS()}]},contents,
    generationConfig:{temperature:.95,maxOutputTokens:1200,thinkingConfig:{thinkingLevel:'minimal'}},
-   safetySettings:['HARM_CATEGORY_HARASSMENT','HARM_CATEGORY_HATE_SPEECH','HARM_CATEGORY_SEXUALLY_EXPLICIT','HARM_CATEGORY_DANGEROUS_CONTENT'].map(category=>({category,threshold:'BLOCK_MEDIUM_AND_ABOVE'}))})})}catch(e){clearTimeout(tm);if(signal&&signal.aborted)throw e;if(mIdx<MODELS.length-1)continue;throw{code:'http',msg:'tiempo'}}
+   safetySettings:['HARM_CATEGORY_HARASSMENT','HARM_CATEGORY_HATE_SPEECH','HARM_CATEGORY_SEXUALLY_EXPLICIT','HARM_CATEGORY_DANGEROUS_CONTENT'].map(category=>({category,threshold:'BLOCK_MEDIUM_AND_ABOVE'}))})})])}catch(e){clearTimeout(tm);if(signal&&signal.aborted)throw e;if(mIdx<MODELS.length-1)continue;throw{code:'http',msg:'tiempo'}}
   clearTimeout(tm);
   if(res.status===404||(res.status===400&&mIdx<MODELS.length-1&&!(await res.clone().text()).includes('API key')))continue;
   if(res.status===400||res.status===401||res.status===403){const t=await res.text();throw{code:'key',msg:t}}
   if((res.status===429||res.status>=500)&&mIdx<MODELS.length-1)continue;/* modelo saturado: probar el siguiente */
   if(res.status===429)throw{code:'rate'};
   if(!res.ok)throw{code:'http',msg:res.status};
-  const rd=res.body.getReader(),dec=new TextDecoder();let buf='',full='';
+  const rd=res.body.getReader(),dec=new TextDecoder();let buf='',full='';let fin=false;
   for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
    while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith('data:'))continue;
-    try{const j=JSON.parse(line.slice(5));const parts=j.candidates?.[0]?.content?.parts||[];for(const p of parts)if(p.text&&!p.thought){full+=p.text;onText(full)}}catch(e){}}}
+    try{const j=JSON.parse(line.slice(5));const parts=j.candidates?.[0]?.content?.parts||[];if(j.candidates?.[0]?.finishReason)fin=true;for(const p of parts)if(p.text&&!p.thought){full+=p.text;onText(full)}}catch(e){}}}
+  if(!fin&&mIdx<MODELS.length-1&&!(signal&&signal.aborted))continue;/* se cortó a la mitad: reintentar */
   return full}
  throw{code:'model'}}
 
