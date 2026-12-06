@@ -144,7 +144,7 @@ async function think(contents,onText,signal){
   const tm=setTimeout(()=>ac.abort(),mIdx<MODELS.length-1?7000:20000);/* si un modelo tarda en arrancar, pasa al siguiente */
   let res;try{res=await fetch(url,{method:'POST',signal:ac.signal,headers:PROXY?{'Content-Type':'application/json'}:{'Content-Type':'application/json','x-goog-api-key':KEY},body:JSON.stringify({systemInstruction:{parts:[{text:SYS()}]},contents,
    generationConfig:{temperature:.95,maxOutputTokens:1200,thinkingConfig:{thinkingLevel:'minimal'}},
-   safetySettings:['HARM_CATEGORY_HARASSMENT','HARM_CATEGORY_HATE_SPEECH','HARM_CATEGORY_SEXUALLY_EXPLICIT','HARM_CATEGORY_DANGEROUS_CONTENT'].map(category=>({category,threshold:'BLOCK_LOW_AND_ABOVE'}))})})}catch(e){clearTimeout(tm);if(signal&&signal.aborted)throw e;if(mIdx<MODELS.length-1)continue;throw{code:'http',msg:'tiempo'}}
+   safetySettings:['HARM_CATEGORY_HARASSMENT','HARM_CATEGORY_HATE_SPEECH','HARM_CATEGORY_SEXUALLY_EXPLICIT','HARM_CATEGORY_DANGEROUS_CONTENT'].map(category=>({category,threshold:'BLOCK_MEDIUM_AND_ABOVE'}))})})}catch(e){clearTimeout(tm);if(signal&&signal.aborted)throw e;if(mIdx<MODELS.length-1)continue;throw{code:'http',msg:'tiempo'}}
   clearTimeout(tm);
   if(res.status===404||(res.status===400&&mIdx<MODELS.length-1&&!(await res.clone().text()).includes('API key')))continue;
   if(res.status===400||res.status===401||res.status===403){const t=await res.text();throw{code:'key',msg:t}}
@@ -216,6 +216,7 @@ async function turn(text){phase='think';clearTimeout(silenceT);try{rec.abort()}c
  const feed=fin=>{let rest=body.slice(spoken),m;while((m=rest.match(/^[\s\S]*?[.!?…](?=\s)/))){if(m[0].trim())speakLine(m[0]);spoken+=m[0].length;rest=body.slice(spoken)}if(fin&&rest.trim()){speakLine(rest);spoken=body.length}};
  try{const full=await think(hist,t=>{const m=t.match(/^\s*\[([a-záéíóú]+)\]\s*/i);if(m&&!got){got=true;setMood(MOODS[norm(m[1])]||'happy')}
    if(/^\s*\[[^\]]*$/.test(t))return;body=t.replace(/^\s*\[[^\]]*\]\s*/,'').replace(/[*#_`]/g,'');if(body){phase='speak';bubble(body);feed(false)}},ctl.signal);
+  if(!full.trim()){hist.pop();const w='Uy, eso no te lo puedo contestar. ¿Probamos con otra cosa? Contame qué te gustaría hacer.';bubble(w);log('bot',w);phase='speak';speakLine(w);return}
   feed(true);hist.push({role:'model',parts:[{text:full}]});const ans=body.trim();if(ans)log('bot',ans);
   if(mood==='festejo')confettiPop();
   if(!ans){phase='speak';speakLine('Uy, me quedé sin palabras. ¿Me lo decís de nuevo?')}
