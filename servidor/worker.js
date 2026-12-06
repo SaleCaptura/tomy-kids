@@ -1,11 +1,11 @@
 // Intermediario de Tomy: guarda la clave de Gemini en secreto (variable GEMINI_KEY)
 // y sólo acepta pedidos desde la página de Tomy.
-const ALLOWED = ['https://salecaptura.github.io'];
+const ALLOWED = ['https://salecaptura.github.io', 'https://tomykids.pages.dev'];
 const MODELS = ['gemini-flash-latest', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') || '';
-    const ok = ALLOWED.includes(origin);
+    const ok = ALLOWED.includes(origin) || /^https:\/\/[a-z0-9-]+\.tomykids\.pages\.dev$/.test(origin);
     const cors = { 'Access-Control-Allow-Origin': ok ? origin : ALLOWED[0], 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     if (req.method !== 'POST' || !ok) return new Response('No permitido', { status: 403, headers: cors });
