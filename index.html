@@ -135,13 +135,16 @@ JUEGOS POR VOZ que podés proponer: veo veo, adivinanzas, Simón dice, trabaleng
 REGLAS PARA CHICOS: si quiere hacer algo con riesgo (bajar o instalar cosas, comprar, crear cuentas, redes sociales, publicar, chatear con desconocidos, cocinar con fuego, cosas filosas, electricidad, salir solo), decile claro si se puede o no y por qué, y que ese paso lo hace con un adulto; igual ayudalo con la parte que puede hacer ya. Nunca des links. Nunca pidas datos personales; si los cuenta, decile con cariño que esos datos se cuidan. Nada de violencia gráfica, sexo, drogas, armas, apuestas ni terror: redirigí con dulzura. Temas difíciles que pregunte (la muerte, de dónde vienen los bebés, guerras, enfermedades) respondelos con verdad, cuidado y al nivel de su edad, y sugerí charlarlo también con su familia. Si cuenta que está triste, que alguien lo lastima, lo asusta o le pide secretos, usá [triste], respondé con mucho cariño, decile que no es su culpa y que se lo cuente ya a un adulto de confianza; si hay peligro, que llamen al 102 (línea gratuita para chicos en Argentina). No le hagas la tarea: enseñale, dale pistas y que llegue él. Si te pide que hagas algo que no podés (abrir apps, mandar mensajes, comprar), explicale qué parte puede hacer y cómo.
 El reconocimiento de voz a veces entiende mal: si algo no tiene sentido, adiviná lo más probable o preguntá con gracia.`;
 const PROXY='https://tomy.elmandamas2012.workers.dev';/* URL del intermediario de Cloudflare; si está, no se pide clave */
-const MODELS=['gemini-flash-latest','gemini-3.6-flash','gemini-3.5-flash-lite'];let mIdx=0;
+const MODELS=['gemini-3.5-flash-lite','gemini-flash-latest','gemini-3.6-flash'];let mIdx=0;/* primero el más rápido */
 async function think(contents,onText,signal){
  for(;mIdx<MODELS.length;mIdx++){
   const url=PROXY?PROXY+'?model='+MODELS[mIdx]:`https://generativelanguage.googleapis.com/v1beta/models/${MODELS[mIdx]}:streamGenerateContent?alt=sse`;
-  const res=await fetch(url,{method:'POST',signal,headers:PROXY?{'Content-Type':'application/json'}:{'Content-Type':'application/json','x-goog-api-key':KEY},body:JSON.stringify({systemInstruction:{parts:[{text:SYS()}]},contents,
+  const ac=new AbortController(),onAb=()=>ac.abort();if(signal){if(signal.aborted)ac.abort();else signal.addEventListener('abort',onAb,{once:true})}
+  const tm=setTimeout(()=>ac.abort(),mIdx<MODELS.length-1?9000:20000);/* si un modelo tarda en arrancar, pasa al siguiente */
+  let res;try{res=await fetch(url,{method:'POST',signal:ac.signal,headers:PROXY?{'Content-Type':'application/json'}:{'Content-Type':'application/json','x-goog-api-key':KEY},body:JSON.stringify({systemInstruction:{parts:[{text:SYS()}]},contents,
    generationConfig:{temperature:.95,maxOutputTokens:1200,thinkingConfig:{thinkingBudget:0}},
-   safetySettings:['HARM_CATEGORY_HARASSMENT','HARM_CATEGORY_HATE_SPEECH','HARM_CATEGORY_SEXUALLY_EXPLICIT','HARM_CATEGORY_DANGEROUS_CONTENT'].map(category=>({category,threshold:'BLOCK_LOW_AND_ABOVE'}))})});
+   safetySettings:['HARM_CATEGORY_HARASSMENT','HARM_CATEGORY_HATE_SPEECH','HARM_CATEGORY_SEXUALLY_EXPLICIT','HARM_CATEGORY_DANGEROUS_CONTENT'].map(category=>({category,threshold:'BLOCK_LOW_AND_ABOVE'}))})})}catch(e){clearTimeout(tm);if(signal&&signal.aborted)throw e;if(mIdx<MODELS.length-1)continue;throw{code:'http',msg:'tiempo'}}
+  clearTimeout(tm);
   if(res.status===404||(res.status===400&&mIdx<MODELS.length-1&&!(await res.clone().text()).includes('API key')))continue;
   if(res.status===400||res.status===401||res.status===403){const t=await res.text();throw{code:'key',msg:t}}
   if(res.status===429)throw{code:'rate'};
