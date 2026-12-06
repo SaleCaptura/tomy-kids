@@ -256,7 +256,9 @@ function playSeg(n){if(!clipOn||!SEG[n])return;seg=n;try{vid.currentTime=SEG[n][
 function useClip(blob){vid.src=URL.createObjectURL(blob);vid.onloadeddata=()=>{clipOn=true;film.classList.add('clip');playSeg('wave');$('#clipInfo').textContent='¡Listo! Tomy ya se mueve en video.'};vid.onerror=()=>{$('#clipInfo').textContent='No pude abrir ese video. Probá con el .mp4 que baja Canva.'}}
 const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('tomy',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 async function saveClip(b){try{const d=await idb();d.transaction('f','readwrite').objectStore('f').put(b,'clip')}catch(e){}}
-async function loadClip(){try{const d=await idb();const g=d.transaction('f').objectStore('f').get('clip');g.onsuccess=()=>{if(g.result)useClip(g.result)}}catch(e){}}
+async function loadClip(){/* primero el video que viene con la app; si no está, el que se cargó a mano */
+ try{const r=await fetch('tomy.mp4',{method:'HEAD',cache:'no-store'});if(r.ok){vid.src='tomy.mp4';vid.onloadeddata=()=>{clipOn=true;film.classList.add('clip');playSeg('wave');const pn=$('#clipFile').closest('.panel');if(pn)pn.style.display='none'};return}}catch(e){}
+ try{const d=await idb();const g=d.transaction('f').objectStore('f').get('clip');g.onsuccess=()=>{if(g.result)useClip(g.result)}}catch(e){}}
 $('#clipFile').onchange=e=>{const f=e.target.files[0];if(!f)return;useClip(f);saveClip(f)};
 loadClip();
 const MSEG={happy:'wave',festejo:'jump',giggle:'laugh',wow:'jump'};
