@@ -140,13 +140,13 @@ VIDEOS PARA EL COLEGIO: si te pide hacer un video o una presentación sobre un t
 const PROXY='https://tomy.elmandamas2012.workers.dev';/* URL del intermediario de Cloudflare; si está, no se pide clave */
 const MODELS=['gemini-3.5-flash-lite','gemini-3.5-flash-lite','gemini-3.6-flash','gemini-flash-latest'];let mIdx=0;/* primero el más rápido */
 const LOOKUP=/https?:\/\/|www\.|\.com|juego|jueg|mod|sprite|personaje|youtuber|youtube|canal|minecraft|roblox|fortnite|among|sonic|mario|pokemon|pokémon|zelda|brawl|free ?fire|gta|skin|app|qu[eé] es|qui[eé]n es|conoc[eé]s|viste/i;
-async function think(contents,onText,signal){
+async function think(contents,onText,signal,sys){
  const last=(contents[contents.length-1]?.parts?.[0]?.text)||'';let media=contents.some(m=>m.parts.some(p=>p.file_data||p.inline_data));let tools=!contents.some(m=>m.parts.some(p=>p.file_data))&&LOOKUP.test(last)?[{google_search:{}},...(/https?:\/\/|www\./i.test(last)?[{url_context:{}}]:[])]:null;
  mIdx=0;/* cada vez arranca por el más rápido */
  for(;mIdx<MODELS.length;mIdx++){
   const url=PROXY?PROXY+'?model='+MODELS[mIdx]:`https://generativelanguage.googleapis.com/v1beta/models/${MODELS[mIdx]}:streamGenerateContent?alt=sse`;
   let tm;const late=new Promise((_,no)=>tm=setTimeout(()=>no({name:'Late'}),mIdx<MODELS.length-1?(media?25000:tools?12000:7000):25000));/* si un modelo tarda en arrancar, pasa al siguiente */
-  let res;try{res=await Promise.race([late,fetch(url,{method:'POST',signal,headers:PROXY?{'Content-Type':'application/json'}:{'Content-Type':'application/json','x-goog-api-key':KEY},body:JSON.stringify({systemInstruction:{parts:[{text:SYS()}]},contents,...(tools?{tools}:{}),
+  let res;try{res=await Promise.race([late,fetch(url,{method:'POST',signal,headers:PROXY?{'Content-Type':'application/json'}:{'Content-Type':'application/json','x-goog-api-key':KEY},body:JSON.stringify({systemInstruction:{parts:[{text:sys||SYS()}]},contents,...(tools?{tools}:{}),
    generationConfig:{temperature:.95,maxOutputTokens:1200,thinkingConfig:{thinkingLevel:'minimal'}},
    safetySettings:['HARM_CATEGORY_HARASSMENT','HARM_CATEGORY_HATE_SPEECH','HARM_CATEGORY_SEXUALLY_EXPLICIT','HARM_CATEGORY_DANGEROUS_CONTENT'].map(category=>({category,threshold:'BLOCK_MEDIUM_AND_ABOVE'}))})})])}catch(e){clearTimeout(tm);if(signal&&signal.aborted)throw e;if(mIdx<MODELS.length-1)continue;throw{code:'http',msg:'tiempo'}}
   clearTimeout(tm);
@@ -275,13 +275,13 @@ async function makeImage(prompt){artOpen('<div class="spin"></div><b>Tomy está 
 function wrapTxt(c,t,x,y,mw,lh){const ws=t.split(' ');let l='',ls=[];for(const w of ws){const k=l?l+' '+w:w;if(c.measureText(k).width>mw&&l){ls.push(l);l=w}else l=k}if(l)ls.push(l);ls=ls.slice(-4);ls.forEach((z,i)=>c.fillText(z,x,y-(ls.length-1-i)*lh));return ls.length}
 async function makeVideo(tema){artBusy=true;artOpen('<div class="spin"></div><b>Tomy está armando tu video…</b><small id="vidSt">Pensando las escenas</small>');
  try{const ask=`Armá el guion de un video corto para el colegio sobre: "${tema}", para un chico de ${ageN} años. Respondé SOLO con JSON, sin nada más: {"titulo":"...","escenas":[{"texto":"lo que narra Tomy en 1 o 2 oraciones simples, correctas y para su edad","imagen":"descripción en inglés de una ilustración educativa para esa escena, sin texto escrito"}]} con 5 escenas.`;
-  const out=await think([{role:'user',parts:[{text:ask}]}],()=>{},new AbortController().signal);const plan=JSON.parse(out.slice(out.indexOf('{'),out.lastIndexOf('}')+1));
+  const out=await think([{role:'user',parts:[{text:ask}]}],()=>{},new AbortController().signal,'Sos guionista de videos educativos para chicos de Argentina: contenido correcto, claro, positivo y apto para su edad, en español rioplatense simple. Respondés únicamente con JSON válido, sin texto antes ni después.');const plan=JSON.parse(out.slice(out.indexOf('{'),out.lastIndexOf('}')+1));
   const sc=(plan.escenas||[]).slice(0,6).filter(x=>x&&x.texto);if(!sc.length)throw 0;const st=t=>{const e=$('#vidSt');if(e)e.textContent=t};
   st('Dibujando las escenas (0 de '+sc.length+')');let n=0;
   const imgs=await Promise.all(sc.map(x=>drawImg(x.imagen||x.texto).then(u=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u})).catch(()=>null).finally(()=>st('Dibujando las escenas ('+(++n)+' de '+sc.length+')'))));
   st('Poniéndole la voz');ensureAudio();const bufs=await Promise.all(sc.map(x=>useCloud()&&actx?cloudSynth(x.texto).catch(()=>null):Promise.resolve(null)));
   playVideo(plan.titulo||tema,sc,imgs,bufs)}
- catch(e){console.log('VIDERR',e&&(e.message||JSON.stringify(e)));artBusy=false;artClose();const w='Uy, no me salió el video esta vez. ¿Probamos de nuevo?';bubble(w);log('warn',w);phase='speak';speakLine(w)}}
+ catch(e){artBusy=false;artClose();const w='Uy, no me salió el video esta vez. ¿Probamos de nuevo?';bubble(w);log('warn',w);phase='speak';speakLine(w)}}
 async function playVideo(titulo,sc,imgs,bufs){const a=artOpen('<canvas width="1280" height="720"></canvas><div class="row" id="vidRow"><button class="chip" id="vidX">Cerrar</button></div>');a.querySelector('#vidX').onclick=()=>{stopV=true;artClose()};
  const cv=a.querySelector('canvas'),c=cv.getContext('2d');let stopV=false,recd=null,chunks=[],mime='';
  try{const dest=actx.createMediaStreamDestination();const ms=cv.captureStream(30);dest.stream.getAudioTracks().forEach(t=>ms.addTrack(t));mime=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';if(mime){recd=new MediaRecorder(ms,{mimeType:mime});recd.ondataavailable=e=>e.data.size&&chunks.push(e.data);recd.start(500)}a._dest=dest}catch(e){recd=null}
