@@ -151,8 +151,8 @@ async function think(contents,onText,signal){
 
 /* ---------- voz de Tomy: Piper (voz argentina) con respaldo del navegador ---------- */
 window.PIPER_LENGTH=1.22;const PITCH=1.3,VOICE_ID='es_AR-daniela-high';let piperOK=null,actx=null,an=null,curSrc=null;
-function ensureAudio(){if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();an=actx.createAnalyser();an.fftSize=512;an.connect(actx.destination)}if(actx.state==='suspended')actx.resume()}
-async function loadPiper(){if('speechSynthesis'in window)pickVoice();if(!usePiper()){piperOK=false;$('#voiceInfo').textContent='Voz: '+(esVoice?esVoice.name:'del navegador')+'.';return false}if(piperOK!==null)return piperOK;
+function ensureAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}/* iPhone: que suene aunque esté en silencio */if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();an=actx.createAnalyser();an.fftSize=512;an.connect(actx.destination)}if(actx.state==='suspended')actx.resume()}
+async function loadPiper(){if('speechSynthesis'in window)pickVoice();if(useCloud()){piperOK=false;$('#voiceInfo').textContent='Voz: Tomy en la nube.';return false}if(!usePiper()){piperOK=false;$('#voiceInfo').textContent='Voz: '+(esVoice?esVoice.name:'del navegador')+'.';return false}if(piperOK!==null)return piperOK;
  if(!window.PiperTTS)await new Promise(ok=>{const sc=document.createElement('script');sc.src='piper.js';sc.onload=sc.onerror=ok;document.head.append(sc)});/* la voz pesada se baja sólo si se usa */
  if(!window.PiperTTS){piperOK=false;return false}
  try{$('#voiceInfo').textContent='Cargando la voz argentina de Tomy (la primera vez tarda un poco)…';
@@ -161,11 +161,11 @@ async function loadPiper(){if('speechSynthesis'in window)pickVoice();if(!usePipe
  catch(e){console.warn('piper',e);piperOK=false;$('#voiceInfo').textContent='No se pudo cargar la voz argentina; uso la voz del navegador.'}
  return piperOK}
 async function synth(text){const wav=await PiperTTS.predict({text,voiceId:VOICE_ID});return actx.decodeAudioData(await wav.arrayBuffer())}
-function playBuf(b){return new Promise(ok=>{const s=actx.createBufferSource();s.buffer=b;s.playbackRate.value=PITCH;s.connect(an);curSrc=s;s.onended=()=>{curSrc=null;ok()};s.start()})}
+function playBuf(b,rate){return new Promise(ok=>{const s=actx.createBufferSource();s.buffer=b;s.playbackRate.value=rate||PITCH;s.connect(an);curSrc=s;s.onended=()=>{curSrc=null;ok()};s.start()})}
 let esVoice=null,VSEL='auto';try{VSEL=localStorage.getItem('tomy-vsel')||'auto'}catch(e){}
 const natAR=v=>v.find(x=>/es[-_]AR/i.test(x.lang)&&/natural|online|neural/i.test(x.name));
 function pickVoice(){const v=speechSynthesis.getVoices();const chosen=v.find(x=>x.name===VSEL);esVoice=chosen||natAR(v)||v.find(x=>/es[-_]AR/i.test(x.lang))||v.find(x=>/es[-_](419|US|MX)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null;fillVoices(v)}
-function fillVoices(v){const sel=$('#vsel');if(!sel)return;const es=v.filter(x=>/^es/i.test(x.lang));sel.innerHTML='';[['auto','Automática (la mejor que haya)'],['piper','Piper Daniela (Argentina, gratis)'],...es.map(x=>[x.name,x.name+' · '+x.lang])].forEach(([val,t])=>{const o=document.createElement('option');o.value=val;o.textContent=t;sel.append(o)});sel.value=[...sel.options].some(o=>o.value===VSEL)?VSEL:'auto'}
+function fillVoices(v){const sel=$('#vsel');if(!sel)return;const es=v.filter(x=>/^es/i.test(x.lang));sel.innerHTML='';[['auto','Automática (la mejor que haya)'],['nube','Tomy en la nube (suena bien en todos lados)'],['piper','Piper Daniela (Argentina, en la compu)'],...es.map(x=>[x.name,x.name+' · '+x.lang])].forEach(([val,t])=>{const o=document.createElement('option');o.value=val;o.textContent=t;sel.append(o)});sel.value=[...sel.options].some(o=>o.value===VSEL)?VSEL:'auto'}
 const MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let piperSlow=false;
 function usePiper(){if(VSEL==='piper')return true;if(VSEL!=='auto')return false;if(MOBILE||piperSlow)return false;/* en celus y tablets la voz del aparato es instantánea */return !natAR(speechSynthesis.getVoices())}
 if('speechSynthesis'in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
@@ -173,9 +173,13 @@ function webSay(t){return new Promise(ok=>{if(!('speechSynthesis'in window))retu
  const u=new SpeechSynthesisUtterance(t);u.lang=esVoice?esVoice.lang:'es-MX';if(esVoice)u.voice=esVoice;try{speechSynthesis.resume()}catch(e){}u.pitch=/natural|online|neural/i.test(esVoice&&esVoice.name||'')?1.45:1.5;u.rate=1.08;u.onend=u.onerror=fin;if(MOBILE&&listening===false&&rec)setTimeout(()=>speechSynthesis.speak(u),220);else speechSynthesis.speak(u)})}/* en iPhone el micrófono tarda un poquito en soltar el audio */
 /* cola de frases: sintetiza la siguiente mientras suena la actual */
 let q=[],playing=false,cancelTok=0;
-function speakLine(t){t=t.trim();if(!t)return;const job={t,buf:null};if(piperOK){job.buf=synth(t).catch(()=>null)}q.push(job);if(!playing)pump()}
+/* voz de Tomy en la nube (Workers AI): buena en todos los aparatos, gratis hasta un límite por día */
+const CLOUD_VOICE='selena',CLOUD_RATE=1.12;let cloudOff=false;
+function useCloud(){return PROXY&&!cloudOff&&(VSEL==='auto'||VSEL==='nube')}
+async function cloudSynth(t){const r=await fetch(PROXY+'/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,speaker:CLOUD_VOICE})});if(!r.ok){cloudOff=true;throw new Error('tts '+r.status)}return actx.decodeAudioData(await r.arrayBuffer())}
+function speakLine(t){t=t.trim();if(!t)return;const job={t,buf:null};if(useCloud()&&actx){job.cloud=true;job.buf=cloudSynth(t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'')).catch(()=>null)}else if(piperOK){job.buf=synth(t).catch(()=>null)}q.push(job);if(!playing)pump()}
 async function pump(){playing=true;const tok=cancelTok;talking=true;paint();
- while(q.length&&tok===cancelTok){const j=q.shift();if(j.buf){const t0=performance.now();const b=await j.buf;if(VSEL==='auto'&&performance.now()-t0>2500){piperSlow=true;piperOK=false}/* si la voz argentina tarda, pasa a la del aparato */if(tok!==cancelTok)break;if(b){await playBuf(b);continue}}audioJaw=-1;await webSay(j.t)}
+ while(q.length&&tok===cancelTok){const j=q.shift();if(j.buf){const t0=performance.now();const b=await j.buf;if(!j.cloud&&VSEL==='auto'&&performance.now()-t0>2500){piperSlow=true;piperOK=false}/* si la voz argentina tarda, pasa a la del aparato */if(tok!==cancelTok)break;if(b){await playBuf(b,j.cloud?CLOUD_RATE:PITCH);continue}}audioJaw=-1;await webSay(j.t)}
  playing=false;if(tok===cancelTok){talking=false;paint();onSpeechDone()}}
 function shutUp(){cancelTok++;q=[];try{curSrc&&curSrc.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}playing=false;talking=false;paint()}
 const ad=new Uint8Array(256);
