@@ -203,7 +203,7 @@ let q=[],playing=false,cancelTok=0;
 /* voz de Tomy en la nube (Workers AI): buena en todos los aparatos, gratis hasta un límite por día */
 const CLOUD_VOICE='selena',CLOUD_RATE=1.12;let cloudOff=false;
 /* cupo gratis: cada aparato usa la voz nube hasta CLOUD_DAY_CAP letras por día; después, la del aparato (nunca queda mudo) */
-const CLOUD_DAY_CAP=1500;function cloudUsed(n){const k='tomy-tts-'+new Date().toISOString().slice(0,10);let u=+localStorage.getItem(k)||0;if(n){u+=n;try{localStorage.setItem(k,u)}catch(e){}}return u}
+const CLOUD_DAY_CAP=0;/* plan pago de Cloudflare: sin tope (poner 1500 para volver al tope) */function cloudUsed(n){const k='tomy-tts-'+new Date().toISOString().slice(0,10);let u=+localStorage.getItem(k)||0;if(n){u+=n;try{localStorage.setItem(k,u)}catch(e){}}return u}
 function useCloud(){if(cloudOff&&Date.now()>cloudOff)cloudOff=false;if(!PROXY||cloudOff)return false;if(VSEL==='nube')return true;if(VSEL!=='auto')return false;
  if(!MOBILE&&'speechSynthesis'in window&&natAR(speechSynthesis.getVoices()))return false;/* en la compu con Edge, la voz argentina natural es gratis y mejor */
  return CLOUD_DAY_CAP<=0||cloudUsed()<CLOUD_DAY_CAP}
