@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tomy · charla por voz</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff7a1a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Tomy · charla por voz</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff7a1a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Tomy"><meta name="application-name" content="Tomy"><meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--cr:#fff8ef;--ink:#2b1a0e;--or:#ff7a1a;--or2:#ffb23f;--sav:#3cc4ab;--mut:#8a6d55}
@@ -55,13 +55,60 @@ body.notext .cap,body.notext #logPanel{display:none}body.nomic #toggle,body.nomi
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}.gal button{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:1;background:#f3e2cc;cursor:pointer}.gal img{width:100%;height:100%;object-fit:cover;display:block}.gal i{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:2px 8px;font-style:normal;font-size:13px}
 .art video{max-width:100%;max-height:68%;border-radius:20px;background:#000}
 .rate{display:flex;gap:10px;margin-top:8px}.rate button{border:0;border-radius:999px;background:rgba(255,255,255,.18);font-size:22px;padding:6px 14px;cursor:pointer}.rate button:active{transform:scale(.9)}
+.beta{display:inline-block;margin-bottom:10px;background:#2b1a0e;color:#ffc24b;font:700 13px Outfit,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none}
 .note{background:#fff4d6;border-radius:16px;padding:10px 14px;font-size:14px}
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+textarea,input,select,.msg,.cap p{-webkit-user-select:text;user-select:text}
+button,.chip,label.chip{touch-action:manipulation}
+button:active,.chip:active,.big:active{transform:scale(.97)}
+.wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));padding-top:max(18px,env(safe-area-inset-top))}
+/* pantalla de inicio */
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(120% 80% at 50% 20%,#ffd6a3,#ff9a3c 55%,#ff7a1a);transition:opacity .45s ease,visibility .45s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .face{width:150px;height:150px;border-radius:44px;background:url(icon-512.png) center/cover;box-shadow:0 24px 60px -12px rgba(120,40,0,.55);animation:pop .7s cubic-bezier(.2,1.4,.4,1) both,bob 2.4s ease-in-out .7s infinite}
+#splash h1{font:700 40px Outfit,sans-serif;color:#fff;letter-spacing:.04em;text-shadow:0 4px 18px rgba(120,40,0,.35);animation:pop .7s .15s cubic-bezier(.2,1.4,.4,1) both}
+#splash p{margin:0;color:#fff;font-weight:600;opacity:.9;animation:pop .7s .3s both}
+@keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+/* barra de abajo, como app */
+.tabs{display:none}
+body.tabbed .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,250,243,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #f1dcc6;padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right))}
+.tabs button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font:700 12px Outfit,sans-serif;color:var(--mut);cursor:pointer;position:relative}
+.tabs button i{font-style:normal;font-size:25px;line-height:1;transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+.tabs button.on{color:var(--or)}.tabs button.on i{transform:translateY(-2px) scale(1.15)}
+.tabs button.on::before{content:'';position:absolute;top:-6px;width:34px;height:4px;border-radius:0 0 4px 4px;background:var(--or)}
+.tabs b.dot{position:absolute;top:2px;left:calc(50% + 8px);width:10px;height:10px;border-radius:50%;background:#e2574c;box-shadow:0 0 0 2px #fffaf3}
+body.tabbed.inapp .wrap{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+body.tabbed .app[data-on=charla] [data-tab]:not([data-tab=charla]),body.tabbed .app[data-on=cosas] [data-tab]:not([data-tab=cosas]),body.tabbed .app[data-on=jugar] [data-tab]:not([data-tab=jugar]),body.tabbed .app[data-on=grandes] [data-tab]:not([data-tab=grandes]){display:none!important}
+body.tabbed .app [data-tab]{animation:tabIn .28s ease both}
+@keyframes tabIn{from{opacity:0;transform:translateY(10px)}}
+body.tabbed .app{grid-template-columns:1fr;gap:14px}
+body.tabbed .stage{height:min(56dvh,620px);min-height:300px;border-radius:28px}
+body.tabbed .top{margin-bottom:10px}
+body.tabbed .gal{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+body.tabbed #galPanel,body.tabbed .side>.panel{border-radius:26px}
+body.tabbed .side .big{margin-top:0}
+.tabhead{display:none}body.tabbed .tabhead{display:block;font:700 26px Outfit,sans-serif;margin:4px 4px 0}
+body.tabbed .top h1 span{display:none}
+body.tabbed.inapp .wrap{padding-top:0}
+body.tabbed.inapp .top{position:sticky;top:0;z-index:30;margin:0 -18px 12px;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:rgba(255,248,239,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(241,220,198,.7)}
+body.tabbed.inapp .top h1{font-size:20px}
+#netOff{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:60;background:#2b1a0e;color:#fff;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.2,1.2,.4,1);white-space:nowrap;font-size:14px}
+#netOff.on{transform:translate(-50%,0)}
+#instSheet{position:fixed;inset:0;z-index:70;background:rgba(30,15,5,.5);display:flex;align-items:flex-end;justify-content:center}
+#instSheet .box{background:#fff;border-radius:28px 28px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));max-width:520px;width:100%;animation:up .35s cubic-bezier(.2,1,.4,1)}
+#instSheet ol{padding-left:22px;line-height:1.7;font-size:17px}@keyframes up{from{transform:translateY(100%)}}
+.installCard{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fff1e2,#ffe0bd);border-radius:22px;padding:14px;margin-top:14px}
+.installCard img{width:56px;height:56px;border-radius:16px}.installCard div{flex:1}.installCard b{display:block;font:700 17px Outfit}.installCard span{font-size:13px;color:var(--mut)}
+.installCard button{border:0;border-radius:999px;padding:10px 16px;font:700 15px Outfit;color:#fff;background:linear-gradient(135deg,var(--or),var(--or2))}
 </style></head><body>
+<div id="splash"><div class="face"></div><h1>TOMY</h1><p>Tu compañero de aventuras</p></div><div id="netOff">📡 Sin internet · Tomy espera que vuelva</div>
 <div class="wrap">
- <div class="top"><h1>TOMY <b>KIDS</b> · charla por voz</h1><button class="chip" id="cfg" hidden>Ajustes</button></div>
+ <div class="top"><h1>TOMY <b>KIDS</b><span> · charla por voz</span></h1><button class="chip" id="cfg" hidden>Ajustes</button></div>
 
  <section class="card" id="setup">
   <video src="tomy.mp4#t=3,7" muted autoplay loop playsinline webkit-playsinline poster="tomy.jpg" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 35%;border-radius:22px;margin-bottom:14px;background:#f3e2cc"></video>
+  <a class="beta" href="privacidad/">🧪 Versión de prueba · Privacidad y uso</a>
   <h2>Charlá con Tomy</h2>
   <p>Hablás una vez y la charla sigue sola hasta que la terminás. Tomy escucha, piensa y te contesta con voz.</p>
   <label for="age">¿Cuántos años tiene quien va a charlar?</label>
@@ -70,11 +117,12 @@ body.notext .cap,body.notext #logPanel{display:none}body.nomic #toggle,body.nomi
   <input id="key" type="password" autocomplete="off" placeholder="Pegá acá la clave de Google AI Studio">
   <p class="small">La clave queda guardada sólo en esta computadora. Para la prueba usamos el plan gratis de Gemini: Google puede usar esas charlas para mejorar sus modelos, así que es para probar entre grandes.</p>
   <button class="big" id="go">Empezar a charlar</button>
+  <div class="installCard instOnly" hidden><img src="icon-192.png" alt=""><div><b>Instalá Tomy</b><span>Queda como una app, con su ícono, a pantalla completa.</span></div><button class="instBtn">Instalar</button></div>
   <p class="small" id="setupMsg"></p>
  </section>
 
  <section class="app" id="app" hidden>
-  <div class="stage" id="stage">
+  <div class="stage" id="stage" data-tab="charla">
    <div class="film" id="film"><img src="" alt="Tomy, un leoncito sonriente" id="tomyImg"><video id="clip" muted autoplay playsinline webkit-playsinline preload="auto" poster="tomy.jpg"></video></div>
    <div class="shade"></div><div class="ring"></div>
    <div class="state"><b></b><span id="stateTxt">Tomy está acá</span></div>
@@ -82,27 +130,28 @@ body.notext .cap,body.notext #logPanel{display:none}body.nomic #toggle,body.nomi
    <div class="cap"><small>Tomy</small><p id="btext">¡Hola!</p><div class="rate" id="rate" hidden><button data-r="up" aria-label="Me gustó">👍</button><button data-r="down" aria-label="No me gustó">👎</button></div></div>
   </div>
   <div class="side">
-   <button class="big" id="toggle">Empezar charla</button>
-   <button class="big" id="cutBtn" style="display:none;margin-top:10px;background:#ff7a1a;color:#fff;font-size:1.15rem">✋ Pará, Tomy · te quiero hablar</button>
-   <button class="big" id="muteBtn" style="display:none;margin-top:10px;background:#fff;color:var(--ink);box-shadow:0 2px 12px rgba(120,60,10,.12)">🎤 Silenciar micrófono</button>
-   <form class="say" id="sayBox" autocomplete="off"><textarea id="sayIn" rows="3" placeholder="Escribile a Tomy…" enterkeyhint="send" autocapitalize="sentences"></textarea><button>Enviar</button></form>
-   <div class="note" id="note">Hablá tranquilo. Cuando terminás de hablar, Tomy te contesta solo. Si querés cortarlo mientras habla, tocalo o tocá el botón naranja.</div>
-   <div class="panel" id="galPanel"><b>🎨 Mis dibujos y videos</b><p class="small" id="galEmpty" style="margin:4px 0 0">Pedile a Tomy un dibujo o un video y aparece acá. Quedan guardados en este aparato.</p><div class="gal" id="gal"></div></div>
-   <div class="panel"><b>Juguemos con Tomy</b><p class="small" style="margin:4px 0 10px">Decíselo con la voz o tocá uno:</p>
+   <button class="big" id="toggle" data-tab="charla">Empezar charla</button>
+   <button class="big" id="cutBtn" data-tab="charla" style="display:none;margin-top:10px;background:#ff7a1a;color:#fff;font-size:1.15rem">✋ Pará, Tomy · te quiero hablar</button>
+   <button class="big" id="muteBtn" data-tab="charla" style="display:none;margin-top:10px;background:#fff;color:var(--ink);box-shadow:0 2px 12px rgba(120,60,10,.12)">🎤 Silenciar micrófono</button>
+   <form class="say" id="sayBox" data-tab="charla" autocomplete="off"><textarea id="sayIn" rows="3" placeholder="Escribile a Tomy…" enterkeyhint="send" autocapitalize="sentences"></textarea><button>Enviar</button></form>
+   <div class="note" id="note" data-tab="charla">Hablá tranquilo. Cuando terminás de hablar, Tomy te contesta solo. Si querés cortarlo mientras habla, tocalo o tocá el botón naranja.</div>
+   <h2 class="tabhead" data-tab="cosas">Mis cosas</h2><div class="panel" id="galPanel" data-tab="cosas"><b>🎨 Mis dibujos y videos</b><p class="small" id="galEmpty" style="margin:4px 0 0">Pedile a Tomy un dibujo o un video y aparece acá. Quedan guardados en este aparato.</p><div class="gal" id="gal"></div></div>
+   <h2 class="tabhead" data-tab="jugar">¡A jugar!</h2><div class="panel" data-tab="jugar"><b>Juguemos con Tomy</b><p class="small" style="margin:4px 0 10px">Decíselo con la voz o tocá uno:</p>
     <div class="games" id="games"></div></div>
-   <div class="panel"><b>Mostrale algo a Tomy</b><p class="small" style="margin:4px 0 10px">Una foto de la tarea, una captura de un error o de un juego. Para un video, decile o pegale el link de YouTube.</p><label class="chip" style="display:inline-block;margin:0">📷 Mandar foto o captura<input type="file" id="imgFile" accept="image/*" hidden></label> <button class="chip" id="ytBtn">▶ Pegar link de YouTube</button></div>
-   <div class="panel" id="logPanel"><b>La charla</b><div class="log" id="log"></div></div>
-   <div class="panel"><b>Para los adultos</b><p class="small" style="margin:4px 0 8px">Temas que Tomy anota para que un grande los mire (por ahora, Roblox y palabras o pedidos delicados). Queda guardado sólo en este aparato.</p><div class="log" id="avisos" style="max-height:160px"></div><button class="chip" id="avisosBorrar" style="margin-top:8px">Borrar lista</button> <button class="chip" id="memBorrar" style="margin-top:8px">Borrar charla y memoria de Tomy</button><p class="small" id="memInfo" style="margin:8px 0 0"></p></div>
-   <div class="panel"><b>Video de Tomy</b><p class="small" style="margin:4px 0 10px" id="clipInfo">Bajá de Canva el video "Tomy clip de prueba" y cargalo acá una sola vez: Tomy va a saludar, reírse y festejar de verdad.</p><label class="chip" style="display:inline-block;margin:0">Cargar video<input type="file" id="clipFile" accept="video/*" hidden></label></div>
-   <div class="panel prefs"><b>Cómo charlamos</b><p class="small" style="margin:4px 0 6px">Queda guardado en este aparato.</p>
+   <div class="panel" data-tab="charla"><b>Mostrale algo a Tomy</b><p class="small" style="margin:4px 0 10px">Una foto de la tarea, una captura de un error o de un juego. Para un video, decile o pegale el link de YouTube.</p><label class="chip" style="display:inline-block;margin:0">📷 Mandar foto o captura<input type="file" id="imgFile" accept="image/*" hidden></label> <button class="chip" id="ytBtn">▶ Pegar link de YouTube</button></div>
+   <div class="panel" id="logPanel" data-tab="charla"><b>La charla</b><div class="log" id="log"></div></div>
+   <h2 class="tabhead" data-tab="grandes">Para los grandes</h2><p class="small" data-tab="grandes" style="margin:0 4px">Tomy está en versión de prueba. <a href="privacidad/" style="color:#c2501a;font-weight:700">Privacidad y uso</a></p><div class="panel instOnly" data-tab="grandes" hidden><b>📲 Instalar Tomy en este aparato</b><p class="small" style="margin:4px 0 10px">Queda con su ícono en la pantalla de inicio y se abre a pantalla completa, como cualquier app.</p><button class="chip instBtn">Instalar Tomy</button></div><div class="panel" data-tab="grandes"><b>Para los adultos</b><p class="small" style="margin:4px 0 8px">Temas que Tomy anota para que un grande los mire (por ahora, Roblox y palabras o pedidos delicados). Queda guardado sólo en este aparato.</p><div class="log" id="avisos" style="max-height:160px"></div><button class="chip" id="avisosBorrar" style="margin-top:8px">Borrar lista</button> <button class="chip" id="memBorrar" style="margin-top:8px">Borrar charla y memoria de Tomy</button><p class="small" id="memInfo" style="margin:8px 0 0"></p></div>
+   <div class="panel" data-tab="grandes"><b>Video de Tomy</b><p class="small" style="margin:4px 0 10px" id="clipInfo">Bajá de Canva el video "Tomy clip de prueba" y cargalo acá una sola vez: Tomy va a saludar, reírse y festejar de verdad.</p><label class="chip" style="display:inline-block;margin:0">Cargar video<input type="file" id="clipFile" accept="video/*" hidden></label></div>
+   <div class="panel prefs" data-tab="grandes"><b>Cómo charlamos</b><p class="small" style="margin:4px 0 6px">Queda guardado en este aparato.</p>
     <label><input type="checkbox" id="pVoz"> Tomy habla en voz alta</label>
     <label><input type="checkbox" id="pTexto"> Mostrar lo que dice Tomy en la pantalla</label>
     <label style="display:block;margin-top:10px">El chico le habla a Tomy:</label><select id="pModo"><option value="ambos">Con la voz y escribiendo</option><option value="voz">Sólo con la voz (para los que no leen)</option><option value="texto">Sólo escribiendo (en silencio)</option></select></div>
-   <div class="panel"><b>Voz de Tomy</b><p class="small" style="margin:4px 0 8px">La mejor gratis es "Tomas" o "Elena (Natural)" de Argentina, que aparece si abrís la página en Microsoft Edge.</p><select id="vsel"></select><button class="chip" id="vtest" style="margin-top:8px">Probar voz</button></div>
-   <p class="small" id="voiceInfo"></p>
+   <div class="panel" data-tab="grandes"><b>Voz de Tomy</b><p class="small" style="margin:4px 0 8px">La mejor gratis es "Tomas" o "Elena (Natural)" de Argentina, que aparece si abrís la página en Microsoft Edge.</p><select id="vsel"></select><button class="chip" id="vtest" style="margin-top:8px">Probar voz</button></div>
+   <p class="small" id="voiceInfo" data-tab="grandes"></p>
   </div>
  </section>
 </div>
+<nav class="tabs" id="tabs" hidden><button data-go="charla" class="on"><i>🦁</i>Tomy</button><button data-go="cosas"><i>🎨</i>Mis cosas</button><button data-go="jugar"><i>🎲</i>Jugar</button><button data-go="grandes"><i>👪</i>Grandes</button></nav>
 
 <script>
 const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -169,6 +218,8 @@ async function think(contents,onText,signal,sys){
   clearTimeout(tm);
   if(media&&res.status===400&&contents.some(m=>m.parts.some(p=>p.file_data))){contents=contents.map(m=>({...m,parts:m.parts.filter(p=>!p.file_data)}));media=false;mIdx--;continue}/* si no puede ver el video, sigue sin él */
   if(tools&&(res.status===400||res.status===429)){tools=null;mIdx--;continue}/* sin búsqueda si no está disponible */
+  if(res.status===402)throw{code:'saldo'};/* crédito prepago de Gemini en 0 */
+  if(res.status===429&&/billing|credit|prepa|balance|saldo/i.test(await res.clone().text().catch(()=>'')))throw{code:'saldo'};
   if(res.status===404||(res.status===400&&mIdx<MODELS.length-1&&!(await res.clone().text()).includes('API key')))continue;
   if(res.status===400||res.status===401||res.status===403){const t=await res.text();throw{code:'key',msg:t}}
   if((res.status===429||res.status>=500)&&mIdx<MODELS.length-1)continue;/* modelo saturado: probar el siguiente */
@@ -283,8 +334,9 @@ async function turn(text,back){if(text&&/no entend|no s[eé] qu[eé]|no me sale|
  }catch(e){streaming=false;if(myCtl.signal.aborted||(e&&e.name==='AbortError'))return;hist.pop();let msg='Ups, no pude pensar. Probemos de nuevo.';
   if(e.code==='key')msg='Mi clave de Gemini no funciona. Pedile a un grande que la revise en Ajustes.';
   if(e.code==='rate')msg='Uf, estoy cansadito. Esperá un minutito y seguimos.';
+  if(e.code==='saldo')msg='¡Uy! Tomy se fue a un recreo largo y por ahora no puede pensar. Pedile a un grande que lo mire. ¡Ya vuelvo!';
   if(e.code==='model')msg='No encuentro mi cerebro de Gemini. Pedile a un grande que revise la clave.';
-  bubble(msg);note('Detalle para el grande: '+(e.code||e.name||'error')+' '+String(e.msg||e.message||'').slice(0,220));setMood('triste',4000);phase='speak';speakLine(msg);if(e.code!=='rate'&&e.code!=='http')byeNow=e.code==='key'||e.code==='model'}}
+  bubble(msg);note(e.code==='saldo'?'Para el grande: se terminó el crédito de Gemini. Hay que cargar saldo en Google AI Studio (Facturación). Tomy vuelve solo cuando haya saldo.':'Detalle para el grande: '+(e.code||e.name||'error')+' '+String(e.msg||e.message||'').slice(0,220));setMood('triste',4000);phase='speak';speakLine(msg);if(e.code!=='rate'&&e.code!=='http')byeNow=e.code==='key'||e.code==='model'||e.code==='saldo'}}
 function confettiPop(){for(let i=0;i<30;i++){const c=document.createElement('i');c.style.cssText=`position:absolute;left:${R(10,90)}%;top:-10px;width:9px;height:14px;border-radius:3px;background:${['#ff7a1a','#ffb23f','#3cc4ab','#ff5b8a','#7c6cff'][R(0,4)]};transition:transform 1.6s cubic-bezier(.2,.6,.4,1),opacity 1.6s;z-index:5`;stage.append(c);requestAnimationFrame(()=>{c.style.transform=`translate(${R(-60,60)}px,${R(300,600)}px) rotate(${R(-400,400)}deg)`;c.style.opacity=0});setTimeout(()=>c.remove(),1700)}}
 
 /* ---------- Tomy crea: dibujos y videos para el colegio ---------- */
@@ -355,12 +407,39 @@ stage.addEventListener('pointerdown',()=>{if(!running)return;if(talking||phase==
 $('#cutBtn').addEventListener('pointerdown',e=>{e.preventDefault();cutIn()});
 const GAMES=[['Veo veo','Juguemos al veo veo'],['Adivinanzas','Decime una adivinanza'],['Simón dice','Juguemos a Simón dice'],['Trabalenguas','Enseñame un trabalenguas'],['Cuento juntos','Inventemos un cuento juntos, una oración cada uno'],['¿Qué animal soy?','Juguemos a qué animal soy']];
 GAMES.forEach(([l,t])=>{const b=document.createElement('button');b.textContent=l;b.onclick=async()=>{if(!running){await startAll();setTimeout(()=>turn(t),400)}else{shutUp();turn(t)}};$('#games').append(b)});
-function openApp(){$('#setup').hidden=true;$('#app').hidden=false;$('#cfg').hidden=false;paint()}
+function openApp(){$('#setup').hidden=true;$('#app').hidden=false;$('#cfg').hidden=false;$('#tabs').hidden=false;document.body.classList.add('inapp');goTab('charla');paint()}
 $('#go').onclick=async()=>{const k=$('#key').value.trim();if(!k&&!PROXY){$('#setupMsg').textContent='Falta la clave de Gemini.';return}KEY=k;ageN=+$('#age').value;
  try{localStorage.setItem('tomy-gkey',k);localStorage.setItem('tomy-ageN',ageN)}catch(e){}openApp();startAll()};
-$('#cfg').onclick=()=>{stopAll();$('#app').hidden=true;$('#setup').hidden=false};
+$('#cfg').onclick=()=>{stopAll();$('#app').hidden=true;$('#setup').hidden=false;$('#tabs').hidden=true;document.body.classList.remove('inapp')};
 if(PROXY){$('#key').closest('.card').querySelectorAll('label[for=key],#key').forEach(e=>e.hidden=true);[...document.querySelectorAll('#setup .small')][0].hidden=true}
 paint();
+
+/* ---------- que se sienta como una app ---------- */
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+const narrowMQ=matchMedia('(max-width: 860px)');
+function tabMode(){document.body.classList.toggle('tabbed',STANDALONE||narrowMQ.matches)}
+document.body.classList.toggle('standalone',STANDALONE);tabMode();narrowMQ.addEventListener?narrowMQ.addEventListener('change',tabMode):narrowMQ.addListener(tabMode);
+function goTab(t){const a=$('#app');if(a.dataset.on===t)return;a.dataset.on=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===t));if(t==='cosas'){const d=$('#tabs [data-go=cosas] .dot');if(d)d.remove()}if(document.body.classList.contains('tabbed'))scrollTo({top:0,behavior:'instant'in document.documentElement.style?'instant':'auto'})}
+$('#app').dataset.on='charla';
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{goTab(b.dataset.go);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}));
+{const _ao=artOpen;artOpen=function(h){goTab('charla');return _ao(h)}}
+{const _ga=galAdd;galAdd=async function(it){const r=await _ga(it);if($('#app').dataset.on!=='cosas'&&!$('#tabs [data-go=cosas] .dot'))$('#tabs [data-go=cosas]').append(Object.assign(document.createElement('b'),{className:'dot'}));return r}}
+$('#games').addEventListener('click',()=>goTab('charla'),true);
+/* pantalla de inicio */
+setTimeout(()=>{const s=$('#splash');s.classList.add('out');setTimeout(()=>s.remove(),600)},STANDALONE?1300:650);
+/* sin internet */
+function netPaint(){$('#netOff').classList.toggle('on',!navigator.onLine)}addEventListener('online',netPaint);addEventListener('offline',netPaint);netPaint();
+/* instalar */
+let instEvt=null;const IOS_DEV=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function instShow(v){document.querySelectorAll('.instOnly').forEach(e=>e.hidden=!v)}
+instShow(!STANDALONE&&IOS_DEV);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(!STANDALONE)instShow(true)});
+addEventListener('appinstalled',()=>{instEvt=null;instShow(false)});
+function instSheet(html){const d=document.createElement('div');d.id='instSheet';d.innerHTML='<div class="box">'+html+'<button class="big" style="margin-top:14px">Listo</button></div>';d.onclick=e=>{if(e.target===d||e.target.tagName==='BUTTON')d.remove()};document.body.append(d)}
+document.querySelectorAll('.instBtn').forEach(b=>b.addEventListener('click',async()=>{
+ if(instEvt){instEvt.prompt();const r=await instEvt.userChoice.catch(()=>({}));if(r&&r.outcome==='accepted')instShow(false);instEvt=null;return}
+ if(IOS_DEV){const crios=/CriOS/.test(navigator.userAgent);instSheet('<h2>Instalar Tomy en el iPhone o iPad</h2><ol><li>Tocá el botón <b>Compartir</b> '+(crios?'(arriba a la derecha, al lado de la dirección)':'(el cuadrado con la flechita, abajo)')+'.</li><li>Bajá y tocá <b>"Agregar a inicio"</b>.</li><li>Tocá <b>Agregar</b>. Tomy aparece con su ícono y se abre a pantalla completa.</li></ol>');return}
+ instSheet('<h2>Instalar Tomy</h2><ol><li>Abrí el menú del navegador (los tres puntitos ⋮).</li><li>Tocá <b>"Instalar app"</b> o <b>"Agregar a pantalla principal"</b>.</li><li>Listo: Tomy queda con su ícono, como cualquier app.</li></ol>')}));
 
 /* ---------- reporte para los adultos ---------- */
 const AV_KEY='tomy_avisos';const avGet=()=>{try{return JSON.parse(localStorage.getItem(AV_KEY)||'[]')}catch(e){return[]}};

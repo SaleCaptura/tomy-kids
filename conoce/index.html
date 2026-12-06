@@ -356,6 +356,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .plan.pro{background:linear-gradient(160deg,#2a1442,#4a1d55 60%,#7a2a4a);color:#fff;border:0;box-shadow:0 40px 100px -40px rgba(122,42,74,.8);position:relative;overflow:hidden}
 .plan.pro::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,75,.45),transparent 65%);right:-100px;top:-100px}
 .plan h3{font-size:30px;font-weight:800}
+.soon{display:inline-block;vertical-align:middle;margin-left:8px;font:700 12px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:#ffc24b;color:#2a1442}
+.betabar{position:fixed;left:16px;bottom:22px;z-index:54;max-width:calc(100% - 110px);background:rgba(42,20,66,.92);backdrop-filter:blur(10px);color:#fff;font:600 13px/1.35 var(--body);padding:10px 16px;border-radius:18px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}.betabar b{color:#ffc24b}.betabar a{color:#ffc24b;font-weight:700}
 .plan .pz{font:600 15px/1.4 var(--display);margin:8px 0 26px;color:var(--ink2)}
 .plan.pro .pz{color:rgba(255,255,255,.7)}
 .plan ul{list-style:none;display:flex;flex-direction:column;gap:12px;position:relative}
@@ -383,6 +385,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
 </style>
 </head>
 <body>
+<div class="betabar">🧪 <b>Versión de prueba</b> · gratis por ahora · <a href="../privacidad/">Privacidad</a></div>
 
 <nav class="nav" id="nav"><div class="wrap bar">
   <a href="#top" class="logo"><img src="tomy-face.jpg" alt=""><span>TOMY<small>KIDS AI</small></span></a>
@@ -593,7 +596,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
     <div class="duo">
       <div class="panel reveal d1">
         <span class="tag">Para padres</span>
-        <h3>Tomy para los padres</h3>
+        <h3>Tomy para los padres <span class="soon">Próximamente</span></h3>
         <div class="dash"><div><small>Matemática</small><b>Va bien</b><div class="bar2"><i style="--w:78%"></i></div></div><div><small>Lengua</small><b>Repasar tildes</b><div class="bar2"><i style="--w:52%"></i></div></div><div><small>Esta semana</small><b>5 tareas</b><div class="bar2"><i style="--w:90%"></i></div></div></div>
         <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div><b>Ve todo, siempre</b><span>Cada charla, cada tarea y cada cosa creada, a cualquier edad. Con resumen semanal para no tener que leerlo todo.</span></div></div>
         <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><b>Le pregunta a Tomy</b><span>"¿Cómo viene en matemática?" "¿Cómo enseñan hoy a dividir?" Reportes a pedido y ayuda para acompañar sin hacerle la tarea.</span></div></div>
@@ -601,7 +604,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
       </div>
       <div class="panel reveal d2">
         <span class="tag">Para colegios</span>
-        <h3>TOMY en el aula</h3>
+        <h3>TOMY en el aula <span class="soon">Próximamente</span></h3>
         <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><div><b>Panel docente</b><span>El docente arma su aula y ve cómo avanza cada alumno y el grupo: qué dominan y qué cuesta.</span></div></div>
         <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><div><b>Consignas para todos</b><span>Manda una actividad y cada alumno la hace con Tomy a su ritmo, en clase o en casa.</span></div></div>
         <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><div><b>Modo aula</b><span>Tomy en la pantalla o la tele del aula, para preguntas, cuentos y desafíos por equipos.</span></div></div>
@@ -668,7 +671,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
   <div class="wrap">
     <span class="eyebrow reveal">Gratis y pago</span>
     <h2 class="h2 reveal d1">Gratis de verdad.<br><span class="grad">Y el pago, vale la pena.</span></h2>
-    <p class="lead reveal d2">Con la versión gratis un chico ya puede usar Tomy todos los días para la escuela. El plan pago suma más creación, más hermanos y más herramientas para el adulto.</p>
+    <p class="lead reveal d2">Hoy Tomy está en versión de prueba y es gratis. Así va a quedar: con la versión gratis un chico ya puede usar Tomy todos los días para la escuela. El plan pago va a sumar más creación, más hermanos y más herramientas para el adulto.</p>
     <div class="plans">
       <div class="plan reveal d1"><h3>Gratis</h3><div class="pz">Para usar todos los días</div><ul>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Charla con Tomy por voz y texto, con un tope diario amplio</li>
@@ -676,8 +679,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Compañero de aventuras completo</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Desafío del día y juegos para aprender</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Algunos dibujos y cuentos cortos por día</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>1 perfil de chico y panel básico del adulto</li></ul></div>
-      <div class="plan pro reveal d2"><h3>TOMY Plus</h3><div class="pz">Para la familia que quiere todo</div><ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>1 perfil de chico y panel básico del adulto (próximamente)</li></ul></div>
+      <div class="plan pro reveal d2"><h3>TOMY Plus <span class="soon">Próximamente</span></h3><div class="pz">Para la familia que quiere todo</div><ul>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Charla sin tope práctico</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Muchos más dibujos, estilos, cuentos largos y cómics para imprimir</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Todos los juegos, con juegos nuevos cada mes</li>
