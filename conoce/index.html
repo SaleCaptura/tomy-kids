@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TOMY KIDS · Que la tarea deje de ser una pelea</title>
-<meta name="description" content="Tomy es un leoncito con inteligencia artificial que le explica a tu hijo a su nivel, por voz y con paciencia infinita, sin hacerle la tarea. Para chicos de 1 a 15 años. Versión de prueba gratis.">
+<title>TOMY KIDS · El compañero de aventuras de tu hijo</title>
+<meta name="description" content="Tomy es un leoncito con inteligencia artificial para chicos de 1 a 15 años: charla por voz, enseña, juega, crea dibujos, cuentos y videos, ayuda con la escuela y cuida a cada chico según su edad. Versión de prueba gratis.">
 <meta name="theme-color" content="#140d1f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="TOMY KIDS · Que la tarea deje de ser una pelea">
-<meta property="og:description" content="Un leoncito con IA que le explica a tu hijo a su nivel, por voz, sin hacerle la tarea. Probalo gratis.">
+<meta property="og:title" content="TOMY KIDS · El compañero de aventuras de tu hijo">
+<meta property="og:description" content="Un leoncito con IA para chicos de 1 a 15 años: charla, enseña, juega, crea y lo cuida. Probalo gratis.">
 <meta property="og:image" content="https://tomykids.pages.dev/conoce/og.jpg">
 <meta property="og:url" content="https://tomykids.pages.dev/conoce/">
 <meta name="twitter:card" content="summary_large_image">
@@ -68,7 +68,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.035em;line-hei
 .beta{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--body);padding:9px 14px 9px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.85)}
 .beta i{width:8px;height:8px;border-radius:50%;background:var(--go);box-shadow:0 0 0 4px rgba(47,191,113,.2);animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(47,191,113,0)}}
-.hero h1{font-size:clamp(50px,7.6vw,108px);margin:26px 0 26px}
+.hero h1{font-size:clamp(46px,6.4vw,92px);margin:26px 0 26px}
 .strike{position:relative;display:inline-block;color:rgba(255,255,255,.55)}
 .strike svg{position:absolute;left:-4%;top:46%;width:108%;height:40%;overflow:visible}
 .strike path{fill:none;stroke:var(--sun);stroke-width:7;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw .8s 1.1s var(--ease) forwards}
@@ -413,6 +413,14 @@ footer{position:relative;z-index:2}
 .vplay span::after{content:"";border-left:30px solid #fff;border-top:19px solid transparent;border-bottom:19px solid transparent;margin-left:8px}
 .vplay b{position:absolute;bottom:24px;left:0;right:0;font:700 17px/1 var(--body)}
 .vplay.off{display:none}
+
+.rot{display:inline-block;position:relative;color:var(--lemon);text-shadow:0 6px 30px rgba(255,210,63,.45)}
+.rot .serif{display:inline-block;font-size:1.1em;transition:opacity .35s,transform .45s cubic-bezier(.34,1.6,.5,1)}
+.rot .serif.out{opacity:0;transform:translateY(-.4em) rotate(-4deg)}
+.rot .serif.in0{opacity:0;transform:translateY(.4em) rotate(4deg)}
+.does{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.does span{font:700 14px/1 var(--body);padding:10px 14px;border-radius:999px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25)}
+.does span:nth-child(1){background:#ff7a1a}.does span:nth-child(2){background:#7c4dff}.does span:nth-child(3){background:#ff4f9a}.does span:nth-child(4){background:#0aa0e0}.does span:nth-child(5){background:#1fb98d}.does span:nth-child(6){background:rgba(255,255,255,.2)}
 /* sparkles following the pointer */
 .spark{position:fixed;pointer-events:none;z-index:60;width:10px;height:10px;border-radius:50%;animation:sp .8s ease-out forwards}
 @keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
@@ -441,8 +449,9 @@ footer{position:relative;z-index:2}
   <div class="w">
     <div>
       <span class="beta"><i></i>Versión de prueba · gratis por ahora</span>
-      <h1>Que la tarea deje de ser una <span class="strike">pelea<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 26 C 50 10, 120 34, 196 14"/></svg></span><br><span class="swap serif">aventura.</span></h1>
-      <p class="sub">Tomy es un leoncito con inteligencia artificial que le explica a tu hijo a su nivel, por voz y con paciencia infinita. No le hace la tarea: le enseña a hacerla solo.</p>
+      <h1>Un compañero para <span class="rot" id="rot" aria-live="off"><span class="serif">aprender.</span></span></h1>
+      <p class="sub">Tomy es un leoncito con inteligencia artificial para chicos de 1 a 15 años. Charla por voz con tu hijo como con alguien de su edad, le enseña, juega con él, crea dibujos, cuentos y videos, lo ayuda con la escuela y lo cuida en cada paso.</p>
+      <div class="does"><span>Charla</span><span>Aprende</span><span>Crea</span><span>Juega</span><span>Tarea</span><span>Seguro</span></div>
       <div class="ctas">
         <a class="btn btn-sun" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>Probar a Tomy ahora</a>
         <a class="btn btn-line" href="#sumate">Quiero Tomy en casa</a>
@@ -772,6 +781,10 @@ f.addEventListener('submit',async e=>{e.preventDefault();fm.className='fmsg';fm.
 (()=>{const sec=$('#video'),box=$('#vbox'),pl=$('#vplay');const v=document.createElement('video');v.src='presentacion.mp4#t=0.1';v.preload='metadata';v.playsInline=true;v.controls=false;v.poster='presentacion.jpg';
 v.addEventListener('loadedmetadata',()=>{if(v.videoHeight>v.videoWidth)box.classList.add('v9');box.style.aspectRatio=v.videoWidth+'/'+v.videoHeight;box.prepend(v);sec.hidden=false;const nl=document.createElement('a');nl.className='l';nl.href='#video';nl.textContent='Video';const nav=$('.top nav');nav.insertBefore(nl,nav.firstChild)},{once:true});
 pl.addEventListener('click',()=>{pl.classList.add('off');v.controls=true;v.play()});v.addEventListener('ended',()=>{v.controls=false;pl.classList.remove('off')})})();
+
+// palabra que cambia en el titular
+(()=>{const W=['aprender.','crear.','jugar.','charlar.','imaginar.','hacer la tarea.','crecer.'];const el=$('#rot .serif');let i=0;if(RM)return;
+setInterval(()=>{el.classList.add('out');setTimeout(()=>{i=(i+1)%W.length;el.textContent=W[i];el.classList.remove('out');el.classList.add('in0');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('in0')))},350)},2200)})();
 // parallax de las formas
 (()=>{if(RM)return;const els=$$('.par');let tk=0;function f(){tk=0;const vh=innerHeight;els.forEach(e=>{const r=e.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const d=+e.dataset.d||.3;e.style.translate='0 '+(-(r.top)*d*.35)+'px'})}
 addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(f)}},{passive:true});f()})();
