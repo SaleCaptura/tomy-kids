@@ -71,6 +71,7 @@ input:focus,select:focus{outline:none;border-color:var(--or)}
   </div>
   <div class="side">
    <button class="big" id="toggle">Empezar charla</button>
+   <button class="big" id="muteBtn" style="display:none;margin-top:10px;background:#fff;color:var(--ink);box-shadow:0 2px 12px rgba(120,60,10,.12)">🎤 Silenciar micrófono</button>
    <div class="note" id="note">Hablá tranquilo. Cuando terminás de hablar, Tomy te contesta solo. Si querés cortarlo mientras habla, tocalo.</div>
    <div class="panel"><b>Juguemos con Tomy</b><p class="small" style="margin:4px 0 10px">Decíselo con la voz o tocá uno:</p>
     <div class="games" id="games"></div></div>
@@ -188,8 +189,12 @@ function makeRec(){rec=new SR();rec.lang='es-AR';rec.continuous=true;rec.interim
   heardT=setTimeout(endTurn,(interim?2300:1800)+(MOBILE?700:0))};/* los chicos hacen pausas: esperar bastante antes de contestar */
  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){stopAll();note('Chrome no me dejó usar el micrófono. Tocá el candadito de la barra de direcciones, permití el micrófono y volvé a empezar.')}
   else if(e.error==='network')note('El reconocimiento de voz necesita internet.')};
- rec.onend=()=>{listening=false;if(lastInterim){heardFinal+=' '+lastInterim;lastInterim=''}/* iPhone corta solo: no perder lo que dijo */paint();if(running&&phase==='listen')setTimeout(()=>{if(running&&phase==='listen')try{rec.start()}catch(e){}},150)}}
-function listen(){if(!running)return;phase='listen';heardFinal='';lastInterim='';$('#heard').textContent='';try{rec.start()}catch(e){}paint();armSilence()}
+ rec.onend=()=>{listening=false;if(micMuted){paint();return}if(lastInterim){heardFinal+=' '+lastInterim;lastInterim=''}/* iPhone corta solo: no perder lo que dijo */paint();if(running&&phase==='listen')setTimeout(()=>{if(running&&phase==='listen')try{rec.start()}catch(e){}},150)}}
+let micMuted=false;
+function setMute(m){micMuted=m;const b=$('#muteBtn');b.textContent=m?'🔇 Micrófono apagado · tocá para hablar':'🎤 Silenciar micrófono';b.style.background=m?'#ffe3d6':'#fff';
+ if(m){clearTimeout(heardT);clearTimeout(silenceT);try{rec&&rec.abort()}catch(e){}listening=false;$('#heard').textContent='';paint();note('Micrófono apagado. Tomy te espera: tocá el botón cuando quieras seguir.')}
+ else{note('Te escucho.');if(running&&phase!=='think'&&phase!=='speak')listen()}}
+function listen(){if(!running)return;phase='listen';if(micMuted){paint();return}heardFinal='';lastInterim='';$('#heard').textContent='';try{rec.start()}catch(e){}paint();armSilence()}
 function armSilence(){clearTimeout(silenceT);silenceT=setTimeout(()=>{if(running&&phase==='listen'&&!$('#heard').textContent){if(quietCount<2){quietCount++;turn(null)}else{note('Tomy te espera. Cuando quieras, hablale.')}}},22000)}
 function endTurn(){const t=$('#heard').textContent.trim();if(!t||phase!=='listen')return;quietCount=0;turn(t)}
 function onSpeechDone(){if(!running)return;if(byeNow){byeNow=false;stopAll();return}setMood('idle');listen()}
@@ -225,15 +230,16 @@ function confettiPop(){for(let i=0;i<30;i++){const c=document.createElement('i')
 
 /* ---------- empezar / terminar ---------- */
 async function startAll(){ensureAudio();if(!SR){note('Para charlar por voz abrí esta página en Google Chrome (compu o Android).');return}
- if(!rec)makeRec();running=true;$('#toggle').textContent='Terminar charla';$('#toggle').classList.add('stop');
+ if(!rec)makeRec();running=true;$('#toggle').textContent='Terminar charla';$('#muteBtn').style.display='block';micMuted=false;$('#muteBtn').textContent='🎤 Silenciar micrófono';$('#muteBtn').style.background='#fff';$('#toggle').classList.add('stop');
  note('Cargando…');await loadPiper();note('Hablá tranquilo. Cuando terminás de hablar, Tomy te contesta solo. Si querés cortarlo mientras habla, tocalo.');
  const hi=ageN<=3?'¡Hola, hola! Soy Tomy. ¿Hacemos ruido de león? ¡Groar!':'¡Hola! Soy Tomy. Contame lo que quieras o pedime un juego. ¿Qué hacemos?';
  if(!hist.length){bubble(hi);log('bot',hi);setMood('happy',3000);phase='speak';speakLine(hi)}else listen()}
-function stopAll(){running=false;phase='idle';clearTimeout(silenceT);clearTimeout(heardT);try{ctl&&ctl.abort()}catch(e){}try{rec&&rec.abort()}catch(e){}shutUp();listening=false;
+function stopAll(){running=false;$('#muteBtn').style.display='none';micMuted=false;phase='idle';clearTimeout(silenceT);clearTimeout(heardT);try{ctl&&ctl.abort()}catch(e){}try{rec&&rec.abort()}catch(e){}shutUp();listening=false;
  $('#toggle').textContent='Empezar charla';$('#toggle').classList.remove('stop');$('#heard').textContent='';setMood('idle');note('La charla terminó. Tocá "Empezar charla" para seguir.')}
 $('#vsel').onchange=e=>{VSEL=e.target.value;try{localStorage.setItem('tomy-vsel',VSEL)}catch(x){}piperOK=null;pickVoice()};
 $('#vtest').onclick=async()=>{ensureAudio();shutUp();await loadPiper();speakLine('¡Hola! Soy Tomy, un leoncito de Buenos Aires. ¿Qué hacemos hoy, che?')};
 $('#toggle').onclick=()=>running?stopAll():startAll();
+$('#muteBtn').onclick=()=>setMute(!micMuted);
 stage.onclick=()=>{if(!running)return;if(talking){shutUp();try{ctl&&ctl.abort()}catch(e){}setMood('giggle',1200);setTimeout(listen,300)}else if(phase==='listen'){setMood('giggle',1500)}};
 const GAMES=[['Veo veo','Juguemos al veo veo'],['Adivinanzas','Decime una adivinanza'],['Simón dice','Juguemos a Simón dice'],['Trabalenguas','Enseñame un trabalenguas'],['Cuento juntos','Inventemos un cuento juntos, una oración cada uno'],['¿Qué animal soy?','Juguemos a qué animal soy']];
 GAMES.forEach(([l,t])=>{const b=document.createElement('button');b.textContent=l;b.onclick=async()=>{if(!running){await startAll();setTimeout(()=>turn(t),400)}else{shutUp();turn(t)}};$('#games').append(b)});
