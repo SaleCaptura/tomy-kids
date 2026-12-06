@@ -143,7 +143,7 @@ async function think(contents,onText,signal){
   const ac=new AbortController(),onAb=()=>ac.abort();if(signal){if(signal.aborted)ac.abort();else signal.addEventListener('abort',onAb,{once:true})}
   const tm=setTimeout(()=>ac.abort(),mIdx<MODELS.length-1?7000:20000);/* si un modelo tarda en arrancar, pasa al siguiente */
   let res;try{res=await fetch(url,{method:'POST',signal:ac.signal,headers:PROXY?{'Content-Type':'application/json'}:{'Content-Type':'application/json','x-goog-api-key':KEY},body:JSON.stringify({systemInstruction:{parts:[{text:SYS()}]},contents,
-   generationConfig:{temperature:.95,maxOutputTokens:1200,thinkingConfig:{thinkingBudget:0}},
+   generationConfig:{temperature:.95,maxOutputTokens:1200,thinkingConfig:{thinkingLevel:'minimal'}},
    safetySettings:['HARM_CATEGORY_HARASSMENT','HARM_CATEGORY_HATE_SPEECH','HARM_CATEGORY_SEXUALLY_EXPLICIT','HARM_CATEGORY_DANGEROUS_CONTENT'].map(category=>({category,threshold:'BLOCK_LOW_AND_ABOVE'}))})})}catch(e){clearTimeout(tm);if(signal&&signal.aborted)throw e;if(mIdx<MODELS.length-1)continue;throw{code:'http',msg:'tiempo'}}
   clearTimeout(tm);
   if(res.status===404||(res.status===400&&mIdx<MODELS.length-1&&!(await res.clone().text()).includes('API key')))continue;
