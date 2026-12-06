@@ -150,7 +150,7 @@ const MODELS=['gemini-3.5-flash-lite','gemini-3.5-flash-lite','gemini-3.6-flash'
 const LOOKUP=/https?:\/\/|www\.|\.com|juego|jueg|mod|sprite|personaje|youtuber|youtube|canal|minecraft|roblox|fortnite|among|sonic|mario|pokemon|pokémon|zelda|brawl|free ?fire|gta|skin|app|qu[eé] es|qui[eé]n es|conoc[eé]s|viste/i;
 async function think(contents,onText,signal,sys){
  const last=(contents[contents.length-1]?.parts?.[0]?.text)||'';let media=contents.some(m=>m.parts.some(p=>p.file_data||p.inline_data));let tools=!contents.some(m=>m.parts.some(p=>p.file_data))&&LOOKUP.test(last)?[{google_search:{}},...(/https?:\/\/|www\./i.test(last)?[{url_context:{}}]:[])]:null;
- mIdx=0;/* cada vez arranca por el más rápido */
+ mIdx=0;think._r=0;/* cada vez arranca por el más rápido */
  for(;mIdx<MODELS.length;mIdx++){
   const url=PROXY?PROXY+'?model='+MODELS[mIdx]:`https://generativelanguage.googleapis.com/v1beta/models/${MODELS[mIdx]}:streamGenerateContent?alt=sse`;
   let tm;const late=new Promise((_,no)=>tm=setTimeout(()=>no({name:'Late'}),mIdx<MODELS.length-1?(media?25000:tools?12000:7000):25000));/* si un modelo tarda en arrancar, pasa al siguiente */
@@ -163,7 +163,7 @@ async function think(contents,onText,signal,sys){
   if(res.status===404||(res.status===400&&mIdx<MODELS.length-1&&!(await res.clone().text()).includes('API key')))continue;
   if(res.status===400||res.status===401||res.status===403){const t=await res.text();throw{code:'key',msg:t}}
   if((res.status===429||res.status>=500)&&mIdx<MODELS.length-1)continue;/* modelo saturado: probar el siguiente */
-  if(res.status===429)throw{code:'rate'};
+  if(res.status===429){if(!signal||!signal.aborted){if((think._r=(think._r||0)+1)<=2){await new Promise(r=>setTimeout(r,2500*think._r));mIdx=-1;continue}}think._r=0;throw{code:'rate'}}
   if(!res.ok)throw{code:'http',msg:res.status};
   const rd=res.body.getReader(),dec=new TextDecoder();let buf='',full='';let fin=false;
   for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
@@ -202,8 +202,8 @@ function webSay(t){return new Promise(ok=>{if(!('speechSynthesis'in window))retu
 let q=[],playing=false,cancelTok=0;
 /* voz de Tomy en la nube (Workers AI): buena en todos los aparatos, gratis hasta un límite por día */
 const CLOUD_VOICE='selena',CLOUD_RATE=1.12;let cloudOff=false;
-function useCloud(){return PROXY&&!cloudOff&&(VSEL==='auto'||VSEL==='nube')}
-async function cloudSynth(t){const r=await fetch(PROXY+'/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,speaker:CLOUD_VOICE})});if(!r.ok){cloudOff=true;throw new Error('tts '+r.status)}return actx.decodeAudioData(await r.arrayBuffer())}
+function useCloud(){if(cloudOff&&Date.now()>cloudOff)cloudOff=false;return PROXY&&!cloudOff&&(VSEL==='auto'||VSEL==='nube')}
+async function cloudSynth(t){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),6000);let r;try{r=await fetch(PROXY+'/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,speaker:CLOUD_VOICE}),signal:ac.signal})}catch(e){cloudOff=Date.now()+5*60e3;throw e}finally{clearTimeout(tm)}if(!r.ok){cloudOff=Date.now()+20*60e3;throw new Error('tts '+r.status)}/* se acabó el cupo o falló: voz del aparato un rato */return actx.decodeAudioData(await r.arrayBuffer())}
 let tomySaid='',svT=0,streaming=false;function speakLine(t){t=t.trim();if(!t)return;tomySaid+=' '+t;if(!PREF.voz){clearTimeout(svT);svT=setTimeout(()=>{if(!streaming&&phase==='speak'&&!playing)onSpeechDone()},900);return}const job={t,buf:null};if(useCloud()&&actx){job.cloud=true;job.buf=cloudSynth(t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'')).catch(()=>null)}else if(piperOK){job.buf=synth(t).catch(()=>null)}q.push(job);if(!playing)pump()}
 async function pump(){playing=true;const tok=cancelTok;talking=true;paint();setTimeout(bargeStart,350);
  while(q.length&&tok===cancelTok){const j=q.shift();if(j.buf){const t0=performance.now();const b=await j.buf;if(!j.cloud&&VSEL==='auto'&&performance.now()-t0>2500){piperSlow=true;piperOK=false}/* si la voz argentina tarda, pasa a la del aparato */if(tok!==cancelTok)break;if(b){await playBuf(b,j.cloud?CLOUD_RATE:PITCH);continue}}audioJaw=-1;await webSay(j.t)}
@@ -278,12 +278,12 @@ function confettiPop(){for(let i=0;i<30;i++){const c=document.createElement('i')
 let artBusy=false;
 function artOpen(html){let a=$('#art');if(!a){a=document.createElement('div');a.id='art';a.className='art';a.addEventListener('pointerdown',e=>e.stopPropagation());stage.append(a)}a.innerHTML=html;return a}
 function artClose(){const a=$('#art');if(a)a.remove();if(artBusy){artBusy=false;if(running&&!talking)listen()}}
-async function drawBlob(prompt){const r=await fetch(PROXY+'/img',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});if(!r.ok)throw{code:r.status===422?'noapto':'img'};return r.blob()}
+async function drawBlob(prompt){const r=await fetch(PROXY+'/img',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});if(!r.ok){const tx=await r.text().catch(()=>'');throw{code:r.status===422?'noapto':(r.status===429||/4006|neuron|allocation|limit|quota/i.test(tx))?'cupo':'img'}}return r.blob()}
 async function drawImg(prompt){return URL.createObjectURL(await drawBlob(prompt))}
 async function makeImage(prompt){artOpen('<div class="spin"></div><b>Tomy está dibujando…</b>');
  try{const bl=await drawBlob(prompt);const u=URL.createObjectURL(bl);const a=artOpen(`<img src="${u}" alt="Dibujo de Tomy"><div class="row"><a class="chip" href="${u}" download="dibujo-de-tomy.jpg">⬇ Guardar dibujo</a><button class="chip" id="artX">Cerrar</button></div><small>En el celu también podés mantener apretado el dibujo para guardarlo.</small>`);a.querySelector('#artX').onclick=artClose;
   const id=await galAdd({type:'img',blob:bl,title:'Dibujo'});log('bot','🎨 Dibujo de Tomy',id);setMood('festejo',2500)}
- catch(e){artClose();const w=e.code==='noapto'?'Ese dibujo no lo puedo hacer, che. ¿Dibujamos otra cosa?':'Uy, se me rompieron los crayones. ¿Probamos de nuevo en un ratito?';bubble(w);log('warn',w);if(!talking){phase='speak';speakLine(w)}}}
+ catch(e){artClose();const w=e.code==='noapto'?'Ese dibujo no lo puedo hacer, che. ¿Dibujamos otra cosa?':e.code==='cupo'?'¡Uy! Por hoy se me gastaron los crayones mágicos. Los dibujos vuelven más tarde. Mientras, ¿te lo cuento con palabras o jugamos a otra cosa?':'Uy, se me rompieron los crayones. ¿Probamos de nuevo en un ratito?';bubble(w);log('warn',w);if(!talking){phase='speak';speakLine(w)}}}
 function wrapTxt(c,t,x,y,mw,lh){const ws=t.split(' ');let l='',ls=[];for(const w of ws){const k=l?l+' '+w:w;if(c.measureText(k).width>mw&&l){ls.push(l);l=w}else l=k}if(l)ls.push(l);ls=ls.slice(-4);ls.forEach((z,i)=>c.fillText(z,x,y-(ls.length-1-i)*lh));return ls.length}
 async function makeVideo(tema){artBusy=true;artOpen('<div class="spin"></div><b>Tomy está armando tu video…</b><small id="vidSt">Pensando las escenas</small>');
  try{const ask=`Armá el guion de un video corto para el colegio sobre: "${tema}", para un chico de ${ageN} años. Respondé SOLO con JSON, sin nada más: {"titulo":"...","escenas":[{"texto":"lo que narra Tomy en 1 o 2 oraciones simples, correctas y para su edad","imagen":"descripción en inglés de una ilustración educativa para esa escena, sin texto escrito"}]} con 5 escenas.`;
@@ -291,9 +291,9 @@ async function makeVideo(tema){artBusy=true;artOpen('<div class="spin"></div><b>
   const sc=(plan.escenas||[]).slice(0,6).filter(x=>x&&x.texto);if(!sc.length)throw 0;const st=t=>{const e=$('#vidSt');if(e)e.textContent=t};
   st('Dibujando las escenas (0 de '+sc.length+')');let n=0;
   const imgs=await Promise.all(sc.map(x=>drawImg(x.imagen||x.texto).then(u=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u})).catch(()=>null).finally(()=>st('Dibujando las escenas ('+(++n)+' de '+sc.length+')'))));
-  st('Poniéndole la voz');ensureAudio();const bufs=await Promise.all(sc.map(x=>useCloud()&&actx?cloudSynth(x.texto).catch(()=>null):Promise.resolve(null)));
+  if(!imgs.some(Boolean))throw{code:'cupo'};st('Poniéndole la voz');ensureAudio();const bufs=await Promise.all(sc.map(x=>useCloud()&&actx?cloudSynth(x.texto).catch(()=>null):Promise.resolve(null)));
   playVideo(plan.titulo||tema,sc,imgs,bufs)}
- catch(e){artBusy=false;artClose();const w='Uy, no me salió el video esta vez. ¿Probamos de nuevo?';bubble(w);log('warn',w);phase='speak';speakLine(w)}}
+ catch(e){artBusy=false;artClose();const w=e&&e.code==='cupo'?'¡Uy! Por hoy se me gastaron los crayones mágicos y sin dibujos no puedo armar el video. Vuelven más tarde. ¿Jugamos a otra cosa mientras?':'Uy, no me salió el video esta vez. ¿Probamos de nuevo?';bubble(w);log('warn',w);phase='speak';speakLine(w)}}
 async function playVideo(titulo,sc,imgs,bufs,again){let thumb=null;const a=artOpen('<canvas width="1280" height="720"></canvas><div class="row" id="vidRow"><button class="chip" id="vidX">Cerrar</button></div>');a.querySelector('#vidX').onclick=()=>{stopV=true;artClose()};
  const cv=a.querySelector('canvas'),c=cv.getContext('2d');let stopV=false,recd=null,chunks=[],mime='';
  try{const dest=actx.createMediaStreamDestination();const ms=cv.captureStream(30);dest.stream.getAudioTracks().forEach(t=>ms.addTrack(t));mime=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';if(mime){recd=new MediaRecorder(ms,{mimeType:mime});recd.ondataavailable=e=>e.data.size&&chunks.push(e.data);recd.start(500)}a._dest=dest}catch(e){recd=null}
