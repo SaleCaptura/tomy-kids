@@ -10,7 +10,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     if (req.method !== 'POST' || !ok) return new Response('No permitido', { status: 403, headers: cors });
     const body = await req.text();
-    if (body.length > 60000) return new Response('Muy largo', { status: 413, headers: cors });
+    if (body.length > 3000000) return new Response('Muy largo', { status: 413, headers: cors });
     let model = new URL(req.url).searchParams.get('model');
     if (!MODELS.includes(model)) model = MODELS[0];
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
