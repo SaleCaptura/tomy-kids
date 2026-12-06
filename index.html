@@ -71,8 +71,9 @@ input:focus,select:focus{outline:none;border-color:var(--or)}
   </div>
   <div class="side">
    <button class="big" id="toggle">Empezar charla</button>
+   <button class="big" id="cutBtn" style="display:none;margin-top:10px;background:#ff7a1a;color:#fff;font-size:1.15rem">✋ Pará, Tomy · te quiero hablar</button>
    <button class="big" id="muteBtn" style="display:none;margin-top:10px;background:#fff;color:var(--ink);box-shadow:0 2px 12px rgba(120,60,10,.12)">🎤 Silenciar micrófono</button>
-   <div class="note" id="note">Hablá tranquilo. Cuando terminás de hablar, Tomy te contesta solo. Si querés cortarlo mientras habla, tocalo.</div>
+   <div class="note" id="note">Hablá tranquilo. Cuando terminás de hablar, Tomy te contesta solo. Si querés cortarlo mientras habla, tocalo o tocá el botón naranja.</div>
    <div class="panel"><b>Juguemos con Tomy</b><p class="small" style="margin:4px 0 10px">Decíselo con la voz o tocá uno:</p>
     <div class="games" id="games"></div></div>
    <div class="panel"><b>Mostrale algo a Tomy</b><p class="small" style="margin:4px 0 10px">Una foto de la tarea, una captura de un error o de un juego. Para un video, decile o pegale el link de YouTube.</p><label class="chip" style="display:inline-block;margin:0">📷 Mandar foto o captura<input type="file" id="imgFile" accept="image/*" hidden></label> <button class="chip" id="ytBtn">▶ Pegar link de YouTube</button></div>
@@ -95,7 +96,7 @@ for(let i=1;i<=15;i++){const o=document.createElement('option');o.value=i;o.text
 $('#age').value=ageN;$('#key').value=KEY;
 const norm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const ST={idle:'Tomy está acá',listen:'Te escucho…',think:'Tomy está pensando',talk:'Tomy está hablando',festejo:'¡Tomy festeja!',happy:'Tomy está contento',wow:'¡Se sorprendió!',curioso:'Tomy tiene curiosidad',triste:'Tomy te acompaña',giggle:'¡Jaja!'};
-function paint(){stage.className='stage '+mood+(talking?' talking':'')+(listening?' listen':'')+(phase==='think'?' think':'');$('#stateTxt').textContent=listening?ST.listen:talking?ST.talk:phase==='think'?ST.think:(ST[mood]||ST.idle)}
+function paint(){stage.className='stage '+mood+(talking?' talking':'')+(listening?' listen':'')+(phase==='think'?' think':'');{const c=$('#cutBtn');if(c)c.style.display=running&&(talking||phase==='think'||phase==='speak')?'block':'none'}$('#stateTxt').textContent=listening?ST.listen:talking?ST.talk:phase==='think'?ST.think:(ST[mood]||ST.idle)}
 let moodT=0;function setMood(m,ms){clearTimeout(moodT);mood=m;paint();if(ms)moodT=setTimeout(()=>{mood='idle';paint()},ms)}
 function log(c,t){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;$('#log').append(d);$('#log').scrollTop=1e6}
 function bubble(t){$('#btext').textContent=t}
@@ -177,8 +178,8 @@ let q=[],playing=false,cancelTok=0;
 const CLOUD_VOICE='selena',CLOUD_RATE=1.12;let cloudOff=false;
 function useCloud(){return PROXY&&!cloudOff&&(VSEL==='auto'||VSEL==='nube')}
 async function cloudSynth(t){const r=await fetch(PROXY+'/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,speaker:CLOUD_VOICE})});if(!r.ok){cloudOff=true;throw new Error('tts '+r.status)}return actx.decodeAudioData(await r.arrayBuffer())}
-function speakLine(t){t=t.trim();if(!t)return;const job={t,buf:null};if(useCloud()&&actx){job.cloud=true;job.buf=cloudSynth(t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'')).catch(()=>null)}else if(piperOK){job.buf=synth(t).catch(()=>null)}q.push(job);if(!playing)pump()}
-async function pump(){playing=true;const tok=cancelTok;talking=true;paint();
+let tomySaid='';function speakLine(t){t=t.trim();if(!t)return;tomySaid+=' '+t;const job={t,buf:null};if(useCloud()&&actx){job.cloud=true;job.buf=cloudSynth(t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'')).catch(()=>null)}else if(piperOK){job.buf=synth(t).catch(()=>null)}q.push(job);if(!playing)pump()}
+async function pump(){playing=true;const tok=cancelTok;talking=true;paint();setTimeout(bargeStart,350);
  while(q.length&&tok===cancelTok){const j=q.shift();if(j.buf){const t0=performance.now();const b=await j.buf;if(!j.cloud&&VSEL==='auto'&&performance.now()-t0>2500){piperSlow=true;piperOK=false}/* si la voz argentina tarda, pasa a la del aparato */if(tok!==cancelTok)break;if(b){await playBuf(b,j.cloud?CLOUD_RATE:PITCH);continue}}audioJaw=-1;await webSay(j.t)}
  playing=false;if(tok===cancelTok){talking=false;paint();onSpeechDone()}}
 function shutUp(){cancelTok++;q=[];try{curSrc&&curSrc.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}playing=false;talking=false;paint()}
@@ -186,15 +187,24 @@ const ad=new Uint8Array(256);
 (function jawLoop(){requestAnimationFrame(jawLoop);if(!an||!curSrc){if(audioJaw>=0&&!talking)audioJaw=-1;return}an.getByteTimeDomainData(ad);let s=0;for(let i=0;i<ad.length;i++){const v=(ad[i]-128)/128;s+=v*v}const rms=Math.sqrt(s/ad.length);audioJaw=Math.min(1,Math.max(0,(rms-.015)*7))})();
 
 /* ---------- oído: reconocimiento continuo del navegador ---------- */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,lastInterim='',heardFinal='',heardT=0,silenceT=0,quietCount=0;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const BARGE=!IOS;/* en iPhone el micrófono abierto apaga el parlante: ahí se corta tocando */
+function bargeStart(){if(!BARGE||!running||micMuted||listening||!rec||!(talking||phase==='speak'))return;heardFinal='';lastInterim='';try{rec.start()}catch(e){}}
+function isBarge(said){const mine=new Set(norm(tomySaid).split(/[^a-z0-9ñ]+/));const w=norm(said).split(/[^a-z0-9ñ]+/).filter(x=>x.length>2);if(/\b(para|basta|espera|stop|callate|pera)\b.{0,12}\btomy\b|\btomy\b.{0,6}\b(para|basta|espera)\b/.test(norm(said)))return true;return w.filter(x=>!mine.has(x)).length>=2}
+/* cortar a Tomy al instante y pasar a escuchar */
+function cutIn(keep){if(!running)return;shutUp();try{ctl&&ctl.abort()}catch(e){}byeNow=false;setMood('idle');
+ if(keep){phase='listen';paint();armSilence();clearTimeout(heardT);heardT=setTimeout(endTurn,1700+(MOBILE?200:0));return}
+ listen();note('Te escucho. Hablá tranquilo.')}let rec=null,lastInterim='',heardFinal='',heardT=0,silenceT=0,quietCount=0;
 function makeRec(){rec=new SR();rec.lang='es-AR';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
  rec.onstart=()=>{listening=true;paint()};
  rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)heardFinal+=' '+r[0].transcript;else interim+=r[0].transcript}lastInterim=interim;
+  if(phase!=='listen'){if(BARGE&&(talking||phase==='speak')&&isBarge(heardFinal+' '+interim)){cutIn(true);$('#heard').textContent=(heardFinal+' '+interim).trim()}return}
   $('#heard').textContent=(heardFinal+' '+interim).trim();clearTimeout(heardT);clearTimeout(silenceT);
   heardT=setTimeout(endTurn,(interim?1700:1300)+(MOBILE?200:0))};/* los chicos hacen pausas: esperar bastante antes de contestar */
  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){stopAll();note('Chrome no me dejó usar el micrófono. Tocá el candadito de la barra de direcciones, permití el micrófono y volvé a empezar.')}
   else if(e.error==='network')note('El reconocimiento de voz necesita internet.')};
- rec.onend=()=>{listening=false;if(micMuted){paint();return}if(lastInterim){heardFinal+=' '+lastInterim;lastInterim=''}/* iPhone corta solo: no perder lo que dijo */paint();if(running&&phase==='listen')setTimeout(()=>{if(running&&phase==='listen')try{rec.start()}catch(e){}},150)}}
+ rec.onend=()=>{listening=false;if(micMuted){paint();return}if(lastInterim){heardFinal+=' '+lastInterim;lastInterim=''}/* iPhone corta solo: no perder lo que dijo */paint();if(running&&phase==='listen')setTimeout(()=>{if(running&&phase==='listen')try{rec.start()}catch(e){}},150);else if(BARGE&&running&&talking)setTimeout(bargeStart,150)}}
 let micMuted=false;
 function setMute(m){micMuted=m;const b=$('#muteBtn');b.textContent=m?'🔇 Micrófono apagado · tocá para hablar':'🎤 Silenciar micrófono';b.style.background=m?'#ffe3d6':'#fff';
  if(m){clearTimeout(heardT);clearTimeout(silenceT);try{rec&&rec.abort()}catch(e){}listening=false;$('#heard').textContent='';paint();note('Micrófono apagado. Tomy te espera: tocá el botón cuando quieras seguir.')}
@@ -207,7 +217,7 @@ function onSpeechDone(){if(!running)return;if(byeNow){byeNow=false;stopAll();ret
 /* ---------- un turno de charla ---------- */
 let byeNow=false,ctl=null;
 const MOODS={feliz:'happy',festejo:'festejo',pensando:'think',sorprendido:'wow',curioso:'curioso',triste:'triste',risa:'giggle'};
-async function turn(text){phase='think';clearTimeout(silenceT);try{rec.abort()}catch(e){}listening=false;$('#heard').textContent='';paint();
+async function turn(text){phase='think';tomySaid='';clearTimeout(silenceT);try{rec.abort()}catch(e){}listening=false;$('#heard').textContent='';paint();
  if(text){log('me',text);if(/rob ?lox|robux/i.test(text))aviso('Roblox',text);const w=check(text);if(w){aviso('Pedido delicado',text);bubble(w);log('warn',w);setMood('curioso',4000);phase='speak';speakLine(w);return}
   if(BAD.test(norm(text))){aviso('Malas palabras',text);const w='Esa palabra no va, che. ¿Jugamos a otra cosa? Te propongo una adivinanza.';bubble(w);log('warn',w);phase='speak';speakLine(w);return}
   if(/\b(chau|adios|nos vemos|hasta luego)\b.*\btomy\b|\b(chau|adios) tomy|terminar (la )?charla/.test(norm(text)))byeNow=true;
@@ -218,15 +228,16 @@ async function turn(text){phase='think';clearTimeout(silenceT);try{rec.abort()}c
   hist.push({role:'user',parts});if(parts.some(x=>x.inline_data))hist=hist.slice(-5)}/* con foto, menos historia para que entre */
  else hist.push({role:'user',parts:[{text:'(El chico se quedó callado un rato. Decí algo espontáneo y gracioso para seguir jugando: una ocurrencia, un chiste, una adivinanza o un mini desafío. Una o dos oraciones, sin repetir lo que ya dijiste.)'}]});
  hist=hist.slice(-16);while(hist.length&&hist[0].role!=='user')hist.shift();
- bubble('…');let spoken=0,body='',got=false;ctl=new AbortController();
+ bubble('…');let spoken=0,body='',got=false;ctl=new AbortController();const myCtl=ctl;
  const feed=fin=>{let rest=body.slice(spoken),m;while((m=rest.match(/^[\s\S]*?[.!?…](?=\s)/))){if(m[0].trim())speakLine(m[0]);spoken+=m[0].length;rest=body.slice(spoken)}if(fin&&rest.trim()){speakLine(rest);spoken=body.length}};
- try{const full=await think(hist,t=>{const m=t.match(/^\s*\[([a-záéíóú]+)\]\s*/i);if(m&&!got){got=true;setMood(MOODS[norm(m[1])]||'happy')}
+ try{const full=await think(hist,t=>{if(myCtl.signal.aborted)return;const m=t.match(/^\s*\[([a-záéíóú]+)\]\s*/i);if(m&&!got){got=true;setMood(MOODS[norm(m[1])]||'happy')}
    if(/^\s*\[[^\]]*$/.test(t))return;body=t.replace(/^\s*\[[^\]]*\]\s*/,'').replace(/[*#_`]/g,'');if(body){phase='speak';bubble(body);feed(false)}},ctl.signal);
+  if(myCtl.signal.aborted)return;
   if(!full.trim()){hist.pop();const w='Uy, eso no te lo puedo contestar. ¿Probamos con otra cosa? Contame qué te gustaría hacer.';bubble(w);log('bot',w);phase='speak';speakLine(w);return}
   feed(true);hist.push({role:'model',parts:[{text:full}]});const ans=body.trim();if(ans)log('bot',ans);
   if(mood==='festejo')confettiPop();
   if(!ans){phase='speak';speakLine('Uy, me quedé sin palabras. ¿Me lo decís de nuevo?')}
- }catch(e){if(e&&e.name==='AbortError')return;hist.pop();let msg='Ups, no pude pensar. Probemos de nuevo.';
+ }catch(e){if(myCtl.signal.aborted||(e&&e.name==='AbortError'))return;hist.pop();let msg='Ups, no pude pensar. Probemos de nuevo.';
   if(e.code==='key')msg='Mi clave de Gemini no funciona. Pedile a un grande que la revise en Ajustes.';
   if(e.code==='rate')msg='Uf, estoy cansadito. Esperá un minutito y seguimos.';
   if(e.code==='model')msg='No encuentro mi cerebro de Gemini. Pedile a un grande que revise la clave.';
@@ -237,7 +248,7 @@ function confettiPop(){for(let i=0;i<30;i++){const c=document.createElement('i')
 function unlockVoice(){try{if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='es-MX';speechSynthesis.speak(u)}}catch(e){}}/* iPhone: la voz se habilita sólo con un toque */
 async function startAll(){ensureAudio();unlockVoice();if(!SR){note('Para charlar por voz abrí esta página en Google Chrome (compu o Android).');return}
  if(!rec)makeRec();running=true;$('#toggle').textContent='Terminar charla';$('#muteBtn').style.display='block';micMuted=false;$('#muteBtn').textContent='🎤 Silenciar micrófono';$('#muteBtn').style.background='#fff';$('#toggle').classList.add('stop');
- note('Cargando…');await loadPiper();note('Hablá tranquilo. Cuando terminás de hablar, Tomy te contesta solo. Si querés cortarlo mientras habla, tocalo.');
+ note('Cargando…');await loadPiper();note('Hablá tranquilo. Cuando terminás de hablar, Tomy te contesta solo. Si querés cortarlo mientras habla, tocalo o tocá el botón naranja.');
  const hi=ageN<=3?'¡Hola, hola! Soy Tomy. ¿Hacemos ruido de león? ¡Groar!':'¡Hola! Soy Tomy. Contame lo que quieras o pedime un juego. ¿Qué hacemos?';
  if(!hist.length){bubble(hi);log('bot',hi);setMood('happy',3000);phase='speak';speakLine(hi)}else listen()}
 function stopAll(){running=false;$('#muteBtn').style.display='none';micMuted=false;phase='idle';clearTimeout(silenceT);clearTimeout(heardT);try{ctl&&ctl.abort()}catch(e){}try{rec&&rec.abort()}catch(e){}shutUp();listening=false;
@@ -246,7 +257,8 @@ $('#vsel').onchange=e=>{VSEL=e.target.value;try{localStorage.setItem('tomy-vsel'
 $('#vtest').onclick=async()=>{ensureAudio();shutUp();await loadPiper();speakLine('¡Hola! Soy Tomy, un leoncito de Buenos Aires. ¿Qué hacemos hoy, che?')};
 $('#toggle').onclick=()=>running?stopAll():startAll();
 $('#muteBtn').onclick=()=>setMute(!micMuted);
-stage.onclick=()=>{if(!running)return;if(talking){shutUp();try{ctl&&ctl.abort()}catch(e){}setMood('giggle',1200);setTimeout(listen,300)}else if(phase==='listen'){setMood('giggle',1500)}};
+stage.addEventListener('pointerdown',()=>{if(!running)return;if(talking||phase==='speak'||phase==='think'){cutIn()}else if(phase==='listen'){setMood('giggle',1500)}});
+$('#cutBtn').addEventListener('pointerdown',e=>{e.preventDefault();cutIn()});
 const GAMES=[['Veo veo','Juguemos al veo veo'],['Adivinanzas','Decime una adivinanza'],['Simón dice','Juguemos a Simón dice'],['Trabalenguas','Enseñame un trabalenguas'],['Cuento juntos','Inventemos un cuento juntos, una oración cada uno'],['¿Qué animal soy?','Juguemos a qué animal soy']];
 GAMES.forEach(([l,t])=>{const b=document.createElement('button');b.textContent=l;b.onclick=async()=>{if(!running){await startAll();setTimeout(()=>turn(t),400)}else{shutUp();turn(t)}};$('#games').append(b)});
 function openApp(){$('#setup').hidden=true;$('#app').hidden=false;$('#cfg').hidden=false;paint()}
