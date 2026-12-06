@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tomy · charla por voz</title>
+<title>Tomy · charla por voz</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff7a1a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--cr:#fff8ef;--ink:#2b1a0e;--or:#ff7a1a;--or2:#ffb23f;--sav:#3cc4ab;--mut:#8a6d55}
@@ -350,4 +350,4 @@ const _setMood=setMood;setMood=function(m,ms){const prev=mood;_setMood(m,ms);if(
   gl.uniform1f(U.uEL,S.el*c);gl.uniform1f(U.uER,S.er*c);gl.uniform1f(U.uBrow,S.brow);gl.uniform1f(U.uLx,S.lx);
   gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0)}
 })();
-</script></body></html>
+</script><script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
