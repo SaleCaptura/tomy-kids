@@ -1,15 +1,67 @@
-// Intermediario de Tomy: esconde la clave de Gemini, genera voz y dibujos con Workers AI,
+// Intermediario de Tomy: cerebro, voz y dibujos con Workers AI (modelos abiertos, sin Google),
 // FRENA EL GASTO con topes (mes, día, aparato) y junta aprendizaje ANÓNIMO.
 const ALLOWED = ['https://salecaptura.github.io', 'https://tomykids.pages.dev'];
-const MODELS = ['gemini-flash-latest', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+// Cerebros (neuronas por millón de tokens de entrada / salida, según la lista de precios de Workers AI)
+const CEREBROS = {
+  gemma4: { id: '@cf/google/gemma-4-26b-a4b-it', inN: 9091, outN: 27273, vision: true, extra: { chat_template_kwargs: { enable_thinking: false } } },
+  scout: { id: '@cf/meta/llama-4-scout-17b-16e-instruct', inN: 24545, outN: 77273, vision: true },
+  mistral: { id: '@cf/mistralai/mistral-small-3.1-24b-instruct', inN: 31876, outN: 50488, vision: true },
+  // liviano = el mismo Gemma 4 con menos memoria de la charla (lo que más cuesta es la entrada): ~40 % más barato
+  liviano: { id: '@cf/google/gemma-4-26b-a4b-it', inN: 9091, outN: 27273, vision: true, corto: true, extra: { chat_template_kwargs: { enable_thinking: false } } },
+};
+// CHARLA: su propio presupuesto, separado de voz y dibujos, para que Tomy NUNCA se quede sin cerebro por eso.
+// Pasado el tope normal, sigue con el modelo liviano (más barato); sólo se corta al tope duro.
+// Un turno típico cuesta ~30 neuronas con gemma4 (≈ USD 0,0003) → 3 horas seguidas (~360 turnos) ≈ 11.000 neuronas.
+const CH_AP = 30000, CH_AP_DURO = 100000;   // por conexión por día (casa o colegio con varios chicos)
+const CH_MES = 600000, CH_MES_DURO = 750000; // por mes, todos juntos (≈ USD 6,6 / 8,3)
+// Pedido con forma de Gemini (lo que manda la app) → mensajes estilo chat
+function aMensajes(j, vision, corto) {
+  const out = [];
+  const sys = j.systemInstruction && j.systemInstruction.parts ? j.systemInstruction.parts.map(p => p.text || '').join('\n') : '';
+  if (sys) out.push({ role: 'system', content: sys });
+  for (const m of (j.contents || []).slice(corto ? -6 : -14)) {
+    const role = m.role === 'model' ? 'assistant' : 'user';
+    const parts = [];
+    for (const p of m.parts || []) {
+      if (p.text) parts.push({ type: 'text', text: p.text });
+      else if (p.inline_data && vision && role === 'user') parts.push({ type: 'image_url', image_url: { url: 'data:' + (p.inline_data.mime_type || 'image/jpeg') + ';base64,' + p.inline_data.data } });
+      else if (p.file_data) parts.push({ type: 'text', text: '(El chico pasó este link de video, que no podés ver: ' + p.file_data.file_uri + '. Ayudalo con lo que te cuente.)' });
+    }
+    if (!parts.length) continue;
+    const prev = out[out.length - 1];
+    if (prev && prev.role === role && prev.role !== 'system') { prev._p.push(...parts); continue; }
+    out.push({ role, _p: parts });
+  }
+  for (const m of out) if (m._p) { m.content = m._p.some(p => p.type !== 'text') ? m._p : m._p.map(p => p.text).join('\n'); delete m._p; }
+  if (out.length && out[out.length - 1].role !== 'user') out.push({ role: 'user', content: 'Seguí.' });
+  return out;
+}
+// Stream de Workers AI → stream con forma de Gemini (la app ya lo entiende)
+function aGemini(st) {
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const chunk = (t, fin) => enc.encode('data: ' + JSON.stringify({ candidates: [{ content: { parts: t ? [{ text: t }] : [] }, ...(fin ? { finishReason: 'STOP' } : {}) }] }) + '\n\n');
+  let buf = '', pens = false;
+  return st.pipeThrough(new TransformStream({
+    transform(c, ctl) {
+      buf += dec.decode(c, { stream: true }); let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+        if (!line.startsWith('data:')) continue;
+        const d = line.slice(5).trim(); if (!d || d === '[DONE]') continue;
+        try { const x = JSON.parse(d); const t = typeof x.response === 'string' ? x.response : (x.choices && x.choices[0] && x.choices[0].delta && x.choices[0].delta.content) || ''; if (t) { if (t.includes('<think>')) pens = true; if (!pens) ctl.enqueue(chunk(t)); if (t.includes('</think>')) { pens = false; const r = t.split('</think>').pop(); if (r.trim()) ctl.enqueue(chunk(r)); } } } catch (e) { }
+      }
+    },
+    flush(ctl) { ctl.enqueue(chunk('', true)); }
+  }));
+}
 const BAD_IMG = /\b(nud(e|ity)|naked|nsfw|sex\w*|porn\w*|erotic|lingerie|underwear|bikini|topless|breasts?|blood\w*|gore|guts|corpse|dead body|kill\w*|murder|suicide|self.?harm|gun|rifle|pistol|weapon|knife|drugs?|cocaine|weed|cigarettes?|smoking|alcohol|beer|vodka|gambl\w*|casino|nazi|swastika|desnud\w*|sangre|arma|droga|cigarrillo|cerveza)\b/i;
 
 // ===== FRENO DE GASTO (en neuronas de Workers AI; 1.000 neuronas = USD 0,011) =====
 // Mes: 1.000.000 ≈ USD 11 de uso, de los que ~USD 3,3 los cubre el cupo gratis diario → ~USD 8 extra por mes.
-const TOPE_MES = 1000000, TOPE_DIA = 60000, TOPE_APARATO_DIA = 15000;
+const TOPE_MES = 400000, TOPE_DIA = 40000, TOPE_APARATO_DIA = 15000; // sólo voz de la nube y dibujos: al tope, voz del aparato y sin dibujos
 const NEU_LETRA = 2.73, NEU_DIBUJO = 77; // voz aura-2: 2.727 por 1.000 letras; dibujo FLUX 1024 a 6 pasos
-// Charla (Gemini): pedidos por conexión
-const CHARLA_MIN = 20, CHARLA_DIA = 400;
+// Charla: pedidos por conexión (además se cobra en neuronas dentro del freno de gasto)
+const CHARLA_MIN = 60, CHARLA_DIA = 3000;
 
 const EV = ['up', 'down', 'noent', 'turno'], TEMAS = ['tarea', 'juego', 'crear', 'dibujo', 'video', 'ciencia', 'charla'], EDADES = ['1-3', '4-6', '7-9', '10-12', '13-15'], LARGOS = ['corto', 'medio', 'largo'];
 
@@ -30,6 +82,15 @@ async function quien(req) { // aparato/conexión: huella anónima de la IP, nunc
   return [...new Uint8Array(h)].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 // ¿Queda presupuesto para gastar `neu` neuronas? Si sí, lo anota.
+async function gastarCharla(env, req, neu) {
+  const d = await db(env); if (!d) return 'ok';
+  const hoy = new Date().toISOString().slice(0, 10), mes = hoy.slice(0, 7), ap = await quien(req);
+  const k = ['h:m:' + mes, 'h:a:' + ap + ':' + hoy];
+  const u = await leer(d, k), m = u[k[0]] || 0, a = u[k[1]] || 0;
+  if (m + neu > CH_MES_DURO || a + neu > CH_AP_DURO) return false;
+  await d.batch(k.map(x => sumar(d, x, neu)));
+  return (m > CH_MES || a > CH_AP) ? 'liviano' : 'ok';
+}
 async function gastar(env, req, neu) {
   const d = await db(env); if (!d) return true;
   const hoy = new Date().toISOString().slice(0, 10), mes = hoy.slice(0, 7), ap = await quien(req);
@@ -116,6 +177,21 @@ export default {
         return new Response('Sin dibujo: ' + (e && e.message || e), { status: 503, headers: cors });
       }
     }
+    if (url.pathname === '/lista') {
+      // Lista de espera de familias (datos de un adulto). Sin ruta de lectura: se ve en Cloudflare > D1 > Console.
+      try {
+        const j = JSON.parse(body); const c = v => String(v == null ? '' : v).slice(0, 120).trim();
+        const r = { nombre: c(j.nombre), contacto: c(j.contacto), edades: c(j.edades), origen: c(j.origen) };
+        if (!/@.+\.|\d{6,}/.test(r.contacto.replace(/[\s()+-]/g, ''))) return new Response('{"ok":false,"error":"contacto"}', { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } });
+        const d = await db(env); if (!d) return new Response('{"ok":false}', { status: 503, headers: cors });
+        await d.prepare('CREATE TABLE IF NOT EXISTS lista (id INTEGER PRIMARY KEY, ts TEXT, nombre TEXT, contacto TEXT, edades TEXT, origen TEXT)').run();
+        const k = 'l:' + await quien(req) + ':' + new Date().toISOString().slice(0, 10);
+        const u = await leer(d, [k]);
+        if ((u[k] || 0) >= 5) return new Response('{"ok":false,"error":"tope"}', { status: 429, headers: { ...cors, 'Content-Type': 'application/json' } });
+        await d.batch([sumar(d, k, 1), d.prepare('INSERT INTO lista (ts, nombre, contacto, edades, origen) VALUES (?1, ?2, ?3, ?4, ?5)').bind(new Date().toISOString(), r.nombre, r.contacto, r.edades, r.origen)]);
+        return new Response('{"ok":true}', { headers: { ...cors, 'Content-Type': 'application/json' } });
+      } catch (e) { return new Response('{"ok":false}', { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } }); }
+    }
     if (url.pathname === '/fb') {
       // Aprendizaje global ANÓNIMO: sólo categorías fijas, nunca textos ni datos del chico.
       try {
@@ -127,11 +203,20 @@ export default {
       } catch (e) { return new Response('', { status: 400, headers: cors }); }
     }
     try { if (!await charlaOK(env, req)) return new Response('{"error":{"code":429,"message":"Tope por minuto"}}', { status: 429, headers: { ...cors, 'Content-Type': 'application/json' } }); } catch (e) { }
-    let model = url.searchParams.get('model');
-    if (!MODELS.includes(model)) model = MODELS[0];
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':streamGenerateContent?alt=sse', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY }, body
-    });
-    return new Response(r.body, { status: r.status, headers: { ...cors, 'Content-Type': r.headers.get('Content-Type') || 'text/event-stream' } });
+    // Cerebro de Tomy: modelos abiertos de Cloudflare Workers AI (no entrenan con los datos). Sin Google.
+    let j; try { j = JSON.parse(body); } catch (e) { return new Response('Mal pedido', { status: 400, headers: cors }); }
+    let key = CEREBROS[url.searchParams.get('model')] ? url.searchParams.get('model') : 'gemma4';
+    let tier = 'ok'; try { tier = await gastarCharla(env, req, Math.ceil(JSON.stringify(j).length / 3.5 * 9091 / 1e6 + 400 * 27273 / 1e6)); } catch (e) { }
+    if (tier === 'liviano' && key === 'gemma4') key = 'liviano';
+    const cb = CEREBROS[key];
+    const messages = aMensajes(j, cb.vision, cb.corto);
+    if (tier === false) return new Response('{"error":{"code":429,"message":"Tope de gasto"}}', { status: 429, headers: { ...cors, 'Content-Type': 'application/json' } });
+    let st;
+    try {
+      st = await env.AI.run(cb.id, { messages, stream: true, max_tokens: Math.min(+(j.generationConfig && j.generationConfig.maxOutputTokens) || 1200, 1500), temperature: 0.8, ...(cb.extra || {}) });
+    } catch (e) {
+      return new Response(JSON.stringify({ error: { code: 503, message: String(e && e.message || e).slice(0, 300) } }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
+    }
+    return new Response(aGemini(st), { headers: { ...cors, 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' } });
   }
 };
