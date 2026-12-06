@@ -2,6 +2,7 @@
 const ALLOWED = ['https://salecaptura.github.io', 'https://tomykids.pages.dev'];
 const MODELS = ['gemini-flash-latest', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
 const VOICES = ['aquila', 'selena', 'celeste', 'estrella', 'diana', 'carina', 'sirio', 'nestor', 'alvaro', 'javier'];
+const BAD_IMG = /\b(nud(e|ity)|naked|nsfw|sex\w*|porn\w*|erotic|lingerie|underwear|bikini|topless|breasts?|blood\w*|gore|guts|corpse|dead body|kill\w*|murder|suicide|self.?harm|gun|rifle|pistol|weapon|knife|drugs?|cocaine|weed|cigarettes?|smoking|alcohol|beer|vodka|gambl\w*|casino|nazi|swastika|desnud\w*|sangre|arma|droga|cigarrillo|cerveza)\b/i;
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') || '';
@@ -16,12 +17,26 @@ export default {
       try {
         const j = JSON.parse(body);
         const text = String(j.text || '').slice(0, 500);
-        const speaker = VOICES.includes(j.speaker) ? j.speaker : 'aquila';
+        const speaker = /^[a-z]{3,12}$/.test(j.speaker) ? j.speaker : 'aquila';
         if (!text.trim() || !env.AI) return new Response('Sin voz', { status: 503, headers: cors });
         const audio = await env.AI.run('@cf/deepgram/aura-2-es', { text, speaker, encoding: 'mp3' });
         return new Response(audio, { headers: { ...cors, 'Content-Type': 'audio/mpeg' } });
       } catch (e) {
         return new Response('Sin voz: ' + (e && e.message || e), { status: 503, headers: cors });
+      }
+    }
+    if (url.pathname === '/img') {
+      // Dibujos para chicos con Workers AI (FLUX schnell). Filtro de seguridad antes de generar.
+      try {
+        const j = JSON.parse(body);
+        const p = String(j.prompt || '').slice(0, 700);
+        if (!p.trim() || BAD_IMG.test(p)) return new Response('No apto', { status: 422, headers: cors });
+        const prompt = 'Wholesome, child-safe, friendly illustration for kids. ' + p + '. Fully clothed characters, bright cheerful colors, nothing scary or violent.';
+        const out = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', { prompt, steps: 6 });
+        const bin = Uint8Array.from(atob(out.image), c => c.charCodeAt(0));
+        return new Response(bin, { headers: { ...cors, 'Content-Type': 'image/jpeg' } });
+      } catch (e) {
+        return new Response('Sin dibujo: ' + (e && e.message || e), { status: 503, headers: cors });
       }
     }
     let model = url.searchParams.get('model');
