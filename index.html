@@ -169,7 +169,8 @@ function fillVoices(v){const sel=$('#vsel');if(!sel)return;const es=v.filter(x=>
 const MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let piperSlow=false;
 function usePiper(){if(VSEL==='piper')return true;if(VSEL!=='auto')return false;if(MOBILE||piperSlow)return false;/* en celus y tablets la voz del aparato es instantánea */return !natAR(speechSynthesis.getVoices())}
 if('speechSynthesis'in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function webSay(t){return new Promise(ok=>{const u=new SpeechSynthesisUtterance(t);u.lang='es-AR';if(esVoice)u.voice=esVoice;u.pitch=/natural|online|neural/i.test(esVoice&&esVoice.name||'')?1.45:1.5;u.rate=1.08;u.onend=u.onerror=()=>ok();speechSynthesis.speak(u)})}
+function webSay(t){return new Promise(ok=>{if(!('speechSynthesis'in window))return ok();if(!esVoice)pickVoice();let done=false;const fin=()=>{if(!done){done=true;clearTimeout(guard);ok()}};const guard=setTimeout(fin,2500+t.length*90);/* en iPhone a veces no avisa que terminó */
+ const u=new SpeechSynthesisUtterance(t);u.lang=esVoice?esVoice.lang:'es-MX';if(esVoice)u.voice=esVoice;try{speechSynthesis.resume()}catch(e){}u.pitch=/natural|online|neural/i.test(esVoice&&esVoice.name||'')?1.45:1.5;u.rate=1.08;u.onend=u.onerror=fin;if(MOBILE&&listening===false&&rec)setTimeout(()=>speechSynthesis.speak(u),220);else speechSynthesis.speak(u)})}/* en iPhone el micrófono tarda un poquito en soltar el audio */
 /* cola de frases: sintetiza la siguiente mientras suena la actual */
 let q=[],playing=false,cancelTok=0;
 function speakLine(t){t=t.trim();if(!t)return;const job={t,buf:null};if(piperOK){job.buf=synth(t).catch(()=>null)}q.push(job);if(!playing)pump()}
@@ -229,7 +230,8 @@ async function turn(text){phase='think';clearTimeout(silenceT);try{rec.abort()}c
 function confettiPop(){for(let i=0;i<30;i++){const c=document.createElement('i');c.style.cssText=`position:absolute;left:${R(10,90)}%;top:-10px;width:9px;height:14px;border-radius:3px;background:${['#ff7a1a','#ffb23f','#3cc4ab','#ff5b8a','#7c6cff'][R(0,4)]};transition:transform 1.6s cubic-bezier(.2,.6,.4,1),opacity 1.6s;z-index:5`;stage.append(c);requestAnimationFrame(()=>{c.style.transform=`translate(${R(-60,60)}px,${R(300,600)}px) rotate(${R(-400,400)}deg)`;c.style.opacity=0});setTimeout(()=>c.remove(),1700)}}
 
 /* ---------- empezar / terminar ---------- */
-async function startAll(){ensureAudio();if(!SR){note('Para charlar por voz abrí esta página en Google Chrome (compu o Android).');return}
+function unlockVoice(){try{if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='es-MX';speechSynthesis.speak(u)}}catch(e){}}/* iPhone: la voz se habilita sólo con un toque */
+async function startAll(){ensureAudio();unlockVoice();if(!SR){note('Para charlar por voz abrí esta página en Google Chrome (compu o Android).');return}
  if(!rec)makeRec();running=true;$('#toggle').textContent='Terminar charla';$('#muteBtn').style.display='block';micMuted=false;$('#muteBtn').textContent='🎤 Silenciar micrófono';$('#muteBtn').style.background='#fff';$('#toggle').classList.add('stop');
  note('Cargando…');await loadPiper();note('Hablá tranquilo. Cuando terminás de hablar, Tomy te contesta solo. Si querés cortarlo mientras habla, tocalo.');
  const hi=ageN<=3?'¡Hola, hola! Soy Tomy. ¿Hacemos ruido de león? ¡Groar!':'¡Hola! Soy Tomy. Contame lo que quieras o pedime un juego. ¿Qué hacemos?';
