@@ -276,6 +276,134 @@ footer a{color:rgba(255,255,255,.8)}
 .wa:hover{transform:scale(1.07)}.wa svg{width:30px;height:30px}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.film .frame{clip-path:none}.strike path{stroke-dashoffset:0}.swap{opacity:1;transform:none}.pain .big span.wd{opacity:1}.m,.star{opacity:1;transform:none}}
+
+/* ===== VIVO Y COLORIDO ===== */
+:root{--sky:#36b6ff;--grape:#7c4dff;--pink:#ff4f9a;--mint:#1fd1a0;--lemon:#ffd23f;--coral:#ff6b5b}
+.sec{border-radius:56px 56px 0 0;margin-top:-56px}
+@media(max-width:700px){.sec{border-radius:34px 34px 0 0;margin-top:-34px}}
+.btn{transition:transform .45s cubic-bezier(.34,1.8,.5,1),box-shadow .3s,background .3s}
+.btn:hover{transform:translateY(-3px) scale(1.04)}
+.btn:active{transform:scale(.96)}
+.btn-sun{background:linear-gradient(135deg,#ffb020,#ff7a1a 50%,#ff4f9a);box-shadow:0 14px 34px -10px rgba(255,90,60,.75)}
+.btn-sun:hover{background:linear-gradient(135deg,#ffb020,#ff7a1a 40%,#ff4f9a)}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,122,26,.12)}
+/* hero */
+.hero{background:radial-gradient(900px 600px at 80% 100%,rgba(255,170,60,.85),transparent 60%),radial-gradient(700px 500px at 10% 10%,rgba(80,160,255,.55),transparent 60%),linear-gradient(160deg,#2b1a8f 0%,#6a2fd1 38%,#d63f9a 72%,#ff8a3d 100%)}
+.hero::before{display:none}
+.hero .beta{background:rgba(255,255,255,.16)}
+.hero p.sub{color:rgba(255,255,255,.9)}
+.hero small.note{color:rgba(255,255,255,.75)}
+.strike{color:rgba(255,255,255,.6)}
+.strike path{stroke:var(--lemon)}
+.swap{color:var(--lemon);text-shadow:0 6px 30px rgba(255,210,63,.5)}
+.btn-line{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);backdrop-filter:blur(8px)}
+.film .frame{box-shadow:0 50px 100px -30px rgba(40,10,90,.7),0 0 0 6px rgba(255,255,255,.18)}
+.deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hero .w,.sec .w{position:relative;z-index:1}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 6%,var(--c) 30%,color-mix(in srgb,var(--c) 70%,#000) 100%);box-shadow:inset -8px -12px 24px rgba(0,0,0,.18),0 20px 40px -14px color-mix(in srgb,var(--c) 70%,transparent);animation:bob var(--t,7s) ease-in-out infinite;will-change:transform}
+.stari{position:absolute;width:var(--s,34px);height:var(--s,34px);color:var(--c);animation:spinb var(--t,9s) ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
+.cloud{position:absolute;width:150px;height:50px;border-radius:50px;background:#fff;opacity:.9;animation:drift var(--t,40s) linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:70px;height:70px;left:22px;top:-34px}.cloud::after{width:50px;height:50px;left:78px;top:-22px}
+@keyframes bob{50%{transform:translate3d(0,-26px,0) rotate(8deg)}}
+@keyframes spinb{50%{transform:translateY(-18px) rotate(40deg) scale(1.15)}}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+.par{transition:transform .2s linear}
+/* marquee */
+.mq{background:var(--lemon);color:var(--ink);border:0;position:relative;z-index:2}
+.mq .t{color:var(--ink)}
+.mq .t span{display:inline-flex;align-items:center}
+.mq .t span::before{color:var(--pink)}
+.mq .t span:nth-child(3n+2)::before{color:var(--grape)}.mq .t span:nth-child(3n)::before{color:#0a8fd6}
+/* pain */
+.pain{background:#fff8ec}
+.pain .big .wd.hl.on{background:linear-gradient(100deg,var(--pink),var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pain .big .wd.hl2.on{background:linear-gradient(100deg,var(--grape),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.scene{border:0;transition:transform .5s cubic-bezier(.34,1.6,.5,1),box-shadow .4s;box-shadow:0 20px 40px -26px rgba(20,13,31,.35)}
+.scene:nth-child(1){background:linear-gradient(160deg,#fff2c4,#ffe08a)}
+.scene:nth-child(2){background:linear-gradient(160deg,#dff3ff,#b6e2ff)}
+.scene:nth-child(3){background:linear-gradient(160deg,#ffe3f0,#ffc2dd)}
+.scene:hover{transform:translateY(-8px) rotate(-1deg)}
+.scene .h{color:rgba(20,13,31,.6)}
+.scene p{color:rgba(20,13,31,.72)}
+/* meet */
+.meet{background:linear-gradient(170deg,#d9f7ec 0%,#c9ecff 100%)}
+.meet .pic{box-shadow:0 40px 80px -30px rgba(20,60,90,.5);transform:rotate(-2deg);transition:transform .6s cubic-bezier(.34,1.6,.5,1)}
+.meet .pic:hover{transform:rotate(1deg) scale(1.02)}
+.fact .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;color:#fff;font:800 16px/1 var(--disp);font-style:normal}
+.fact:nth-child(1) .n{background:var(--sun)}.fact:nth-child(2) .n{background:var(--grape)}.fact:nth-child(3) .n{background:var(--pink)}.fact:nth-child(4) .n{background:#0a9bd8}
+.fact span{color:rgba(20,13,31,.7)}
+.lede{color:rgba(20,13,31,.68)}
+/* homework */
+.hw{background:linear-gradient(170deg,#f1ebff,#ffe9f3)}
+.m.t{background:linear-gradient(135deg,#6a35e8,#9b4dff)}
+.m.k{background:#fff;box-shadow:0 6px 16px -10px rgba(0,0,0,.25)}
+.chat{border:0;box-shadow:0 40px 90px -40px rgba(90,40,180,.5)}
+.ladder li.on::before{background:var(--grape);border-color:var(--grape);box-shadow:0 0 0 6px rgba(124,77,255,.2)}
+.ladder li.done::before{background:var(--mint);border-color:var(--mint)}
+.rule{background:linear-gradient(135deg,#6a35e8,#ff4f9a)}
+.rule b{color:var(--lemon)}
+/* age: color changes per age */
+.age{background:linear-gradient(150deg,var(--a1,#6a35e8),var(--a2,#0aa0e0));transition:background .6s}
+.age .kicker{background:rgba(255,255,255,.18);color:#fff}
+.age .lede{color:rgba(255,255,255,.85)}
+.dial{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.25);backdrop-filter:blur(10px)}
+.dial .tr{color:var(--lemon)}
+.dial .tr2,.ages{color:rgba(255,255,255,.8)}
+input[type=range]{background:linear-gradient(90deg,var(--lemon) var(--p,43%),rgba(255,255,255,.3) var(--p,43%))}
+.ans{box-shadow:0 40px 80px -40px rgba(0,0,0,.45)}
+.dial .num span{display:inline-block;transition:transform .35s cubic-bezier(.34,1.8,.5,1)}
+.dial .num span.pop{transform:scale(1.18) rotate(-4deg)}
+/* semaforo */
+.semsec{background:#fffaf2}
+.light{border:0;transition:transform .5s cubic-bezier(.34,1.6,.5,1)}
+.light:hover{transform:translateY(-10px) rotate(1deg)}
+.light.g{background:linear-gradient(160deg,#d4fbe8,#a9f0cd)}
+.light.y{background:linear-gradient(160deg,#fff4c7,#ffe382)}
+.light.r{background:linear-gradient(160deg,#ffe0dc,#ffbdb4)}
+.light .lamp{width:30px;height:30px;animation:lampb 2.2s ease-in-out infinite}
+.light.y .lamp{animation-delay:.4s}.light.r .lamp{animation-delay:.8s}
+@keyframes lampb{50%{transform:scale(1.2)}}
+.light .ex{border-top-color:rgba(20,13,31,.15)}
+.light .when{color:rgba(20,13,31,.65)}
+/* real */
+.real{background:linear-gradient(170deg,#fff0d6 0%,#ffd9c2 100%)}
+.col{border:0;box-shadow:0 20px 50px -30px rgba(20,13,31,.4)}
+/* creators */
+.make{background:linear-gradient(160deg,#1b0f45 0%,#3a1a8a 55%,#6a2fd1 100%)}
+.mk{gap:14px;background:none;border-radius:0}
+.mk div{border-radius:26px;transition:transform .5s cubic-bezier(.34,1.6,.5,1)}
+.mk div:nth-child(1){background:linear-gradient(160deg,#ff8a3d,#ff4f9a)}
+.mk div:nth-child(2){background:linear-gradient(160deg,#ff4f9a,#9b4dff)}
+.mk div:nth-child(3){background:linear-gradient(160deg,#1fd1a0,#0aa0e0)}
+.mk div:nth-child(4){background:linear-gradient(160deg,#ffc22e,#ff7a1a)}
+.mk div:hover{transform:translateY(-10px) rotate(-1.5deg);background-blend-mode:normal}
+.mk svg{color:#fff;width:40px;height:40px}
+.mk span{color:rgba(255,255,255,.9)}
+/* safety */
+.safe{background:linear-gradient(170deg,#e9f6ff,#f3eeff)}
+.never li span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffe0dc;font:800 13px/1 var(--body);font-style:normal;color:#d23a2c}
+.promise div{border:0;box-shadow:0 14px 30px -24px rgba(20,13,31,.45)}
+.promise div:nth-child(1){border-left:6px solid var(--mint)}.promise div:nth-child(2){border-left:6px solid var(--sky)}.promise div:nth-child(3){border-left:6px solid var(--grape)}
+/* join */
+.join{background:radial-gradient(700px 500px at 90% 0%,rgba(255,210,63,.55),transparent 60%),linear-gradient(150deg,#ff4f9a 0%,#ff7a1a 60%,#ffb020 100%)}
+.join::before{display:none}
+.join .kicker{background:rgba(255,255,255,.2);color:#fff!important}
+.join .lede,.perks li{color:#fff}
+.perks li::before{background:#fff}
+form{box-shadow:0 50px 100px -40px rgba(120,20,60,.6)}
+/* faq + end */
+.faqsec{background:#fffaf2}
+details{transition:background .3s}
+summary:hover{color:var(--grape)}
+.end{background:linear-gradient(170deg,#c9ecff,#e7dcff)}
+.end img{animation:bob 4s ease-in-out infinite}
+footer{position:relative;z-index:2}
+/* sparkles following the pointer */
+.spark{position:fixed;pointer-events:none;z-index:60;width:10px;height:10px;border-radius:50%;animation:sp .8s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+@media(max-width:700px){.hero .orb,.hero .stari{scale:.5;opacity:.75}.hero .cloud{display:none}}
+@media (prefers-reduced-motion:reduce){.orb,.stari,.cloud{animation:none}}
 </style>
 </head>
 <body>
@@ -295,7 +423,7 @@ footer a{color:rgba(255,255,255,.8)}
 
 <main>
 <!-- HERO -->
-<section class="hero" id="inicio">
+<section class="hero" id="inicio"><div class="deco" aria-hidden="true"><i class="orb par" data-d="0.3" style="--c:#ffd23f;width:80px;height:80px;left:-20px;top:62%;--t:8s"></i><i class="orb par" data-d="0.6" style="--c:#36b6ff;width:46px;height:46px;left:44%;top:12%;--t:6s"></i><i class="orb par" data-d="0.4" style="--c:#1fd1a0;width:56px;height:56px;left:50%;bottom:6%;--t:9s"></i><i class="orb par" data-d="0.2" style="--c:#ff4f9a;width:120px;height:120px;right:-30px;top:20%;--t:10s"></i><svg class="stari par" data-d="0.5" viewBox="0 0 24 24" fill="currentColor" style="--c:#ffd23f;--s:38px;left:30%;top:22%;--t:7s"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.7 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg><svg class="stari par" data-d="0.7" viewBox="0 0 24 24" fill="currentColor" style="--c:#fff;--s:22px;left:8%;bottom:20%;--t:6s"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.7 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg><svg class="stari par" data-d="0.4" viewBox="0 0 24 24" fill="currentColor" style="--c:#ffd23f;--s:28px;right:8%;bottom:12%;--t:8s"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.7 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg><i class="cloud" style="top:8%;--t:55s;opacity:.25"></i><i class="cloud" style="top:70%;--t:70s;animation-delay:-30s;opacity:.18;transform:scale(.7)"></i></div>
   <div class="w">
     <div>
       <span class="beta"><i></i>Versión de prueba · gratis por ahora</span>
@@ -333,7 +461,7 @@ footer a{color:rgba(255,255,255,.8)}
 </section>
 
 <!-- MEET -->
-<section class="sec meet">
+<section class="sec meet"><div class="deco" aria-hidden="true"><i class="orb par" data-d="0.3" style="--c:#ffd23f;width:70px;height:70px;right:6%;top:8%;--t:7s"></i><svg class="stari par" data-d="0.4" viewBox="0 0 24 24" fill="currentColor" style="--c:#7c4dff;--s:30px;left:46%;bottom:10%;--t:8s"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.7 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg></div>
   <div class="w grid">
     <div class="pic rv"><div class="badge">Tomy<small>Compañero de aventuras</small></div></div>
     <div>
@@ -341,17 +469,17 @@ footer a{color:rgba(255,255,255,.8)}
       <h2 class="h2 rv d1">Una inteligencia artificial completa. <span class="serif">Hecha para chicos.</span></h2>
       <p class="lede rv d2">Sabe de todo, como las IA de los grandes. Pero habla como un amigo paciente, se adapta a la edad de cada chico y tiene reglas de seguridad que nadie puede apagar.</p>
       <div class="facts">
-        <div class="fact rv d1"><span class="n">uno</span><b>Le habla por voz</b><span>Tu hijo le habla y Tomy le contesta en voz alta. Los que todavía no leen también lo usan solos.</span></div>
-        <div class="fact rv d2"><span class="n">dos</span><b>Le enseña, no le resuelve</b><span>Pistas, preguntas y ejemplos parecidos. La tarea la termina él, y se nota.</span></div>
-        <div class="fact rv d1"><span class="n">tres</span><b>Crea con él</b><span>Dibujos, cuentos, juegos y videos cortos a partir de lo que imagina.</span></div>
-        <div class="fact rv d2"><span class="n">cuatro</span><b>Le dice que no, y por qué</b><span>Si algo no es para su edad, se lo explica sin retarlo y le propone algo que sí.</span></div>
+        <div class="fact rv d1"><span class="n">1</span><b>Le habla por voz</b><span>Tu hijo le habla y Tomy le contesta en voz alta. Los que todavía no leen también lo usan solos.</span></div>
+        <div class="fact rv d2"><span class="n">2</span><b>Le enseña, no le resuelve</b><span>Pistas, preguntas y ejemplos parecidos. La tarea la termina él, y se nota.</span></div>
+        <div class="fact rv d1"><span class="n">3</span><b>Crea con él</b><span>Dibujos, cuentos, juegos y videos cortos a partir de lo que imagina.</span></div>
+        <div class="fact rv d2"><span class="n">4</span><b>Le dice que no, y por qué</b><span>Si algo no es para su edad, se lo explica sin retarlo y le propone algo que sí.</span></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- HOMEWORK -->
-<section class="sec hw" id="tarea">
+<section class="sec hw" id="tarea"><div class="deco" aria-hidden="true"><i class="orb par" data-d="0.3" style="--c:#ff4f9a;width:54px;height:54px;left:3%;top:10%;--t:8s"></i><svg class="stari par" data-d="0.4" viewBox="0 0 24 24" fill="currentColor" style="--c:#ffb020;--s:34px;right:4%;bottom:8%;--t:7s"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.7 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg></div>
   <div class="w grid">
     <div>
       <span class="kicker rv">Así hace la tarea con Tomy</span>
@@ -374,7 +502,7 @@ footer a{color:rgba(255,255,255,.8)}
 </section>
 
 <!-- AGE -->
-<section class="sec age" id="edad">
+<section class="sec age" id="edad"><div class="deco" aria-hidden="true"><i class="orb par" data-d="0.3" style="--c:#ffd23f;width:80px;height:80px;right:5%;top:10%;--t:8s"></i><svg class="stari par" data-d="0.5" viewBox="0 0 24 24" fill="currentColor" style="--c:#fff;--s:26px;left:6%;top:18%;--t:6s"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.7 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg><i class="orb par" data-d="0.4" style="--c:#ff4f9a;width:40px;height:40px;left:48%;bottom:6%;--t:7s"></i></div>
   <div class="w">
     <span class="kicker rv">Una IA que crece con tu hijo</span>
     <h2 class="h2 rv d1">La misma pregunta. <span class="serif">Cinco maneras de explicarla.</span></h2>
@@ -397,7 +525,7 @@ footer a{color:rgba(255,255,255,.8)}
 </section>
 
 <!-- SEMAFORO -->
-<section class="sec">
+<section class="sec semsec">
   <div class="w">
     <span class="kicker rv">"Tomy, quiero hacer algo"</span>
     <h2 class="h2 rv d1">Un compañero que dice que sí. <span class="serif">Y que sabe cuándo no.</span></h2>
@@ -441,7 +569,7 @@ footer a{color:rgba(255,255,255,.8)}
 </section>
 
 <!-- CREATORS -->
-<section class="sec make">
+<section class="sec make"><div class="deco" aria-hidden="true"><i class="orb par" data-d="0.3" style="--c:#36b6ff;width:70px;height:70px;right:6%;top:12%;--t:8s"></i><svg class="stari par" data-d="0.5" viewBox="0 0 24 24" fill="currentColor" style="--c:#ffd23f;--s:36px;left:52%;top:10%;--t:7s"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.7 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg><i class="orb par" data-d="0.4" style="--c:#1fd1a0;width:40px;height:40px;left:4%;bottom:10%;--t:6s"></i></div>
   <div class="w">
     <span class="kicker rv">Para los que quieren crear</span>
     <h2 class="h2 rv d1">¿Quiere ser YouTuber? <span class="serif">¿Hacer su propio juego?</span></h2>
@@ -483,7 +611,7 @@ footer a{color:rgba(255,255,255,.8)}
 </section>
 
 <!-- JOIN -->
-<section class="sec join" id="sumate">
+<section class="sec join" id="sumate"><div class="deco" aria-hidden="true"><svg class="stari par" data-d="0.4" viewBox="0 0 24 24" fill="currentColor" style="--c:#fff;--s:40px;left:42%;top:12%;--t:8s"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.7 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg><i class="orb par" data-d="0.3" style="--c:#7c4dff;width:60px;height:60px;left:3%;bottom:12%;--t:7s"></i></div>
   <div class="w grid">
     <div>
       <span class="kicker rv" style="color:var(--gold)">Familias fundadoras</span>
@@ -512,7 +640,7 @@ footer a{color:rgba(255,255,255,.8)}
 </section>
 
 <!-- FAQ -->
-<section class="sec">
+<section class="sec faqsec">
   <div class="w">
     <div style="text-align:center"><span class="kicker rv">Preguntas de padres</span><h2 class="h2 rv d1">Lo que nos preguntan <span class="serif">siempre.</span></h2></div>
     <div class="faq">
@@ -527,7 +655,7 @@ footer a{color:rgba(255,255,255,.8)}
 </section>
 
 <!-- END -->
-<section class="sec end">
+<section class="sec end"><div class="deco" aria-hidden="true"><i class="orb par" data-d="0.3" style="--c:#ffd23f;width:60px;height:60px;left:12%;top:20%;--t:7s"></i><i class="orb par" data-d="0.4" style="--c:#ff4f9a;width:44px;height:44px;right:14%;top:30%;--t:6s"></i><svg class="stari par" data-d="0.5" viewBox="0 0 24 24" fill="currentColor" style="--c:#7c4dff;--s:32px;right:24%;bottom:18%;--t:8s"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.7 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg></div>
   <div class="w">
     <img class="rv" src="tomy-face.jpg" alt="">
     <h2 class="h2 rv d1">Tu hijo ya tiene preguntas. <span class="serif">Tomy tiene tiempo para todas.</span></h2>
@@ -564,7 +692,7 @@ function next(){type(L[i++%L.length],next)}setTimeout(next,1500)})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -30px 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 // pain words light up with scroll
-(()=>{const b=$('#big');b.innerHTML=b.textContent.split(' ').map(w=>'<span class="wd">'+w+'</span>').join(' ');const ws=[...b.querySelectorAll('.wd')];if(RM){ws.forEach(w=>w.classList.add('on'));return}
+(()=>{const b=$('#big');const HL={'tarea.':'hl','llorando.':'hl','celu':'hl2','mirando.':'hl2'};b.innerHTML=b.textContent.split(' ').map(w=>'<span class="wd '+(HL[w]||'')+'">'+w+'</span>').join(' ');const ws=[...b.querySelectorAll('.wd')];if(RM){ws.forEach(w=>w.classList.add('on'));return}
 function f(){const r=b.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))}
 addEventListener('scroll',f,{passive:true});f()})();
 // homework chat
@@ -598,7 +726,7 @@ $('#replay').addEventListener('click',play)})();
  {r:[13,15],n:'Creador · 13 a 15',d:'Asistente casi completo, con tono de grande.',a:'Llueve cuando el aire húmedo sube y se enfría hasta su punto de rocío. El vapor se condensa sobre núcleos como polvo o sal, y las gotas crecen al chocar entre sí hasta que la corriente de aire ya no las sostiene. ¿Lo conectamos con lo que ves en Geografía?',m:['Conceptos técnicos','Lo conecta con la escuela','Tono de adolescente']}];
 const r=$('#ar');let cur=-1,iv;
 function typeA(t){const el=$('#aa');clearInterval(iv);if(RM){el.textContent=t;return}let k=0;iv=setInterval(()=>{k+=2;el.textContent=t.slice(0,k);if(k>=t.length)clearInterval(iv)},16)}
-function upd(){const v=+r.value;$('#an').textContent=v;r.style.setProperty('--p',((v-1)/14*100)+'%');const i=T.findIndex(t=>v>=t.r[0]&&v<=t.r[1]);if(i===cur)return;cur=i;const t=T[i];$('#at').textContent=t.n;$('#ad').textContent=t.d;$('#am').innerHTML=t.m.map(x=>'<span>'+x+'</span>').join('');typeA(t.a)}
+function upd(){const v=+r.value;const an=$('#an');an.textContent=v;an.classList.add('pop');setTimeout(()=>an.classList.remove('pop'),180);r.style.setProperty('--p',((v-1)/14*100)+'%');const i=T.findIndex(t=>v>=t.r[0]&&v<=t.r[1]);if(i===cur)return;cur=i;const t=T[i];const C=[['#ff7a1a','#ff4f9a'],['#0aa0e0','#1fd1a0'],['#6a35e8','#0aa0e0'],['#9b4dff','#ff4f9a'],['#2b1a8f','#6a35e8']][i];const sec=$('#edad');sec.style.setProperty('--a1',C[0]);sec.style.setProperty('--a2',C[1]);$('#at').textContent=t.n;$('#ad').textContent=t.d;$('#am').innerHTML=t.m.map(x=>'<span>'+x+'</span>').join('');typeA(t.a)}
 r.addEventListener('input',upd);upd()})();
 // form
 (()=>{const f=$('#form'),fm=$('#fm'),bt=$('#fs');
@@ -614,6 +742,17 @@ f.addEventListener('submit',async e=>{e.preventDefault();fm.className='fmsg';fm.
  }catch(_){fm.className='fmsg err';fm.innerHTML='No pudimos guardarlo en este momento. ¿Nos lo mandás por WhatsApp? <br><button type="button" class="btn btn-ink" id="fw">Mandar por WhatsApp</button>';
   $('#fw').addEventListener('click',()=>wa('Hola, quiero Tomy en casa. '+(d.nombre?'Me llamo '+d.nombre+'. ':'')+(d.edades?'Edad de mis chicos: '+d.edades+'. ':'')+'Mi contacto: '+d.contacto))}
  bt.disabled=false;bt.textContent='Quiero Tomy en casa'})})();
+
+// parallax de las formas
+(()=>{if(RM)return;const els=$$('.par');let tk=0;function f(){tk=0;const vh=innerHeight;els.forEach(e=>{const r=e.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const d=+e.dataset.d||.3;e.style.translate='0 '+(-(r.top)*d*.35)+'px'})}
+addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(f)}},{passive:true});f()})();
+// brillitos que siguen el mouse (sólo con mouse)
+(()=>{if(RM||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const C=['#ffd23f','#ff4f9a','#36b6ff','#1fd1a0','#7c4dff','#ff7a1a'];let last=0;
+addEventListener('pointermove',e=>{const n=performance.now();if(n-last<45)return;last=n;const s=document.createElement('i');s.className='spark';s.style.left=e.clientX-5+'px';s.style.top=e.clientY-5+'px';s.style.background=C[Math.random()*C.length|0];s.style.setProperty('--dx',(Math.random()*40-20)+'px');s.style.setProperty('--dy',(Math.random()*30+10)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),820)},{passive:true})})();
+// Tomy se inclina hacia el mouse
+(()=>{const f=$('.film');if(RM||!matchMedia('(hover:hover)').matches)return;f.style.transition='transform .3s ease-out';f.style.transformStyle='preserve-3d';addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;f.style.transform=`perspective(1000px) rotateY(${x*12}deg) rotateX(${-y*8}deg)`},{passive:true})})();
+// scroll suave
+(()=>{if(RM)return;const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js';s.onload=()=>{try{const l=new Lenis({lerp:.09,smoothWheel:true});function raf(t){l.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&$(id)){e.preventDefault();l.scrollTo(id,{offset:-70})}}))}catch(_){}};document.head.appendChild(s)})();
 </script>
 </body>
 </html>
