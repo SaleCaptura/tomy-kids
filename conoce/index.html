@@ -484,7 +484,7 @@ footer{position:relative;z-index:2}
 <section class="sec pain">
   <div class="w">
     <span class="kicker rv">Lo que pasa en casa</span>
-    <p class="big" id="big" style="margin-top:22px">Llegás cansado. Hay tarea. Él no entiende, vos no te acordás cómo se hacía, y en diez minutos alguien está llorando. Después le das el celu para que se calme, y no sabés bien qué está mirando.</p>
+    <p class="big" id="big" style="margin-top:22px">Tu hijo tiene mil preguntas, ganas de crear y una tarea que no entiende. Vos llegás cansado, no siempre hay tiempo, y muchas veces termina con el celu en la mano sin que sepas bien qué está mirando.</p>
     <div class="scenes">
       <div class="scene rv d1"><div class="h"><span>19:40</span><span>La tarea</span></div><q>"No entiendo nada y la seño no explicó."</q><p>Tomy le explica el tema con ejemplos de su vida, a su nivel, <b>las veces que haga falta</b>. Sin apuro y sin enojarse.</p></div>
       <div class="scene rv d2"><div class="h"><span>20:15</span><span>La pantalla</span></div><q>"Dejame un ratito más el celu."</q><p>Si va a estar con una pantalla, que sea con una que <b>le enseña, lo hace crear y lo cuida</b>. Y que vos puedas ver qué hizo.</p></div>
@@ -725,7 +725,7 @@ function next(){type(L[i++%L.length],next)}setTimeout(next,1500)})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -30px 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 // pain words light up with scroll
-(()=>{const b=$('#big');const HL={'tarea.':'hl','llorando.':'hl','celu':'hl2','mirando.':'hl2'};b.innerHTML=b.textContent.split(' ').map(w=>'<span class="wd '+(HL[w]||'')+'">'+w+'</span>').join(' ');const ws=[...b.querySelectorAll('.wd')];if(RM){ws.forEach(w=>w.classList.add('on'));return}
+(()=>{const b=$('#big');const HL={'preguntas,':'hl','crear':'hl','celu':'hl2','mirando.':'hl2'};b.innerHTML=b.textContent.split(' ').map(w=>'<span class="wd '+(HL[w]||'')+'">'+w+'</span>').join(' ');const ws=[...b.querySelectorAll('.wd')];if(RM){ws.forEach(w=>w.classList.add('on'));return}
 function f(){const r=b.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))}
 addEventListener('scroll',f,{passive:true});f()})();
 // homework chat
