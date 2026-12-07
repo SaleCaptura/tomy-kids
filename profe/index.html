@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tomy · Modo profe</title><meta name="theme-color" content="#ff7a1a"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="description" content="Tomy para docentes: planificá clases, armá fichas y evaluaciones, corregí desde una foto y explicá un tema con Tomy frente al grado.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cr:#fff8ef;--ink:#2b1a0e;--or:#ff7a1a;--or2:#ffb23f;--sav:#3cc4ab;--mut:#8a6d55;--line:#f1dcc6}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 80% 0%,#ffe3c2,var(--cr) 60%);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink)}
+h1,h2,h3{font-family:Outfit,sans-serif;margin:0}
+a{color:#c2501a}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 18px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.top h1{font-size:22px}.top h1 b{color:var(--or)}@media(max-width:600px){.top h1{font-size:17px}.top .chip{padding:7px 11px;font-size:13px;white-space:nowrap}}
+.chip{background:#fff;border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;box-shadow:0 2px 10px rgba(120,60,10,.08);border:0;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.chip:hover{box-shadow:0 4px 16px rgba(120,60,10,.16)}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:linear-gradient(135deg,#2b1a0e,#5a2c0e);color:#fff;border-radius:32px;padding:22px 26px;margin:10px 0 22px;box-shadow:0 30px 70px -30px rgba(90,40,5,.6);overflow:hidden;position:relative}
+.hero img{width:120px;height:120px;object-fit:cover;object-position:50% 28%;border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:bob 4s ease-in-out infinite}
+.hero h2{font-size:clamp(24px,4vw,36px);line-height:1.1}.hero h2 b{color:var(--or2)}
+.hero p{margin:8px 0 0;color:#ffe3c2;line-height:1.5;max-width:640px}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,178,63,.35),transparent 70%)}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+@media(max-width:600px){.hero{grid-template-columns:1fr;text-align:center}.hero img{margin:0 auto;width:96px;height:96px}}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:900px){.tools{grid-template-columns:repeat(2,1fr)}.tools button:last-child{grid-column:span 2}}
+.tools button{border:0;background:#fff;border-radius:24px;padding:16px 14px;text-align:left;cursor:pointer;box-shadow:0 8px 26px -14px rgba(120,60,10,.35);font-family:inherit;color:var(--ink);transition:transform .2s,box-shadow .2s;border:2px solid transparent}
+.tools button:hover{transform:translateY(-2px)}
+.tools button.on{border-color:var(--or);box-shadow:0 14px 34px -14px rgba(255,122,26,.6)}
+.tools i{font-style:normal;font-size:28px;display:block}.tools b{display:block;font:700 16px Outfit;margin-top:6px}.tools span{font-size:12.5px;color:var(--mut);line-height:1.35;display:block;margin-top:2px}
+.grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:28px;padding:22px;box-shadow:0 20px 60px -24px rgba(120,60,10,.28)}
+.card h3{font-size:20px;margin-bottom:4px}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px}
+input,select,textarea{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#fffdf9;color:var(--ink)}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--or)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:8px;align-items:center;font-weight:600;margin-top:12px;font-size:14px}.check input{width:auto}
+.big{display:block;width:100%;margin-top:18px;font:700 18px Outfit,sans-serif;padding:15px;border-radius:18px;border:0;color:#fff;background:linear-gradient(135deg,var(--or),var(--or2));box-shadow:0 10px 30px -8px rgba(255,122,26,.6);cursor:pointer}
+.big:disabled{opacity:.6;cursor:wait}
+.small{font-size:13px;color:var(--mut);line-height:1.5}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ideas button{border:0;background:#fff1e2;color:#8a3d0c;border-radius:999px;padding:6px 11px;font:600 12.5px 'Plus Jakarta Sans';cursor:pointer}
+.out{min-height:340px;position:relative}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}.empty img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:50% 25%;margin-bottom:10px;box-shadow:0 10px 30px -10px rgba(120,60,10,.5)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.status{display:flex;align-items:center;gap:10px;color:var(--mut);font-weight:600;margin-bottom:10px}
+.dots{display:inline-flex;gap:4px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--or);animation:d 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes d{50%{transform:translateY(-5px);opacity:.4}}
+.doc{line-height:1.6;font-size:15.5px}
+.doc h1{font-size:26px;margin:4px 0 10px}.doc h2{font-size:20px;margin:18px 0 6px;color:#a7430f}.doc h3{font-size:17px;margin:14px 0 4px}
+.doc p{margin:6px 0}.doc ul,.doc ol{margin:6px 0;padding-left:24px}.doc li{margin:3px 0}
+.doc table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}.doc td,.doc th{border:1px solid #e9d3bb;padding:6px 8px;text-align:left;vertical-align:top}.doc th{background:#fff1e2}
+.doc hr{border:0;border-top:2px dashed var(--line);margin:16px 0}
+.doc .pic{display:block;max-width:100%;max-height:320px;margin:10px auto;border-radius:18px}
+.doc .head{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-weight:700;font-size:14px}
+.key{margin-top:18px;background:#f2fbf8;border:2px solid #bde9dd;border-radius:20px;padding:6px 16px}
+.key>summary{cursor:pointer;font:700 16px Outfit;padding:8px 0;color:#14745f}
+.warn{background:#fff6e0;border-radius:14px;padding:10px 12px;font-size:13px;color:#7a5410;margin-top:12px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:70px;height:70px;object-fit:cover;border-radius:12px;border:2px solid var(--line)}
+.drop{display:block;border:2px dashed #f0c79c;border-radius:18px;padding:18px;text-align:center;background:#fffaf3;cursor:pointer;font-weight:700;color:#a7430f}
+.hist{margin-top:18px}.hist button{display:block;width:100%;text-align:left;border:0;background:#fffaf3;border-radius:12px;padding:8px 10px;margin-top:6px;cursor:pointer;font:600 13px 'Plus Jakarta Sans';color:var(--ink)}
+.hist button small{color:var(--mut);font-weight:400}
+/* ---------- proyectar en clase ---------- */
+#show{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 90% at 20% 10%,#5a2c0e,#1d1008 70%);color:#fff;display:grid;grid-template-columns:minmax(220px,30%) 1fr;gap:3vw;padding:3vw 3vw 110px;overflow:hidden}
+@media(max-width:800px){#show{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:16px 16px 110px;gap:14px}}
+#show .tomy{position:relative;align-self:center;text-align:center}
+#show .tomy img{width:100%;max-width:380px;aspect-ratio:1;object-fit:cover;object-position:50% 25%;border-radius:40px;box-shadow:0 30px 80px rgba(0,0,0,.5);transition:transform .2s}
+@media(max-width:800px){#show .tomy img{max-width:120px;border-radius:26px}}
+#show.talk .tomy img{animation:talk .32s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scale(1) rotate(-1deg)}to{transform:scale(1.035) translateY(-4px) rotate(1deg)}}
+#show .say{margin-top:16px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border-radius:22px;padding:14px 16px;font-size:clamp(14px,1.5vw,19px);line-height:1.45;text-align:left;min-height:60px}
+@media(max-width:800px){#show .say{display:none}}
+#show .slide{background:#fff8ef;color:var(--ink);border-radius:36px;padding:clamp(18px,3vw,44px);display:flex;flex-direction:column;gap:2vh;overflow:auto;box-shadow:0 40px 100px rgba(0,0,0,.45);animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(20px) scale(.98)}}
+#show .slide small{font:700 clamp(13px,1.3vw,18px) Outfit;color:var(--or);letter-spacing:.06em;text-transform:uppercase}
+#show .slide h2{font-size:clamp(28px,4.4vw,64px);line-height:1.05}
+#show .slide .tx{font-size:clamp(18px,2.3vw,34px);line-height:1.35}
+#show .slide .q{background:linear-gradient(135deg,var(--or),var(--or2));color:#fff;border-radius:24px;padding:14px 20px;font:700 clamp(17px,2vw,30px) Outfit}
+#show .slide .im{flex:1;min-height:160px;display:flex;align-items:center;justify-content:center}
+#show .slide .im img{max-width:100%;max-height:42vh;border-radius:24px;box-shadow:0 14px 40px -14px rgba(0,0,0,.4)}
+#show .ctrl{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;align-items:center;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.5));flex-wrap:wrap}
+#show .ctrl button{border:0;border-radius:999px;padding:14px 20px;font:700 17px Outfit;cursor:pointer;background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(8px)}
+#show .ctrl button.main{background:linear-gradient(135deg,var(--or),var(--or2))}
+#show .ctrl .pg{font:700 16px Outfit;opacity:.8;min-width:60px;text-align:center}
+#show .ask{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);width:min(720px,92vw);display:flex;gap:8px}
+#show .ask input{flex:1;border-radius:999px;border:0;padding:14px 18px;font-size:17px}
+#show .ask button{border:0;border-radius:999px;padding:0 18px;font:700 16px Outfit;background:var(--sav);color:#fff;cursor:pointer}
+/* ---------- impresión: sólo el material ---------- */
+@media print{
+ body{background:#fff}.top,.hero,.tools,.grid>.card:first-child,.bar,.status,.noprint,.warn,#show{display:none!important}
+ .grid{display:block}.card{box-shadow:none;padding:0}.doc{font-size:13pt}.key{border:0;background:none;padding:0}.key>summary{display:none}
+ body.sinclave .key{display:none}body.solo-clave #doc>:not(.key){display:none}
+ .doc h2{break-after:avoid}.doc li,.doc tr{break-inside:avoid}
+}
+</style></head><body>
+<div class="wrap">
+ <div class="top"><h1>TOMY <b>KIDS</b> · Modo profe</h1><a class="chip" href="../">← Volver a Tomy</a></div>
+
+ <div class="hero">
+  <img src="../tomy.jpg" alt="Tomy, el leoncito">
+  <div><h2>Tu ayudante para el aula: <b>vos enseñás, Tomy te ahorra horas.</b></h2>
+  <p>Planificá una clase, armá fichas y evaluaciones listas para imprimir, corregí desde una foto y proyectá a Tomy para explicar un tema frente al grado. Todo adaptado al nivel, de sala de 3 a 6° año.</p></div>
+ </div>
+
+ <div class="tools" id="tools">
+  <button data-m="plan" class="on"><i>🗓️</i><b>Planificar clase</b><span>Objetivos, momentos, actividades y adaptaciones</span></button>
+  <button data-m="ficha"><i>📝</i><b>Ficha de actividades</b><span>Para imprimir, con dibujo si querés</span></button>
+  <button data-m="eval"><i>✅</i><b>Evaluación</b><span>Con las respuestas aparte</span></button>
+  <button data-m="corr"><i>📷</i><b>Corregir desde foto</b><span>Errores, nota sugerida y devolución</span></button>
+  <button data-m="show"><i>📽️</i><b>Proyectar en clase</b><span>Tomy explica el tema al grado</span></button>
+ </div>
+
+ <div class="grid">
+  <form class="card" id="form" autocomplete="off">
+   <h3 id="fTitle">Planificar una clase</h3><p class="small" id="fSub" style="margin:0">Contale a Tomy qué vas a dar y te arma la planificación.</p>
+   <div id="fTema"><label for="tema">Tema</label><input id="tema" required placeholder="Ej: el ciclo del agua"><div class="ideas" id="ideas"></div></div>
+   <div class="row"><div><label for="nivel">Grado o año</label><select id="nivel"></select></div><div><label for="materia">Materia</label><select id="materia"></select></div></div>
+   <div data-f="plan"><label for="dur">Duración</label><select id="dur"><option>40 minutos</option><option selected>80 minutos (2 módulos)</option><option>Una semana (4 clases)</option><option>Una secuencia de 2 semanas</option></select></div>
+   <div data-f="ficha"><div class="row"><div><label for="nAct">Actividades</label><select id="nAct"><option>4</option><option selected>6</option><option>8</option></select></div><div><label for="dif">Dificultad</label><select id="dif"><option>Más fácil (repaso)</option><option selected>Normal para el grado</option><option>Desafío</option></select></div></div>
+    <label class="check"><input type="checkbox" id="conDibujo" checked> Agregar un dibujo de Tomy arriba</label></div>
+   <div data-f="eval"><div class="row"><div><label for="nPreg">Preguntas</label><select id="nPreg"><option>5</option><option selected>8</option><option>10</option><option>12</option></select></div><div><label for="tipo">Tipo</label><select id="tipo"><option selected>Mezcla de tipos</option><option>Opción múltiple</option><option>Verdadero o falso</option><option>Completar</option><option>Desarrollo / preguntas abiertas</option><option>Problemas</option></select></div></div></div>
+   <div data-f="corr"><label>Fotos del trabajo (hasta 3)</label><label class="drop" for="fotos">📷 Sacar foto o elegir imágenes<input type="file" id="fotos" accept="image/*" multiple hidden></label><div class="thumbs" id="thumbs"></div>
+    <label for="consigna">Consigna o qué tenía que hacer (opcional)</label><textarea id="consigna" rows="2" placeholder="Ej: resolver los problemas de fracciones de la página 34"></textarea>
+    <label for="escala">Cómo ponés la nota</label><select id="escala"><option>Del 1 al 10</option><option>Conceptual (Excelente, Muy bueno, Bueno, Regular, Insuficiente)</option><option>Sin nota, sólo devolución</option></select>
+    <p class="warn">Mejor sin el nombre ni la cara del alumno en la foto. Tomy no guarda las fotos. Revisá siempre la corrección: puede equivocarse, sobre todo en cuentas.</p></div>
+   <div data-f="show"><label for="nDiap">Largo</label><select id="nDiap"><option value="5">Corta (5 pantallas)</option><option value="7" selected>Normal (7 pantallas)</option><option value="9">Larga (9 pantallas)</option></select>
+    <label class="check"><input type="checkbox" id="conVoz" checked> Que Tomy lo explique con voz</label><label class="check"><input type="checkbox" id="conImgs" checked> Con dibujos en cada pantalla</label></div>
+   <label for="extra">Algo más para tener en cuenta (opcional)</label><textarea id="extra" rows="2" placeholder="Ej: grupo de 28, dos chicos con dislexia, sin proyector, usar materiales reciclados"></textarea>
+   <button class="big" id="go">✨ Armarlo con Tomy</button>
+   <div class="hist" id="hist"></div>
+  </form>
+
+  <section class="card out" id="outCard">
+   <div class="empty" id="empty"><img src="../tomy.jpg" alt=""><h3>Acá aparece lo que arme Tomy</h3><p class="small">Lo podés imprimir, copiar o bajar para Word y cambiarlo como quieras.<br>Tomy sigue los Núcleos de Aprendizaje Prioritarios (NAP) de Argentina.</p></div>
+   <div class="bar noprint" id="bar" hidden>
+    <button class="chip" id="bPrint">🖨️ Imprimir</button><button class="chip" id="bPrintKey" hidden>🖨️ Sólo las respuestas</button><button class="chip" id="bWord">⬇️ Bajar para Word</button><button class="chip" id="bCopy">📋 Copiar</button><button class="chip" id="bMore">🔁 Otra versión</button><button class="chip" id="bShow" hidden>📽️ Proyectar este tema</button>
+   </div>
+   <div class="status" id="status" hidden><span class="dots"><i></i><i></i><i></i></span><span id="stTxt">Tomy está pensando…</span></div>
+   <article class="doc" id="doc"></article>
+  </section>
+ </div>
+ <p class="small" style="text-align:center;margin-top:22px">Versión de prueba · Tomy puede equivocarse: revisá el material antes de usarlo en el aula. · <a href="../privacidad/">Privacidad y uso</a></p>
+</div>
+
+<div id="show" hidden>
+ <div class="tomy"><img src="../tomy.jpg" alt="Tomy"><div class="say" id="sSay">¡Hola, chicos!</div></div>
+ <div class="slide" id="slide"></div>
+ <form class="ask" id="ask" hidden><input id="askIn" placeholder="¿Qué le quieren preguntar a Tomy?"><button>Preguntar</button></form>
+ <div class="ctrl"><button id="sPrev">◀</button><span class="pg" id="sPg">1/7</span><button class="main" id="sNext">Siguiente ▶</button><button id="sVoz">🔊 Repetir</button><button id="sMic">🎤 Pregunta del grado</button><button id="sFull">⛶</button><button id="sX">✕ Salir</button></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PROXY='https://tomy.elmandamas2012.workers.dev',MODELS=['gemma4','scout','mistral'];
+const NIVELES=['Sala de 3','Sala de 4','Sala de 5','1° grado','2° grado','3° grado','4° grado','5° grado','6° grado','7° grado','1° año (secundaria)','2° año (secundaria)','3° año (secundaria)','4° año (secundaria)','5° año (secundaria)','6° año (secundaria)'];
+const EDAD={'Sala de 3':3,'Sala de 4':4,'Sala de 5':5,'1° grado':6,'2° grado':7,'3° grado':8,'4° grado':9,'5° grado':10,'6° grado':11,'7° grado':12};
+const MATERIAS=['Prácticas del Lenguaje / Lengua','Matemática','Ciencias Naturales','Ciencias Sociales','Formación Ética y Ciudadana','Inglés','Educación Tecnológica / Informática','Educación Artística','Educación Física','ESI (Educación Sexual Integral)','Biología','Física','Química','Historia','Geografía','Literatura','Otra'];
+const IDEAS={'Prácticas del Lenguaje / Lengua':['sustantivos y adjetivos','el cuento: inicio, nudo y desenlace','uso de mayúsculas'],'Matemática':['fracciones','tablas de multiplicar','perímetro y área'],'Ciencias Naturales':['el ciclo del agua','los estados de la materia','el sistema solar'],'Ciencias Sociales':['la Revolución de Mayo','las regiones de Argentina','el 9 de julio de 1816'],'Inglés':['colors and animals','the family','present simple']};
+$('#nivel').innerHTML=NIVELES.map(n=>`<option${n==='4° grado'?' selected':''}>${n}</option>`).join('');
+$('#materia').innerHTML=MATERIAS.map(n=>`<option${n==='Ciencias Naturales'?' selected':''}>${n}</option>`).join('');
+function ideas(){const l=IDEAS[$('#materia').value]||[];$('#ideas').innerHTML=l.map(t=>`<button type="button">${t}</button>`).join('');$$('#ideas button').forEach(b=>b.onclick=()=>{$('#tema').value=b.textContent;$('#tema').focus()})}
+$('#materia').onchange=ideas;ideas();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- modos ---------- */
+const MODOS={plan:['Planificar una clase','Contale a Tomy qué vas a dar y te arma la planificación.','✨ Armar la planificación'],
+ ficha:['Ficha de actividades','Una ficha lista para imprimir y darle a cada alumno.','✨ Armar la ficha'],
+ eval:['Evaluación con respuestas','Una prueba lista para imprimir y la clave de respuestas aparte.','✨ Armar la evaluación'],
+ corr:['Corregir desde una foto','Sacale foto al trabajo del alumno y Tomy te propone la corrección.','✨ Corregir'],
+ show:['Proyectar en clase','Tomy explica el tema en pantalla grande, con dibujos y voz, y responde preguntas del grado.','📽️ Armar la clase y proyectar']};
+let modo='plan';
+function setModo(m){modo=m;$$('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));const[t,s,g]=MODOS[m];$('#fTitle').textContent=t;$('#fSub').textContent=s;$('#go').textContent=g;
+ $$('[data-f]').forEach(e=>e.hidden=e.dataset.f!==m);$('#fTema').hidden=m==='corr';$('#tema').required=m!=='corr';
+ if(innerWidth<860)$('#form').scrollIntoView({behavior:'smooth',block:'start'})}
+$$('#tools button').forEach(b=>b.onclick=()=>setModo(b.dataset.m));setModo('plan');
+
+/* ---------- cerebro (el mismo de Tomy, con sus topes) ---------- */
+async function ask(sys,parts,onText){
+ for(let i=0;i<MODELS.length;i++){
+  let res;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),i<MODELS.length-1?30000:60000);
+  try{res=await fetch(PROXY+'?model='+MODELS[i],{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts}],generationConfig:{temperature:.7,maxOutputTokens:1500}})})}
+  catch(e){clearTimeout(tm);if(i<MODELS.length-1)continue;throw new Error('Tomy tardó demasiado. Probá de nuevo.')}
+  if(res.status===429){const t=await res.text().catch(()=>'');clearTimeout(tm);if(/Tope de gasto/.test(t))throw new Error('Tomy llegó a su tope de uso por hoy. Mañana sigue.');if(i<MODELS.length-1)continue;throw new Error('Muchos pedidos seguidos. Esperá un minuto y probá de nuevo.')}
+  if(!res.ok){clearTimeout(tm);if(i<MODELS.length-1)continue;throw new Error('Tomy no pudo pensar ahora ('+res.status+'). Probá de nuevo.')}
+  const rd=res.body.getReader(),dec=new TextDecoder();let buf='',full='',fin=false;
+  try{for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let k;
+   while((k=buf.indexOf('\n'))>=0){const line=buf.slice(0,k).trim();buf=buf.slice(k+1);if(!line.startsWith('data:'))continue;
+    try{const j=JSON.parse(line.slice(5));const c=j.candidates?.[0];if(c?.finishReason)fin=true;for(const p of c?.content?.parts||[])if(p.text){full+=p.text;onText&&onText(full)}}catch(e){}}}}
+  catch(e){}finally{clearTimeout(tm)}
+  if(!full.trim()&&i<MODELS.length-1)continue;
+  return full}
+ throw new Error('Tomy no pudo pensar ahora. Probá de nuevo.')}
+
+const BASE=`Sos Tomy, un leoncito que es el asistente pedagógico de TOMY KIDS, y ahora ayudás a un DOCENTE de Argentina (un adulto). Escribí en español rioplatense profesional y cálido (voseo), claro y concreto, como una colega con mucha experiencia en el aula. Seguí los Núcleos de Aprendizaje Prioritarios (NAP) y los diseños curriculares argentinos, con fechas, nombres y ejemplos de Argentina cuando corresponda. Usá contenido correcto: si algo es dudoso, no lo inventes. Todo tiene que ser apropiado para la escuela. Respondé SOLO con el material pedido, en Markdown simple (# títulos, ## subtítulos, listas con -, **negrita**, tablas con |), sin introducción ni despedida, sin hablar de vos mismo. No pongas renglones de nombre, fecha ni grado (la hoja ya los trae) ni fórmulas LaTeX (usá → y símbolos comunes).`;
+function ctx(){const n=$('#nivel').value,e=EDAD[n];return `Nivel: ${n}${e?' (chicos de unos '+e+' años)':''}. Materia: ${$('#materia').value}.${$('#extra').value.trim()?' A tener en cuenta: '+$('#extra').value.trim()+'.':''}`}
+function prompt(){const t=$('#tema').value.trim();
+ if(modo==='plan')return `${BASE}\nArmá una PLANIFICACIÓN DE CLASE. Incluí: # título; datos (nivel, materia, duración); ## Propósitos y objetivos (2-4); ## Contenidos (según NAP); ## Materiales; ## Secuencia: Inicio (con una pregunta o desafío que enganche), Desarrollo (actividades concretas, con consignas textuales para dar al grupo y el tiempo de cada una), Cierre (puesta en común y una pregunta de salida); ## Adaptaciones (para quien necesita más apoyo, incluyendo chicos con dificultades de aprendizaje o discapacidad, y para quien termina rápido); ## Evaluación (criterios y cómo observarla); ## Tarea o continuidad (opcional). Si la duración es de varias clases, armá la secuencia clase por clase.\n${ctx()} Duración: ${$('#dur').value}. Tema: ${t}.`;
+ if(modo==='ficha')return `${BASE}\nArmá una FICHA DE ACTIVIDADES para que cada alumno la complete en papel. Empezá con # título divertido del tema, una explicación breve para el alumno (2-4 oraciones, al nivel de su edad, hablándole de vos), y después ${$('#nAct').value} actividades numeradas variadas (completar, unir con flechas, verdadero o falso, resolver, dibujar, escribir), cada una con la consigna en **negrita** y el espacio para responder con líneas de guiones bajos (________) o casilleros. Dificultad: ${$('#dif').value}. Cerrá con un desafío extra corto. Al final, separado por una línea que diga exactamente ===RESPUESTAS===, poné las respuestas esperadas para el docente.${$('#conDibujo').checked?' Al final de todo agregá una línea con [IMAGEN: descripción en inglés de una ilustración educativa, simple, alegre y apta para chicos, del tema, sin texto].':''}\n${ctx()} Tema: ${t}.`;
+ if(modo==='eval')return `${BASE}\nArmá una EVALUACIÓN escrita de ${$('#nPreg').value} preguntas. Tipo: ${$('#tipo').value}. Empezá con # título (Evaluación de ...), una línea de instrucciones generales y el puntaje total. Numerá las preguntas, con el puntaje de cada una entre paréntesis; las de opción múltiple con a), b), c), d); dejá líneas de guiones bajos para responder. Que vaya de lo más fácil a lo más difícil y evalúe comprensión, no sólo memoria. Después, separado por una línea que diga exactamente ===RESPUESTAS===, poné la CLAVE DE CORRECCIÓN: la respuesta correcta de cada pregunta, qué se acepta como parcialmente correcto y una tabla de conversión de puntaje a nota (escala del 1 al 10).\n${ctx()} Tema: ${t}.`;
+ if(modo==='corr')return `${BASE}\nTe paso foto(s) del trabajo de un alumno. Leelo con mucha atención y CORREGILO. Formato: # Corrección; ## Qué pedía y qué hizo (resumen breve); ## Lo que está bien (concreto); ## Errores (cada error: qué escribió, cuál es la forma correcta y por qué, en una tabla si son varios); ## Nota sugerida (${$('#escala').value}) con una justificación corta; ## Devolución para el alumno (3-5 oraciones cálidas, hablándole de vos, que destaquen un logro y den un paso concreto para mejorar); ## Para trabajar después (1-2 sugerencias para el docente). Si alguna parte no se lee bien, decilo en vez de adivinar. Revisá dos veces cada cuenta antes de marcarla como error.\n${ctx()}${$('#consigna').value.trim()?' Consigna: '+$('#consigna').value.trim()+'.':''}`;
+}
+
+/* ---------- Markdown simple → HTML ---------- */
+function inl(s){s=s.replace(/\$\\(right|long)?arrow\$|\$\\to\$/gi,'→').replace(/\$\\times\$/g,'×').replace(/\$\\div\$/g,'÷').replace(/\$([^$]{1,30})\$/g,'$1');return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g,'$1<i>$2</i>')}
+function md(t){const L=t.replace(/\r/g,'').split('\n');let h='',list=null,tbl=null;
+ const close=()=>{if(list){h+=`</${list}>`;list=null}if(tbl){h+='</table>';tbl=null}};
+ for(let raw of L){const l=raw.trim().replace(/^>\s?/,'');let m;
+  if(!l){close();continue}
+  if(/^\|.*\|$/.test(l)){if(/^\|[\s:|-]+\|$/.test(l))continue;if(list){h+=`</${list}>`;list=null}const c=l.slice(1,-1).split('|').map(x=>inl(x.trim()));if(!tbl){tbl=1;h+='<table><tr>'+c.map(x=>`<th>${x}</th>`).join('')+'</tr>'}else h+='<tr>'+c.map(x=>`<td>${x}</td>`).join('')+'</tr>';continue}
+  if(tbl){h+='</table>';tbl=null}
+  if(m=l.match(/^(#{1,4})\s+(.*)/)){close();const n=Math.min(m[1].length,3);h+=`<h${n}>${inl(m[2])}</h${n}>`;continue}
+  if(/^(-{3,}|\*{3,})$/.test(l)){close();h+='<hr>';continue}
+  if(m=l.match(/^[-*•]\s+(.*)/)){if(list!=='ul'){close();h+='<ul>';list='ul'}h+=`<li>${inl(m[1])}</li>`;continue}
+  if(m=l.match(/^(\d+)[.)]\s+(.*)/)){if(list!=='ol'){close();h+=`<ol start="${m[1]}">`;list='ol'}h+=`<li>${inl(m[2])}</li>`;continue}
+  if(list&&/^\s{2,}/.test(raw)){h=h.replace(/<\/li>$/,'<br>'+inl(l)+'</li>');continue}
+  close();h+=`<p>${inl(l)}</p>`}
+ close();return h}
+
+/* ---------- generar ---------- */
+let last=null,running=false,fotos=[];
+function status(t){$('#status').hidden=!t;if(t)$('#stTxt').textContent=t}
+function cabecera(){return modo==='ficha'||modo==='eval'?`<div class="head"><span>Nombre: ____________________</span><span>Fecha: ________</span><span>${esc($('#nivel').value)}</span></div>`:''}
+function pinta(txt,fin){let[a,b]=txt.split(/={3,}\s*RESPUESTAS\s*={3,}/i);const img=(txt.match(/\[IMAGEN:\s*([^\]]+)\]?/i)||[])[1];
+ const clean=s=>(s||'').replace(/\[IMAGEN:[^\]]*\]?/gi,'').replace(/^```\w*|```$/gm,'');
+ let h=cabecera()+(last&&last.pic?`<img class="pic" src="${last.pic}" alt="">`:'')+md(clean(a));
+ if(b!==undefined)h+=`<details class="key"${fin?'':' open'}><summary>🔑 Respuestas para el docente (tocá para ver)</summary>${md(clean(b))}</details>`;
+ $('#doc').innerHTML=h;$('#bPrintKey').hidden=b===undefined;return img}
+async function genera(again){
+ if(running)return;if(modo==='show')return armarShow();
+ if(modo==='corr'&&!fotos.length){alert('Primero sacale una foto al trabajo.');return}
+ running=true;$('#go').disabled=true;$('#empty').hidden=true;$('#bar').hidden=true;$('#doc').innerHTML='';
+ last={modo,tema:$('#tema').value.trim(),nivel:$('#nivel').value,materia:$('#materia').value,pic:null};
+ status(modo==='corr'?'Tomy está leyendo el trabajo…':'Tomy está armando el material…');
+ if(innerWidth<860)$('#outCard').scrollIntoView({behavior:'smooth'});
+ const parts=[{text:prompt()+(again?'\nHacé una versión distinta de la anterior, con otras actividades y ejemplos.':'')},...fotos.map(f=>({inline_data:{mime_type:'image/jpeg',data:f}}))];
+ try{const txt=await ask(parts[0].text.split('\n')[0],[{text:parts[0].text.split('\n').slice(1).join('\n')},...parts.slice(1)],t=>pinta(t,false));
+  last.txt=txt;const img=pinta(txt,true);status('');$('#bar').hidden=false;$('#bShow').hidden=modo==='corr';
+  if(img){status('Tomy está dibujando…');try{const r=await fetch(PROXY+'/img',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:img.trim()})});if(r.ok){last.pic=await blobUrl(await r.blob());pinta(txt,true)}}catch(e){}status('')}
+  if(modo!=='corr')guardar()}
+ catch(e){status('');$('#doc').innerHTML=`<p class="warn">${esc(e.message||e)}</p>`}
+ running=false;$('#go').disabled=false}
+const blobUrl=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
+$('#form').onsubmit=e=>{e.preventDefault();genera()};
+$('#bMore').onclick=()=>{setModo(last.modo);genera(true)};
+$('#bPrint').onclick=()=>{document.body.className='sinclave';print();document.body.className=''};
+$('#bPrintKey').onclick=()=>{document.body.className='solo-clave';$$('.key').forEach(d=>d.open=true);print();document.body.className=''};
+$('#bCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#doc').innerText);$('#bCopy').textContent='✅ Copiado';setTimeout(()=>$('#bCopy').textContent='📋 Copiar',1800)}catch(e){}};
+$('#bWord').onclick=()=>{$$('.key').forEach(d=>d.open=true);const h=`<html><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial;font-size:12pt}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px}img{max-width:15cm}</style></head><body>${$('#doc').innerHTML.replace(/<summary>.*?<\/summary>/,'<h2>Respuestas para el docente</h2>')}</body></html>`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+h],{type:'application/msword'}));a.download=((last&&last.tema)||'material-tomy').replace(/[^\wáéíóúñ ]+/gi,'').slice(0,40)+'.doc';a.click()};
+$('#bShow').onclick=()=>{setModo('show');scrollTo({top:0,behavior:'smooth'})};
+
+/* ---------- historial en este aparato ---------- */
+const HK='tomy-profe';const hget=()=>{try{return JSON.parse(localStorage.getItem(HK)||'[]')}catch(e){return[]}};
+function guardar(){const l=hget().filter(x=>!(x.tema===last.tema&&x.modo===last.modo&&x.nivel===last.nivel));l.unshift({modo:last.modo,tema:last.tema,nivel:last.nivel,materia:last.materia,txt:last.txt,t:Date.now()});try{localStorage.setItem(HK,JSON.stringify(l.slice(0,15)))}catch(e){}hpaint()}
+const MI={plan:'🗓️',ficha:'📝',eval:'✅'};
+function hpaint(){const l=hget();$('#hist').innerHTML=l.length?'<b style="font-size:14px">Lo último que armaste</b>'+l.map((x,i)=>`<button type="button" data-i="${i}">${MI[x.modo]||'📄'} ${esc(x.tema)} <small>· ${esc(x.nivel)}</small></button>`).join(''):'';
+ $$('#hist button').forEach(b=>b.onclick=()=>{const x=hget()[b.dataset.i];setModo(x.modo);$('#tema').value=x.tema;$('#nivel').value=x.nivel;$('#materia').value=x.materia;last={...x,pic:null};$('#empty').hidden=true;pinta(x.txt,true);$('#bar').hidden=false;$('#bShow').hidden=false;$('#outCard').scrollIntoView({behavior:'smooth'})})}
+hpaint();
+
+/* ---------- fotos para corregir ---------- */
+function shrink(file){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const mx=1280,k=Math.min(1,mx/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.72).split(',')[1])};im.onerror=no;im.src=URL.createObjectURL(file)})}
+$('#fotos').onchange=async e=>{fotos=[];for(const f of [...e.target.files].slice(0,3)){try{fotos.push(await shrink(f))}catch(x){}}$('#thumbs').innerHTML=fotos.map(f=>`<img src="data:image/jpeg;base64,${f}" alt="">`).join('')};
+
+/* ---------- proyectar en clase ---------- */
+let S=null,si=0,voz=true,imgs={};
+const SHOW_SYS=`${BASE.replace(/Respondé SOLO[\s\S]*$/,'')} Ahora vas a dar una mini clase EN PANTALLA GRANDE frente a un grado, como un leoncito simpático que habla con los chicos (hablales de ustedes, en rioplatense: "¿Saben qué…?", "miren"). Respondé SOLO con JSON válido, sin texto antes ni después, con esta forma: {"titulo":"...","diapositivas":[{"titulo":"máx 6 palabras","texto":"lo que se lee en pantalla, máx 25 palabras, simple y claro","dice":"lo que Tomy dice en voz alta, 2-3 oraciones cortas, con entusiasmo y algún ejemplo de la vida diaria","pregunta":"una pregunta para que el grado piense o responda en voz alta (puede ir vacía)","dibujo":"descripción en inglés de una ilustración educativa simple y alegre para esa pantalla, sin texto"}]}. La primera pantalla presenta el tema con un gancho; la última es un repaso con una pregunta de desafío. Contenido correcto y al nivel de la edad.`;
+async function armarShow(){const t=$('#tema').value.trim();if(!t){$('#tema').focus();return}
+ running=true;$('#go').disabled=true;$('#empty').hidden=true;$('#bar').hidden=true;$('#doc').innerHTML='';status('Tomy está preparando la clase…');
+ try{const txt=await ask(SHOW_SYS,[{text:`${ctx()} Tema: ${t}. Cantidad de pantallas: ${$('#nDiap').value}.`}]);
+  const j=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1));if(!j.diapositivas||!j.diapositivas.length)throw 0;
+  S=j;imgs={};status('');$('#doc').innerHTML=`<h1>${esc(j.titulo||t)}</h1><ol>${j.diapositivas.map(d=>`<li><b>${esc(d.titulo)}</b>: ${esc(d.texto)}</li>`).join('')}</ol><button class="big noprint" type="button" id="reShow">📽️ Proyectar de nuevo</button>`;$('#reShow').onclick=()=>abrirShow();
+  last={modo:'show',tema:t,nivel:$('#nivel').value};abrirShow()}
+ catch(e){status('');$('#doc').innerHTML=`<p class="warn">${esc(e&&e.message||'Tomy no pudo armar la clase esta vez. Probá de nuevo.')}</p>`}
+ running=false;$('#go').disabled=false}
+function abrirShow(){si=0;voz=$('#conVoz').checked;$('#show').hidden=false;document.body.style.overflow='hidden';try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}pintaSlide();if($('#conImgs').checked)precarga()}
+function cerrarShow(){callar();$('#show').hidden=true;document.body.style.overflow='';try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+async function dibujo(i){const d=S.diapositivas[i];if(!d||!d.dibujo||imgs[i])return imgs[i];imgs[i]=(async()=>{try{const r=await fetch(PROXY+'/img',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:d.dibujo})});return r.ok?URL.createObjectURL(await r.blob()):null}catch(e){return null}})();return imgs[i]}
+async function precarga(){for(let i=0;i<S.diapositivas.length;i++){await dibujo(i)}}
+async function pintaSlide(){const d=S.diapositivas[si],n=S.diapositivas.length;
+ $('#slide').innerHTML=`<small>${esc(S.titulo||'')} · ${si+1} de ${n}</small><h2>${esc(d.titulo)}</h2><div class="tx">${esc(d.texto)}</div>${$('#conImgs').checked&&d.dibujo?'<div class="im"><span class="dots"><i></i><i></i><i></i></span></div>':''}${d.pregunta?`<div class="q">🤔 ${esc(d.pregunta)}</div>`:''}`;
+ $('#sPg').textContent=(si+1)+'/'+n;$('#sNext').textContent=si<n-1?'Siguiente ▶':'Terminar ✓';$('#sPrev').disabled=si===0;
+ $('#sSay').textContent=d.dice||d.texto;habla((d.dice||d.texto)+(d.pregunta?' '+d.pregunta:''));
+ if($('#conImgs').checked&&d.dibujo){const k=si,u=await dibujo(si);if(k!==si)return;const im=$('#slide .im');if(im)im.innerHTML=u?`<img src="${u}" alt="">`:''}}
+function ir(k){const n=S.diapositivas.length;if(k>=n){cerrarShow();return}si=Math.max(0,k);pintaSlide()}
+$('#sNext').onclick=()=>ir(si+1);$('#sPrev').onclick=()=>ir(si-1);$('#sX').onclick=cerrarShow;
+$('#sVoz').onclick=()=>{const d=S.diapositivas[si];habla((d.dice||d.texto)+(d.pregunta?' '+d.pregunta:''),true)};
+$('#sFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+addEventListener('keydown',e=>{if($('#show').hidden||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();ir(si+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp')ir(si-1);else if(e.key==='Escape')cerrarShow()});
+/* voz: la del aparato (gratis, nunca falla), preferimos español de Argentina */
+let vz=null;function elegirVoz(){const v=speechSynthesis.getVoices();vz=v.find(x=>/tom[aá]s/i.test(x.name)&&/es-AR/i.test(x.lang))||v.find(x=>/es-AR/i.test(x.lang))||v.find(x=>/es-(US|MX|419)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null}
+if('speechSynthesis'in window){elegirVoz();speechSynthesis.onvoiceschanged=elegirVoz}
+function callar(){try{speechSynthesis.cancel()}catch(e){}$('#show').classList.remove('talk')}
+function habla(t,forzar){callar();if((!voz&&!forzar)||!('speechSynthesis'in window)||!t)return;const parts=t.match(/[^.!?¿¡]+[.!?]*|[¿¡][^?!]+[?!]/g)||[t];
+ parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang=vz?vz.lang:'es-AR';if(vz)u.voice=vz;u.pitch=1.35;u.rate=1;u.onstart=()=>$('#show').classList.add('talk');if(i===parts.length-1)u.onend=()=>$('#show').classList.remove('talk');speechSynthesis.speak(u)})}
+/* preguntas del grado: con el micrófono o escribiendo */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('#sMic').onclick=()=>{callar();if(SR){const r=new SR();r.lang='es-AR';r.interimResults=true;$('#sSay').textContent='🎤 Te escucho…';r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join('');$('#sSay').textContent='🎤 '+t;if(e.results[e.results.length-1].isFinal)responder(t)};r.onerror=()=>{$('#ask').hidden=false;$('#askIn').focus()};try{r.start()}catch(e){$('#ask').hidden=false}}else{$('#ask').hidden=false;$('#askIn').focus()}};
+$('#ask').onsubmit=e=>{e.preventDefault();const t=$('#askIn').value.trim();if(t){$('#askIn').value='';$('#ask').hidden=true;responder(t)}};
+async function responder(q){const d=S.diapositivas[si];$('#sSay').textContent='🤔 Pensando…';
+ const sys=`${SHOW_SYS.split('Respondé SOLO con JSON')[0]} Un chico del grado te hace una pregunta en voz alta durante la clase sobre "${S.titulo}" (pantalla actual: ${d.titulo}). Respondé en 2-4 oraciones cortas, simples, con entusiasmo y un ejemplo, al nivel de ${$('#nivel').value}. Si la pregunta no es apropiada para la escuela, redirigí con dulzura al tema. Sin markdown ni emojis.`;
+ try{const t=await ask(sys,[{text:q}],x=>$('#sSay').textContent=x);$('#sSay').textContent=t;habla(t,true)}catch(e){$('#sSay').textContent=e.message}}
+</script>
+</body></html>
