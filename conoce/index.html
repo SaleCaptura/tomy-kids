@@ -796,7 +796,7 @@ footer{position:relative;z-index:2}
         <li>El <b>reporte semanal para padres</b> y el panel apenas estén listos, sin pagar más</li>
         <li>Precio de fundador congelado para siempre</li>
       </ul>
-      <p class="free">¿Todavía no? Tomy sigue gratis para probar y Tomy Filtro es gratis en 1 aparato.</p>
+      <p class="free">¿Todavía no? Tomy sigue gratis para probar y Tomy Filtro es gratis en 1 aparato.<br><a href="#plus" id="share" style="color:#7c4dff;font-weight:700">Pasáselo a otra familia por WhatsApp →</a></p>
     </div></div>
   </div>
 </section>
@@ -871,6 +871,7 @@ const PLUS_LINK='';const PLUS_PRECIO='$7.900';
 const LISTA='https://tomy.elmandamas2012.workers.dev/lista';
 function wa(text){const n=atob('ODQ0NzI4OTYxMTk0NQ==').split('').reverse().join('');window.open('https://wa.me/'+n+'?text='+encodeURIComponent(text),'_blank','noopener')}
 $$('[data-precio]').forEach(e=>e.textContent=PLUS_PRECIO);
+$('#share').addEventListener('click',e=>{e.preventDefault();window.open('https://wa.me/?text='+encodeURIComponent('Mirá esto: Tomy, un leoncito con IA que les explica la tarea a los chicos sin hacérsela. Se prueba gratis: https://tomykids.pages.dev/conoce'),'_blank','noopener')});
 $('#buy').addEventListener('click',e=>{e.preventDefault();if(PLUS_LINK){window.open(PLUS_LINK,'_blank','noopener')}else{wa('Hola, quiero TOMY Plus como familia fundadora ('+PLUS_PRECIO+' por mes, 7 días gratis). ¿Cómo sigo?')}});
 $$('[data-wa]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();wa('Hola, vi la página de TOMY KIDS y quiero saber más.')}));
 
