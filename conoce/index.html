@@ -490,6 +490,19 @@ footer{position:relative;z-index:2}
 @keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
 @media(max-width:700px){.hero .orb,.hero .stari{scale:.5;opacity:.75}.hero .cloud{display:none}}
 @media (prefers-reduced-motion:reduce){.orb,.stari,.cloud{animation:none}}
+.plusec{background:linear-gradient(180deg,#fff7ec,#fff)}
+.pbox{position:relative;max-width:760px;margin:40px auto 0;border-radius:32px;padding:3px;background:linear-gradient(135deg,#7c4dff,#ff4f9a,#ff7a1a);box-shadow:0 40px 80px -40px rgba(124,77,255,.6)}
+.pbox .in{background:#fff;border-radius:29px;padding:40px 40px 34px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.pbox .tag{display:inline-block;font:800 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:linear-gradient(135deg,#7c4dff,#ff4f9a);color:#fff}
+.pbox h3{font:800 34px/1.05 var(--disp);margin:14px 0 6px}
+.pbox .amt{font:800 56px/1 var(--disp);letter-spacing:-.02em;margin-top:14px}.pbox .amt small{font:600 17px/1 var(--body);opacity:.6;margin-left:4px}
+.pbox .old{font-size:15px;opacity:.65;margin-top:8px}
+.pbox ul{list-style:none;display:flex;flex-direction:column;gap:11px;font-size:16px}
+.pbox li{position:relative;padding-left:26px}.pbox li::before{content:"✓";position:absolute;left:0;top:0;font-weight:800;color:#7c4dff}
+.pbox .btn{width:100%;margin-top:20px}
+.pbox .fine{font-size:13px;opacity:.6;margin-top:12px;text-align:center}
+.pbox .free{grid-column:1/-1;border-top:1px dashed rgba(0,0,0,.15);padding-top:18px;font-size:15px;opacity:.8;text-align:center}
+@media(max-width:760px){.pbox .in{grid-template-columns:1fr;padding:30px 22px 26px;gap:22px}.pbox .amt{font-size:46px}}
 </style>
 </head>
 <body>
@@ -502,7 +515,7 @@ footer{position:relative;z-index:2}
       <a class="l" href="#filtro">Filtro</a>
       <a class="l" href="#edad">Cada edad</a>
       <a class="l" href="#seguridad">Seguridad</a>
-      <a class="l" href="#sumate">Lista de espera</a>
+      <a class="l" href="#plus">Precio</a>
       <a class="btn btn-sun" href="../">Probar gratis</a>
     </nav>
   </div>
@@ -572,7 +585,7 @@ footer{position:relative;z-index:2}
         <p class="lede rv d2">Le ponés unos dibujitos y a los tres videos ya está viendo otra cosa: malas palabras, peleas, sustos, cosas que no son para su edad. Tomy Filtro es una app que se instala en el aparato de tu hijo y frena eso antes de que llegue a su pantalla.</p>
         <div class="fcta rv d3">
           <a class="btn btn-mint" href="../filtro/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Bajar Tomy Filtro gratis</a>
-          <a class="btn btn-line" href="#sumate">Avisame cuando llegue TOMY Plus</a>
+          <a class="btn btn-line" href="#plus">Quiero TOMY Plus</a>
         </div>
       </div>
       <div class="ftv rv d2" aria-hidden="true">
@@ -605,7 +618,7 @@ footer{position:relative;z-index:2}
       </div>
       <div class="fplan rv d1">
         <div class="pl free"><span class="t">Hoy</span><h4>Gratis</h4><p>Tomy Filtro completo en <b>1 aparato</b>. El mismo filtro, no uno recortado.</p></div>
-        <div class="pl plus"><span class="t">Próximamente</span><h4>TOMY Plus</h4><p>El filtro en <b>todos los aparatos</b> de la familia, un <b>reporte semanal</b> para los padres y Tomy completo.</p></div>
+        <div class="pl plus"><span class="t">Ya disponible</span><h4>TOMY Plus</h4><p>El filtro en <b>todos los aparatos</b> de la familia, te ayudamos a instalarlo y Tomy completo. <a href="#plus" style="color:#fff;font-weight:800">Ver precio →</a></p></div>
       </div>
     </div>
     <p class="fhonest rv"><b>Te lo decimos claro:</b> un filtro no puede tapar una palabra adentro de un video, bloquea el video o la página entera. Y el Modo Restringido de YouTube no es perfecto, así que igual está bueno que sepas qué mira. Es la versión de prueba 0.1.</p>
@@ -715,7 +728,7 @@ footer{position:relative;z-index:2}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Un perfil por hijo, que aprende cómo le gusta aprender</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Maestra particular: clases y repaso para pruebas</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Apoyos para chicos con capacidades diferentes</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>TOMY para colegios y TOMY Plus para familias</li></ul></div>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>TOMY para colegios y el reporte semanal para padres</li></ul></div>
     </div>
   </div>
 </section>
@@ -762,6 +775,32 @@ footer{position:relative;z-index:2}
   </div>
 </section>
 
+<!-- PLUS -->
+<section class="sec plusec" id="plus">
+  <div class="w">
+    <div style="text-align:center"><span class="kicker rv">TOMY Plus</span><h2 class="h2 rv d1">Toda la familia, <span class="serif">cuidada.</span></h2>
+    <p class="lede rv d2" style="margin:14px auto 0;max-width:620px">Las primeras familias que se suman quedan como <b>familias fundadoras</b>: pagan menos y ese precio no les cambia nunca.</p></div>
+    <div class="pbox rv d1"><div class="in">
+      <div>
+        <span class="tag">Familia fundadora</span>
+        <h3>TOMY Plus</h3>
+        <div class="amt"><span data-precio>$7.900</span><small>por mes</small></div>
+        <p class="old">Por toda la familia, no por chico. <b>7 días gratis</b> para probar.</p>
+        <a class="btn btn-sun" id="buy" href="#plus">Probar 7 días gratis</a>
+        <p class="fine">Pagás con Mercado Pago (tarjeta o dinero en cuenta). Lo cancelás cuando quieras.</p>
+      </div>
+      <ul>
+        <li>Tomy Filtro en <b>todos los aparatos</b> de la casa: celus, tablets y teles con Google TV</li>
+        <li>Te ayudamos por WhatsApp a dejarlo instalado, paso a paso</li>
+        <li>Tomy completo para todos tus chicos, de 1 a 15 años</li>
+        <li>El <b>reporte semanal para padres</b> y el panel apenas estén listos, sin pagar más</li>
+        <li>Precio de fundador congelado para siempre</li>
+      </ul>
+      <p class="free">¿Todavía no? Tomy sigue gratis para probar y Tomy Filtro es gratis en 1 aparato.</p>
+    </div></div>
+  </div>
+</section>
+
 <!-- JOIN -->
 <section class="sec join" id="sumate"><div class="deco" aria-hidden="true"><svg class="stari par" data-d="0.4" viewBox="0 0 24 24" fill="currentColor" style="--c:#fff;--s:40px;left:42%;top:12%;--t:8s"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.7 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg><i class="orb par" data-d="0.3" style="--c:#7c4dff;width:60px;height:60px;left:3%;bottom:12%;--t:7s"></i></div>
   <div class="w grid">
@@ -772,7 +811,7 @@ footer{position:relative;z-index:2}
       <ul class="perks rv d2">
         <li>Acceso primero a cada novedad, empezando por el panel para padres</li>
         <li>Tu opinión va directo a cómo se arma Tomy</li>
-        <li>Un beneficio especial de familia fundadora cuando llegue TOMY Plus</li>
+        <li>Si te sumás a TOMY Plus ahora, quedás con precio de fundador para siempre</li>
       </ul>
     </div>
     <form id="form" class="rv d1" novalidate>
@@ -798,8 +837,8 @@ footer{position:relative;z-index:2}
     <div class="faq">
       <details class="rv"><summary>¿Le va a hacer la tarea a mi hijo?</summary><p>No. Esa es la regla más importante de Tomy. Le explica el tema, le hace preguntas y le da pistas, pero la respuesta la tiene que encontrar él. Si pide "decime el resultado", Tomy le propone hacerlo juntos.</p></details>
       <details class="rv"><summary>¿Es seguro dejarlo solo con Tomy?</summary><p>Tomy está hecho para que los chicos lo usen solos, con filtros que no se pueden apagar y reglas para cada edad. Igual, como toda tecnología, lo mejor es que sepas qué usa. Por eso el panel para padres es lo próximo que llega. Los más chiquitos, de 1 a 3, siempre con un grande.</p></details>
-      <details class="rv"><summary>¿Qué es Tomy Filtro y en qué se diferencia de Tomy?</summary><p>Son dos cosas distintas de la misma familia. Tomy es el leoncito que charla, enseña y crea con tu hijo. Tomy Filtro es una app aparte que se instala en el aparato del chico (celu, tablet o tele con Google TV) y pone YouTube en Modo Restringido y bloquea páginas para adultos. Hoy es gratis en un aparato. Con TOMY Plus, que llega más adelante, va a cubrir todos los aparatos de la familia con un reporte semanal para vos. <a href="../filtro/">Bajalo acá</a>.</p></details>
-      <details class="rv"><summary>¿Cuánto cuesta?</summary><p>Hoy es gratis, porque está en versión de prueba. Cuando esté completo va a haber una versión gratis generosa para usar todos los días y TOMY Plus, con más creación, más hermanos, más herramientas para los padres y Tomy Filtro en todos los aparatos de la casa. La seguridad va a ser igual en las dos.</p></details>
+      <details class="rv"><summary>¿Qué es Tomy Filtro y en qué se diferencia de Tomy?</summary><p>Son dos cosas distintas de la misma familia. Tomy es el leoncito que charla, enseña y crea con tu hijo. Tomy Filtro es una app aparte que se instala en el aparato del chico (celu, tablet o tele con Google TV) y pone YouTube en Modo Restringido y bloquea páginas para adultos. Hoy es gratis en un aparato. Con TOMY Plus cubre todos los aparatos de la familia y te ayudamos a instalarlo. <a href="../filtro/">Bajalo acá</a>.</p></details>
+      <details class="rv"><summary>¿Cuánto cuesta?</summary><p>Tomy se puede probar gratis y Tomy Filtro es gratis en un aparato. TOMY Plus cuesta <span data-precio>$7.900</span> por mes por toda la familia, con 7 días gratis para probar: suma Tomy Filtro en todos los aparatos de la casa, ayuda por WhatsApp para instalarlo y todo lo nuevo para padres sin pagar más. La seguridad es igual en las dos. <a href="#plus">Ver TOMY Plus</a>.</p></details>
       <details class="rv"><summary>¿Qué datos guarda de mi hijo?</summary><p>Lo mínimo. No le pide nombre completo, dirección ni escuela, y nada de lo que hace se usa para publicidad. Los dibujos y videos quedan guardados en el aparato. Todo el detalle está en la página de <a href="../privacidad/">privacidad</a>.</p></details>
       <details class="rv"><summary>¿En qué aparatos funciona?</summary><p>En cualquier celu, tablet o compu con un navegador moderno: Android, iPhone, iPad, Windows, Mac o Chromebook. Abrís el link y listo. También se puede instalar con su ícono, como una app.</p></details>
       <details class="rv"><summary>¿Habla en argentino?</summary><p>Sí. Tomy habla con "vos", entiende cómo hablan los chicos de acá y usa ejemplos de su vida: el recreo, las figuritas, el fútbol.</p></details>
@@ -827,8 +866,12 @@ footer{position:relative;z-index:2}
 <script>
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// TOMY Plus: pegar acá el link de suscripción de Mercado Pago. Si está vacío, el botón abre WhatsApp.
+const PLUS_LINK='';const PLUS_PRECIO='$7.900';
 const LISTA='https://tomy.elmandamas2012.workers.dev/lista';
 function wa(text){const n=atob('ODQ0NzI4OTYxMTk0NQ==').split('').reverse().join('');window.open('https://wa.me/'+n+'?text='+encodeURIComponent(text),'_blank','noopener')}
+$$('[data-precio]').forEach(e=>e.textContent=PLUS_PRECIO);
+$('#buy').addEventListener('click',e=>{e.preventDefault();if(PLUS_LINK){window.open(PLUS_LINK,'_blank','noopener')}else{wa('Hola, quiero TOMY Plus como familia fundadora ('+PLUS_PRECIO+' por mes, 7 días gratis). ¿Cómo sigo?')}});
 $$('[data-wa]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();wa('Hola, vi la página de TOMY KIDS y quiero saber más.')}));
 
 // header
