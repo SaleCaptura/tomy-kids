@@ -29,6 +29,9 @@ code{background:#f6f2ff;border-radius:6px;padding:2px 6px;overflow-wrap:anywhere
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;font:700 16px/1 var(--body);text-decoration:none;color:#fff;background:linear-gradient(135deg,#ffb020,var(--sun) 50%,var(--pink));box-shadow:0 12px 30px -12px rgba(255,90,60,.8);margin:8px 8px 4px 0}
 .btn.alt{background:var(--ink);box-shadow:none}
 .fine{font-size:14px;opacity:.7}
+.code{font:800 clamp(26px,6vw,34px)/1.1 var(--disp);letter-spacing:.06em;background:#fff8ef;border:2px dashed var(--sun);border-radius:18px;padding:14px;text-align:center;margin:10px 0}
+input{font:inherit;padding:12px 14px;border-radius:14px;border:2px solid #eadfff;width:min(100%,320px)}
+.msg{font-weight:700;color:#c2501a}
 .ok{background:#e9fbf4;border-radius:16px;padding:14px 18px;margin-top:22px;font-size:16px}
 </style>
 </head>
@@ -43,9 +46,31 @@ code{background:#f6f2ff;border-radius:6px;padding:2px 6px;overflow-wrap:anywhere
   </div>
 </div>
 
+<section class="card" id="plus">
+  <h2><b>⭐</b>Su código de TOMY Plus</h2>
+  <div id="pCargando"><p>Estamos activando su TOMY Plus…</p></div>
+  <div id="pListo" hidden>
+    <p>Este es su código familiar. Sirve para todos los aparatos y todos los hermanos:</p>
+    <div class="code" id="pCod"></div>
+    <a class="btn" id="pAbrir" href="../">Abrir Tomy con Plus en este aparato</a>
+    <a class="btn alt" id="pRep" href="../reporte/">Ver el reporte</a>
+    <div id="pMail" hidden>
+      <h3>¿A qué mail les mandamos el reporte de los domingos?</h3>
+      <input id="pMailIn" type="email" placeholder="tu@mail.com" autocomplete="email"> <button class="btn alt" id="pMailOk" style="min-height:46px">Guardar</button>
+    </div>
+    <p class="fine" id="pMailOkMsg" hidden>✅ Listo. Les mandamos un mail con el código para que no lo pierdan, y cada domingo les llega el reporte.</p>
+    <p class="fine">En cada aparato de los chicos, abran Tomy con el link del mail o pongan el código en la pestaña "Grandes".</p>
+  </div>
+  <div id="pBuscar" hidden>
+    <p>Si ya se suscribieron, pongan el mail con el que pagaron en Mercado Pago y les mandamos el código ahí.</p>
+    <input id="pBusIn" type="email" placeholder="mail de Mercado Pago" autocomplete="email"> <button class="btn alt" id="pBusOk" style="min-height:46px">Mandarme el código</button>
+  </div>
+  <p class="msg" id="pMsg"></p>
+</section>
+
 <section class="card">
   <h2><b>1</b>Abrí a Tomy en el aparato de tu hijo</h2>
-  <p>En la tablet, el celu o la compu que usa tu hijo, entrá a <b>tomykids.pages.dev</b>. Tomy charla por voz, ayuda con la tarea, juega y crea con él según su edad.</p>
+  <p>En la tablet, el celu o la compu que usa tu hijo, entrá a <b>tomykids.app</b> (o tocá "Abrir Tomy con Plus" de arriba). Tomy charla por voz, ayuda con la tarea, juega y crea con él según su edad.</p>
   <a class="btn" href="../">Abrir a Tomy</a>
   <p class="fine">Para tenerlo como app: en Android tocá "Instalar" cuando aparezca; en iPhone o iPad tocá Compartir y después "Agregar a inicio".</p>
 </section>
@@ -65,7 +90,7 @@ code{background:#f6f2ff;border-radius:6px;padding:2px 6px;overflow-wrap:anywhere
   <ol>
     <li>En la tele, instalá la app <b>Downloader</b> desde Play Store.</li>
     <li>Configuración, Sistema, Acerca de: tocá 7 veces "Compilación del SO". Después, Apps, Seguridad y restricciones, Fuentes desconocidas: activalo para Downloader.</li>
-    <li>Abrí Downloader y escribí: <code>salecaptura.github.io/tomy-kids/filtro/TomyFiltro.apk</code></li>
+    <li>Abrí Downloader y escribí: <code>tomykids.app/filtro/TomyFiltro.apk</code></li>
     <li>Tocá Instalar, abrí Tomy Filtro, elegí un PIN y tocá <b>Activar</b>.</li>
   </ol>
   <h3>iPhone o iPad</h3>
@@ -74,14 +99,25 @@ code{background:#f6f2ff;border-radius:6px;padding:2px 6px;overflow-wrap:anywhere
 
 <section class="card">
   <h2><b>3</b>Listo, no tenés que hacer nada más</h2>
-  <p>El cobro de <b>$7.900 por mes</b> lo hace Mercado Pago solo, recién cuando terminan los 7 días gratis. Lo nuevo para padres (como el reporte semanal) se suma solo, sin pagar más.</p>
+  <p>El cobro de <b>$7.900 por mes</b> lo hace Mercado Pago solo, recién cuando terminan los 7 días gratis. Cada domingo les llega por mail el reporte de la semana. Lo que sumemos para padres se agrega solo, sin pagar más.</p>
   <p>Si querés darte de baja, lo hacés cuando quieras desde la app de Mercado Pago, en <b>Suscripciones</b>. Sin costo.</p>
 </section>
 
 <p class="ok">💛 Gracias por ser de las primeras familias. Si Tomy les gusta, pasáselo a otra familia: <a href="#" id="share">compartir por WhatsApp</a>.</p>
 </main>
 <script>
-document.getElementById('share').addEventListener('click',e=>{e.preventDefault();window.open('https://wa.me/?text='+encodeURIComponent('Mirá esto: Tomy, un leoncito con IA que les explica la tarea a los chicos sin hacérsela. Se prueba gratis: https://tomykids.pages.dev/conoce'),'_blank','noopener')});
+const W='https://tomy-pagos.elmandamas2012.workers.dev',$=s=>document.getElementById(s);let COD='';
+const post=(p,b)=>fetch(W+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+function listo(c,tieneMail){COD=c;try{localStorage.setItem('tomy-plus-fam',c)}catch(e){}$('pCargando').hidden=true;$('pBuscar').hidden=true;$('pListo').hidden=false;$('pCod').textContent=c;$('pAbrir').href='../?plus='+encodeURIComponent(c);$('pRep').href='../reporte/?c='+encodeURIComponent(c);$('pMail').hidden=!!tieneMail;$('pMailOkMsg').hidden=!tieneMail}
+function buscar(m){$('pCargando').hidden=true;$('pBuscar').hidden=false;if(m)$('pMsg').textContent=m}
+(async()=>{const q=new URLSearchParams(location.search),id=q.get('preapproval_id');
+ if(id){history.replaceState(null,'',location.pathname);for(let i=0;i<4;i++){try{const r=await post('/activar',{id});if(r.ok)return listo(r.codigo,r.mail)}catch(e){}await new Promise(r=>setTimeout(r,2500))}return buscar('No pudimos activarlo solo. Pongan el mail de Mercado Pago y les mandamos el código.')}
+ let c='';try{c=localStorage.getItem('tomy-plus-fam')||''}catch(e){}
+ if(c){try{const r=await (await fetch(W+'/plus?c='+encodeURIComponent(c))).json();if(r.ok)return listo(c,true)}catch(e){}}
+ buscar()})();
+$('pMailOk').onclick=async()=>{const m=$('pMailIn').value.trim();$('pMsg').textContent='';try{const r=await post('/mail',{c:COD,mail:m});if(r.ok){$('pMail').hidden=true;$('pMailOkMsg').hidden=false}else $('pMsg').textContent=r.error||'Revisá el mail.'}catch(e){$('pMsg').textContent='Sin conexión. Probá de nuevo.'}};
+$('pBusOk').onclick=async()=>{const m=$('pBusIn').value.trim();$('pMsg').textContent='Buscando…';try{const r=await post('/activar',{email:m});$('pMsg').textContent=r.ok?'✅ Listo. Les mandamos el código a '+m+'. Revisen también la carpeta de spam.':(r.error||'No encontramos una suscripción con ese mail.')}catch(e){$('pMsg').textContent='Sin conexión. Probá de nuevo.'}};
+document.getElementById('share').addEventListener('click',e=>{e.preventDefault();window.open('https://wa.me/?text='+encodeURIComponent('Mirá esto: Tomy, un leoncito con IA que les explica la tarea a los chicos sin hacérsela. Se prueba gratis: https://tomykids.app/conoce'),'_blank','noopener')});
 </script>
 </body>
 </html>

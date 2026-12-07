@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reporte semanal · TOMY Plus</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1033;--sun:#ff7a1a;--vio:#7c4dff;--pink:#ff4f9a;--mint:#1fd1a0;--disp:"Bricolage Grotesque",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 var(--body);color:var(--ink);background:linear-gradient(180deg,#fff3e3 0,#fff 420px)}
+main{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+.hero{display:flex;gap:22px;align-items:center;margin-bottom:10px}
+.hero img{width:110px;height:110px;border-radius:50%;object-fit:cover;box-shadow:0 14px 34px -12px rgba(255,122,26,.7);flex:none;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+.tag{display:inline-block;font:800 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:linear-gradient(135deg,var(--vio),var(--pink));color:#fff}
+h1{font:800 clamp(32px,6vw,48px)/1.02 var(--disp);margin:10px 0 6px;letter-spacing:-.02em}
+.lead{font-size:19px;margin:0}
+.card{background:#fff;border-radius:24px;padding:24px 24px 18px;margin-top:22px;box-shadow:0 20px 50px -30px rgba(26,16,51,.35);border:1px solid #f1e9ff}
+.card h2{font:800 23px/1.15 var(--disp);margin:0 0 4px;display:flex;gap:12px;align-items:center}
+.card h2 b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:18px;background:linear-gradient(135deg,var(--sun),var(--pink))}
+.card p{margin:6px 0}
+h3{font:700 17px/1.3 var(--body);margin:16px 0 4px}
+ol{margin:4px 0 8px;padding-left:22px}ol li{margin:5px 0}
+code{background:#f6f2ff;border-radius:6px;padding:2px 6px;overflow-wrap:anywhere;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;font:700 16px/1 var(--body);text-decoration:none;color:#fff;background:linear-gradient(135deg,#ffb020,var(--sun) 50%,var(--pink));box-shadow:0 12px 30px -12px rgba(255,90,60,.8);margin:8px 8px 4px 0}
+.btn.alt{background:var(--ink);box-shadow:none}
+.fine{font-size:14px;opacity:.7}
+.code{font:800 clamp(26px,6vw,34px)/1.1 var(--disp);letter-spacing:.06em;background:#fff8ef;border:2px dashed var(--sun);border-radius:18px;padding:14px;text-align:center;margin:10px 0}
+input{font:inherit;padding:12px 14px;border-radius:14px;border:2px solid #eadfff;width:min(100%,320px)}
+.msg{font-weight:700;color:#c2501a}
+.ok{background:#e9fbf4;border-radius:16px;padding:14px 18px;margin-top:22px;font-size:16px}
+.bars{display:grid;gap:8px;margin-top:10px}.bar{display:grid;grid-template-columns:70px 1fr 64px;gap:10px;align-items:center;font-size:15px}.bar i{display:block;height:14px;border-radius:8px;background:linear-gradient(90deg,var(--sun),var(--pink));min-width:4px}
+.big{font:800 clamp(34px,7vw,52px)/1 var(--disp);margin:6px 0}
+.av{border-left:4px solid var(--pink);background:#fff5f9;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
+.av b{display:block}.pill{display:inline-block;background:#f6f2ff;border-radius:999px;padding:6px 12px;margin:4px 4px 0 0;font-size:14px}
+.code{font:800 22px/1.1 var(--disp);letter-spacing:.06em}
+input{font:inherit;padding:12px 14px;border-radius:14px;border:2px solid #eadfff;width:min(100%,260px);text-transform:uppercase}
+.msg{font-weight:700;color:#c2501a}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+  <img src="../conoce/tomy-face.jpg" alt="Tomy, el leoncito">
+  <div>
+    <span class="tag">TOMY Plus · Para los grandes</span>
+    <h1>Así fue la semana con Tomy</h1>
+    <p class="lead" id="rango">Últimos 7 días, de todos los aparatos de la familia.</p>
+  </div>
+</div>
+
+<section class="card" id="pedir" hidden>
+  <h2>Pongan su código familiar</h2>
+  <p>Está en el mail de bienvenida de TOMY Plus (empieza con LEON).</p>
+  <input id="cIn" placeholder="LEON-XXXX-XXXX" autocomplete="off"> <button class="btn alt" id="cOk" style="min-height:46px">Ver reporte</button>
+  <p class="fine">¿No tienen TOMY Plus? <a href="../conoce/#plus">Conocé qué incluye</a>.</p>
+</section>
+<p class="msg" id="msg"></p>
+
+<div id="rep" hidden>
+<section class="card">
+  <h2>⏱️ Tiempo con Tomy</h2>
+  <div class="big" id="total"></div>
+  <p class="fine" id="aparatos"></p>
+  <div class="bars" id="bars"></div>
+</section>
+<section class="card" id="iaBox">
+  <h2>💬 De qué charló</h2>
+  <p id="temas"></p>
+  <h3>Lo que aprendió o trabajó</h3>
+  <p id="aprendio"></p>
+  <h3>Para charlar en casa</h3>
+  <p id="charla"></p>
+  <p class="fine">Resumen armado por la IA de Tomy con lo que el chico le dijo. Puede equivocarse: tómenlo como una guía.</p>
+</section>
+<section class="card">
+  <h2>🛟 Avisos de cuidado</h2>
+  <div id="avisos"></div>
+</section>
+<p class="fine">Estos datos se guardan 40 días y después se borran solos. Para dejar de mandarlos desde un aparato: en Tomy, pestaña "Grandes", TOMY Plus, "Quitar de este aparato". <a href="../privacidad/">Privacidad</a>.</p>
+</div>
+</main>
+<script>
+const W='https://tomy-pagos.elmandamas2012.workers.dev',$=s=>document.getElementById(s);
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
+const DN=['dom','lun','mar','mié','jue','vie','sáb'];
+const hm=m=>{m=Math.round(m||0);const h=Math.floor(m/60);return (h?h+' h ':'')+(m%60)+' min'};
+const fd=f=>{const d=new Date(f+'T12:00:00Z');return DN[d.getUTCDay()]+' '+f.slice(8)+'/'+f.slice(5,7)};
+async function cargar(c){
+ $('msg').textContent='Cargando…';$('pedir').hidden=true;
+ let r;try{r=await (await fetch(W+'/reporte?c='+encodeURIComponent(c))).json()}catch(e){$('msg').textContent='Sin conexión. Probá de nuevo.';$('pedir').hidden=false;return}
+ if(!r.ok){$('msg').textContent=r.error||'Código no válido.';$('pedir').hidden=false;return}
+ try{localStorage.setItem('tomy-plus-fam',c)}catch(e){}
+ $('msg').textContent='';$('rep').hidden=false;
+ $('rango').textContent='Del '+fd(r.desde)+' al '+fd(r.hasta)+', de todos los aparatos de la familia.';
+ $('total').textContent=r.total?hm(r.total):'Esta semana no usó Tomy';
+ $('aparatos').textContent=r.aparatos.length?(r.aparatos.length===1?'1 aparato':r.aparatos.length+' aparatos')+' · '+r.charlas+' cosas que le dijo a Tomy':'Todavía no llegó nada de los aparatos. Abran Tomy con el link del mail en cada uno.';
+ const mx=Math.max(30,...Object.values(r.porDia));
+ $('bars').innerHTML=Object.entries(r.porDia).map(([f,v])=>'<div class="bar"><span>'+fd(f)+'</span><i style="width:'+Math.max(1,v/mx*100)+'%"></i><span>'+v+' min</span></div>').join('');
+ const ia=r.ia;if(ia&&ia.temas){$('temas').innerHTML=String(ia.temas).split(',').map(t=>'<span class="pill">'+esc(t.trim())+'</span>').join('');$('aprendio').textContent=ia.aprendio||'';$('charla').textContent=ia.charla||''}else $('iaBox').innerHTML='<h2>💬 De qué charló</h2><p>Cuando el chico charle con Tomy, acá van a ver los temas, lo que aprendió y una idea para charlar en casa.</p>';
+ $('avisos').innerHTML=r.avisos.length?r.avisos.map(a=>'<div class="av"><b>'+esc(a.tema)+' · '+(a.t?new Date(a.t).toLocaleString('es-AR',{weekday:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'')+'</b>"'+esc(a.dijo)+'"</div>').join('')+'<p class="fine">Tomy no lo bloqueó a escondidas: le explicó al chico y lo anotó para que ustedes lo miren.</p>':'<p>Ninguno esta semana. Todo tranquilo ✅</p>';
+}
+const q=new URLSearchParams(location.search).get('c');let c=q||'';try{c=c||localStorage.getItem('tomy-plus-fam')||localStorage.getItem('tomy-plus')||''}catch(e){}
+if(c)cargar(c.toUpperCase());else $('pedir').hidden=false;
+$('cOk').onclick=()=>{const v=$('cIn').value.trim().toUpperCase();if(v)cargar(v)};
+</script>
+</body>
+</html>
