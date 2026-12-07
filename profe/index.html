@@ -192,7 +192,7 @@ async function ask(sys,parts,onText){
   return full}
  throw new Error('Tomy no pudo pensar ahora. Probá de nuevo.')}
 
-const BASE=`Sos Tomy, un leoncito que es el asistente pedagógico de TOMY KIDS, y ahora ayudás a un DOCENTE de Argentina (un adulto). Escribí en español rioplatense profesional y cálido (voseo), claro y concreto, como una colega con mucha experiencia en el aula. Seguí los Núcleos de Aprendizaje Prioritarios (NAP) y los diseños curriculares argentinos, con fechas, nombres y ejemplos de Argentina cuando corresponda. Usá contenido correcto: si algo es dudoso, no lo inventes. Todo tiene que ser apropiado para la escuela. Respondé SOLO con el material pedido, en Markdown simple (# títulos, ## subtítulos, listas con -, **negrita**, tablas con |), sin introducción ni despedida, sin hablar de vos mismo.`;
+const BASE=`Sos Tomy, un leoncito que es el asistente pedagógico de TOMY KIDS, y ahora ayudás a un DOCENTE de Argentina (un adulto). Escribí en español rioplatense profesional y cálido (voseo), claro y concreto, como una colega con mucha experiencia en el aula. Seguí los Núcleos de Aprendizaje Prioritarios (NAP) y los diseños curriculares argentinos, con fechas, nombres y ejemplos de Argentina cuando corresponda. Usá contenido correcto: si algo es dudoso, no lo inventes. Todo tiene que ser apropiado para la escuela. Respondé SOLO con el material pedido, en Markdown simple (# títulos, ## subtítulos, listas con -, **negrita**, tablas con |), sin introducción ni despedida, sin hablar de vos mismo. No pongas renglones de nombre, fecha ni grado (la hoja ya los trae) ni fórmulas LaTeX (usá → y símbolos comunes).`;
 function ctx(){const n=$('#nivel').value,e=EDAD[n];return `Nivel: ${n}${e?' (chicos de unos '+e+' años)':''}. Materia: ${$('#materia').value}.${$('#extra').value.trim()?' A tener en cuenta: '+$('#extra').value.trim()+'.':''}`}
 function prompt(){const t=$('#tema').value.trim();
  if(modo==='plan')return `${BASE}\nArmá una PLANIFICACIÓN DE CLASE. Incluí: # título; datos (nivel, materia, duración); ## Propósitos y objetivos (2-4); ## Contenidos (según NAP); ## Materiales; ## Secuencia: Inicio (con una pregunta o desafío que enganche), Desarrollo (actividades concretas, con consignas textuales para dar al grupo y el tiempo de cada una), Cierre (puesta en común y una pregunta de salida); ## Adaptaciones (para quien necesita más apoyo, incluyendo chicos con dificultades de aprendizaje o discapacidad, y para quien termina rápido); ## Evaluación (criterios y cómo observarla); ## Tarea o continuidad (opcional). Si la duración es de varias clases, armá la secuencia clase por clase.\n${ctx()} Duración: ${$('#dur').value}. Tema: ${t}.`;
@@ -202,10 +202,10 @@ function prompt(){const t=$('#tema').value.trim();
 }
 
 /* ---------- Markdown simple → HTML ---------- */
-function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g,'$1<i>$2</i>')}
+function inl(s){s=s.replace(/\$\\(right|long)?arrow\$|\$\\to\$/gi,'→').replace(/\$\\times\$/g,'×').replace(/\$\\div\$/g,'÷').replace(/\$([^$]{1,30})\$/g,'$1');return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g,'$1<i>$2</i>')}
 function md(t){const L=t.replace(/\r/g,'').split('\n');let h='',list=null,tbl=null;
  const close=()=>{if(list){h+=`</${list}>`;list=null}if(tbl){h+='</table>';tbl=null}};
- for(let raw of L){const l=raw.trim();let m;
+ for(let raw of L){const l=raw.trim().replace(/^>\s?/,'');let m;
   if(!l){close();continue}
   if(/^\|.*\|$/.test(l)){if(/^\|[\s:|-]+\|$/.test(l))continue;if(list){h+=`</${list}>`;list=null}const c=l.slice(1,-1).split('|').map(x=>inl(x.trim()));if(!tbl){tbl=1;h+='<table><tr>'+c.map(x=>`<th>${x}</th>`).join('')+'</tr>'}else h+='<tr>'+c.map(x=>`<td>${x}</td>`).join('')+'</tr>';continue}
   if(tbl){h+='</table>';tbl=null}
