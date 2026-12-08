@@ -221,8 +221,8 @@ function md(t){const L=t.replace(/\r/g,'').split('\n');let h='',list=null,tbl=nu
 let last=null,running=false,fotos=[];
 function status(t){$('#status').hidden=!t;if(t)$('#stTxt').textContent=t}
 function cabecera(){return modo==='ficha'||modo==='eval'?`<div class="head"><span>Nombre: ____________________</span><span>Fecha: ________</span><span>${esc($('#nivel').value)}</span></div>`:''}
-function pinta(txt,fin){let[a,b]=txt.split(/={3,}\s*RESPUESTAS\s*={3,}/i);const img=(txt.match(/[IMAGEN?:\s*([^\]]+)\]?/i)||[])[1];
- const clean=s=>(s||'').replace(/[IMAGEN?:[^\]]*\]?/gi,'').replace(/^```\w*|```$/gm,'');
+function pinta(txt,fin){let[a,b]=txt.split(/={3,}\s*RESPUESTAS\s*={3,}/i);const img=(txt.match(/\[IMAGEN:\s*([^\]]+)\]?/i)||[])[1];
+ const clean=s=>(s||'').replace(/\[IMAGEN:[^\]]*\]?/gi,'').replace(/^```\w*|```$/gm,'');
  let h=cabecera()+(last&&last.pic?`<img class="pic" src="${last.pic}" alt="">`:'')+md(clean(a));
  if(b!==undefined)h+=`<details class="key"${fin?'':' open'}><summary>🔑 Respuestas para el docente (tocá para ver)</summary>${md(clean(b))}</details>`;
  $('#doc').innerHTML=h;$('#bPrintKey').hidden=b===undefined;return img}
