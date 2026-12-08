@@ -107,7 +107,7 @@ body.tabbed.inapp .top h1{font-size:20px}
  <div class="top"><h1>TOMY <b>KIDS</b><span> · charla por voz</span></h1><button class="chip" id="cfg" hidden>Ajustes</button></div>
 
  <section class="card" id="setup">
-  <video src="conoce/tomy-hola.mp4" muted autoplay loop playsinline webkit-playsinline poster="tomy.jpg" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 35%;border-radius:22px;margin-bottom:14px;background:#f3e2cc"></video>
+  <video src="clips/wave.mp4" muted autoplay loop playsinline webkit-playsinline poster="tomy.jpg" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 35%;border-radius:22px;margin-bottom:14px;background:#f3e2cc"></video>
   <a class="beta" href="privacidad/">🧪 Versión de prueba · Privacidad y uso</a> <a class="beta" id="langSw" href="?lang=en">🌎 English</a>
   <h2>Charlá con Tomy</h2>
   <p>Hablás una vez y la charla sigue sola hasta que la terminás. Tomy escucha, piensa y te contesta con voz.</p>
@@ -498,12 +498,17 @@ $('#ytBtn').onclick=async()=>{let u='';try{u=await navigator.clipboard.readText(
 /* ---------- Tomy en video: segmentos del clip de Canva ---------- */
 const SEG={idle:[.3,2.7],wave:[3.1,6.9],laugh:[7.1,10.9],jump:[11.1,14.9]};
 const vid=$('#clip');let seg='idle',clipOn=false;
-function playSeg(n){if(!clipOn||typing||!SEG[n])return;seg=n;try{vid.currentTime=SEG[n][0];vid.play().catch(()=>{})}catch(e){}}
+let MULTI=null;const MFALL={};
+function playMulti(n){const u=MULTI[n]||MULTI[MFALL[n]];if(!u||typing)return;if(!vid.paused&&film.classList.contains('clip'))return;vid.loop=false;vid.muted=true;vid.src=u;vid.onplaying=()=>film.classList.add('clip');vid.onended=vid.onerror=()=>film.classList.remove('clip');vid.play().catch(()=>film.classList.remove('clip'))}
+function playSeg(n){if(MULTI){playMulti(n);return}if(!clipOn||typing||!SEG[n])return;seg=n;try{vid.currentTime=SEG[n][0];vid.play().catch(()=>{})}catch(e){}}
 (function segLoop(){requestAnimationFrame(segLoop);if(!clipOn)return;const e=SEG[seg][1];if(vid.currentTime>=e||vid.ended){if(seg==='idle')vid.currentTime=SEG.idle[0];else playSeg('idle')}})();
 function useClip(blob){vid.src=URL.createObjectURL(blob);vid.onloadeddata=()=>{clipOn=true;film.classList.add('clip');playSeg('wave');$('#clipInfo').textContent=L('¡Listo! Tomy ya se mueve en video.','Done! Tomy now moves on video.')};vid.onerror=()=>{$('#clipInfo').textContent=L('No pude abrir ese video. Probá con el .mp4 que baja Canva.','I couldn’t open that video. Try the .mp4 from Canva.')}}
 const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('tomy',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('f'))d.createObjectStore('f');if(!d.objectStoreNames.contains('art'))d.createObjectStore('art',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 async function saveClip(b){try{const d=await idb();d.transaction('f','readwrite').objectStore('f').put(b,'clip')}catch(e){}}
 async function loadClip(){/* primero el video que viene con la app; si no está, el que se cargó a mano */
+ /* Tomy nuevo: un video corto por movimiento (clips/); entre uno y otro, Tomy vivo con la malla */
+ try{const M={};await Promise.all(['wave','laugh','jump'].map(async n=>{try{const r=await fetch('clips/'+n+'.mp4',{method:'HEAD',cache:'no-store'});if(r.ok&&/^video/.test(r.headers.get('content-type')||''))M[n]='clips/'+n+'.mp4'}catch(e){}}));
+  if(Object.keys(M).length){MULTI=M;const pn=$('#clipFile').closest('.panel');if(pn)pn.style.display='none';setTimeout(()=>playSeg('wave'),600);return}}catch(e){}
  try{const r=await fetch('tomy.mp4',{method:'HEAD',cache:'no-store'});if(r.ok&&/^video/.test(r.headers.get('content-type')||'')){vid.muted=true;vid.setAttribute('muted','');vid.src='tomy.mp4';vid.load();vid.play().catch(()=>{});let on=false;vid.onloadeddata=vid.onplaying=()=>{if(on)return;on=true;clipOn=true;film.classList.add('clip');playSeg('wave');const pn=$('#clipFile').closest('.panel');if(pn)pn.style.display='none'};return}}catch(e){}
  try{const d=await idb();const g=d.transaction('f').objectStore('f').get('clip');g.onsuccess=()=>{if(g.result)useClip(g.result)}}catch(e){}}
 $('#clipFile').onchange=e=>{const f=e.target.files[0];if(!f)return;useClip(f);saveClip(f)};
