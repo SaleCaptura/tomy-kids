@@ -107,7 +107,7 @@ body.tabbed.inapp .top h1{font-size:20px}
  <div class="top"><h1>TOMY <b>KIDS</b><span> · charla por voz</span></h1><button class="chip" id="cfg" hidden>Ajustes</button></div>
 
  <section class="card" id="setup">
-  <video src="tomy.mp4#t=3,7" muted autoplay loop playsinline webkit-playsinline poster="tomy.jpg" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 35%;border-radius:22px;margin-bottom:14px;background:#f3e2cc"></video>
+  <video src="conoce/tomy-hola.mp4" muted autoplay loop playsinline webkit-playsinline poster="tomy.jpg" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 35%;border-radius:22px;margin-bottom:14px;background:#f3e2cc"></video>
   <a class="beta" href="privacidad/">🧪 Versión de prueba · Privacidad y uso</a> <a class="beta" id="langSw" href="?lang=en">🌎 English</a>
   <h2>Charlá con Tomy</h2>
   <p>Hablás una vez y la charla sigue sola hasta que la terminás. Tomy escucha, piensa y te contesta con voz.</p>
@@ -504,7 +504,7 @@ function useClip(blob){vid.src=URL.createObjectURL(blob);vid.onloadeddata=()=>{c
 const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('tomy',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('f'))d.createObjectStore('f');if(!d.objectStoreNames.contains('art'))d.createObjectStore('art',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 async function saveClip(b){try{const d=await idb();d.transaction('f','readwrite').objectStore('f').put(b,'clip')}catch(e){}}
 async function loadClip(){/* primero el video que viene con la app; si no está, el que se cargó a mano */
- try{const r=await fetch('tomy.mp4',{method:'HEAD',cache:'no-store'});if(r.ok){vid.muted=true;vid.setAttribute('muted','');vid.src='tomy.mp4';vid.load();vid.play().catch(()=>{});let on=false;vid.onloadeddata=vid.onplaying=()=>{if(on)return;on=true;clipOn=true;film.classList.add('clip');playSeg('wave');const pn=$('#clipFile').closest('.panel');if(pn)pn.style.display='none'};return}}catch(e){}
+ try{const r=await fetch('tomy.mp4',{method:'HEAD',cache:'no-store'});if(r.ok&&/^video/.test(r.headers.get('content-type')||'')){vid.muted=true;vid.setAttribute('muted','');vid.src='tomy.mp4';vid.load();vid.play().catch(()=>{});let on=false;vid.onloadeddata=vid.onplaying=()=>{if(on)return;on=true;clipOn=true;film.classList.add('clip');playSeg('wave');const pn=$('#clipFile').closest('.panel');if(pn)pn.style.display='none'};return}}catch(e){}
  try{const d=await idb();const g=d.transaction('f').objectStore('f').get('clip');g.onsuccess=()=>{if(g.result)useClip(g.result)}}catch(e){}}
 $('#clipFile').onchange=e=>{const f=e.target.files[0];if(!f)return;useClip(f);saveClip(f)};
 loadClip();
@@ -556,32 +556,32 @@ const _setMood=setMood;setMood=function(m,ms){const prev=mood;_setMood(m,ms);if(
  vec2 rot(vec2 q,vec2 c,float a){q-=c;float s=sin(a),k=cos(a);return c+vec2(k*q.x-s*q.y,s*q.x+k*q.y);}
  void main(){vUv=p/vec2(844.,1055.);vec2 q=p;
   /* ojos: parpadeo (positivo) o agrandar (negativo) */
-  float w=fl(p,vec2(305.,332.),vec2(92.,88.),.5,1.);float cy=345.;q.y=mix(q.y,cy+(q.y-cy)*(1.-.93*uBL),w);
-  w=fl(p,vec2(500.,252.),vec2(88.,84.),.5,1.);cy=265.;q.y=mix(q.y,cy+(q.y-cy)*(1.-.93*uBR),w);
+  float w=fl(p,vec2(331.,397.),vec2(70.,58.),.5,1.);float cy=400.;q.y=mix(q.y,cy+(q.y-cy)*(1.-.93*uBL),w);
+  w=fl(p,vec2(531.,397.),vec2(70.,58.),.5,1.);cy=400.;q.y=mix(q.y,cy+(q.y-cy)*(1.-.93*uBR),w);
   /* mirada: corre un poco las pupilas */
-  q.x+=uLx*(fl(p,vec2(305.,332.),vec2(60.,60.),.2,1.)+fl(p,vec2(500.,252.),vec2(58.,58.),.2,1.));
+  q.x+=uLx*(fl(p,vec2(331.,397.),vec2(42.,42.),.2,1.)+fl(p,vec2(531.,397.),vec2(42.,42.),.2,1.));
   /* cejas */
-  q.y-=uBrow*9.*(g(p,vec2(270.,218.),vec2(70.,32.))+g(p,vec2(475.,158.),vec2(70.,30.)));
+  q.y-=uBrow*9.*(g(p,vec2(338.,304.),vec2(62.,24.))+g(p,vec2(526.,304.),vec2(62.,24.)));
   /* boca: la mandíbula baja y abre la boca */
-  float jw=smoothstep(398.,445.,p.y)*fl(p,vec2(452.,450.),vec2(125.,85.),.45,1.);
+  float jw=smoothstep(522.,552.,p.y)*fl(p,vec2(433.,568.),vec2(115.,80.),.45,1.);
   q.y+=uJaw*17.*jw; q.x+=uJaw*3.*jw;
-  q.y-=uJaw*3.*g(p,vec2(440.,385.),vec2(70.,25.));
+  q.y-=uJaw*3.*g(p,vec2(433.,500.),vec2(70.,22.));
   /* orejas */
-  w=g(p,vec2(140.,285.),vec2(85.,120.));q=mix(q,rot(q,vec2(225.,300.),-uEL*.16),w);
-  w=g(p,vec2(585.,105.),vec2(95.,85.));q=mix(q,rot(q,vec2(540.,190.),uER*.16),w);
+  w=g(p,vec2(204.,288.),vec2(90.,110.));q=mix(q,rot(q,vec2(262.,345.),-uEL*.16),w);
+  w=g(p,vec2(652.,288.),vec2(90.,110.));q=mix(q,rot(q,vec2(596.,345.),uER*.16),w);
   /* respiración del cuerpo */
-  w=smoothstep(470.,600.,p.y)*fl(p,vec2(430.,760.),vec2(280.,330.),.6,1.);
-  vec2 c=vec2(430.,930.);q=mix(q,c+(q-c)*vec2(1.+uBr*.012,1.+uBr*.022),w);
+  w=smoothstep(600.,720.,p.y)*fl(p,vec2(433.,820.),vec2(270.,300.),.6,1.);
+  vec2 c=vec2(433.,975.);q=mix(q,c+(q-c)*vec2(1.+uBr*.012,1.+uBr*.022),w);
   /* patitas delanteras (brazos) */
-  w=smoothstep(600.,760.,p.y)*fl(p,vec2(315.,840.),vec2(125.,190.),.45,1.);
-  q=mix(q,rot(q,vec2(320.,610.),uPL*.32)+vec2(-uPL*4.,-uPL*40.),w);
-  w=smoothstep(600.,760.,p.y)*fl(p,vec2(545.,840.),vec2(125.,190.),.45,1.);
-  q=mix(q,rot(q,vec2(550.,610.),-uPR*.32)+vec2(uPR*4.,-uPR*40.),w);
+  w=smoothstep(720.,820.,p.y)*fl(p,vec2(330.,890.),vec2(105.,150.),.45,1.);
+  q=mix(q,rot(q,vec2(330.,700.),uPL*.32)+vec2(-uPL*4.,-uPL*40.),w);
+  w=smoothstep(720.,820.,p.y)*fl(p,vec2(536.,890.),vec2(105.,150.),.45,1.);
+  q=mix(q,rot(q,vec2(536.,700.),-uPR*.32)+vec2(uPR*4.,-uPR*40.),w);
   /* cola */
-  w=fl(p,vec2(690.,650.),vec2(75.,120.),.35,1.);q=mix(q,rot(q,vec2(640.,770.),uTail*.3),w);
+  w=fl(p,vec2(150.,790.),vec2(80.,130.),.35,1.);q=mix(q,rot(q,vec2(205.,895.),-uTail*.3),w);
   /* cabeza entera (sobre el cuello) */
-  w=fl(p,vec2(390.,265.),vec2(345.,270.),.78,1.04);
-  q=mix(q,rot(q,vec2(430.,540.),uHa)+vec2(uHx,uHy),w);
+  w=fl(p,vec2(431.,330.),vec2(320.,300.),.78,1.04);
+  q=mix(q,rot(q,vec2(431.,640.),uHa)+vec2(uHx,uHy),w);
   vec2 s=uO+q*uS;gl_Position=vec4(s.x/uC.x*2.-1.,1.-s.y/uC.y*2.,0.,1.);}`;
  const FS=`precision mediump float;uniform sampler2D t;varying vec2 vUv;void main(){gl_FragColor=texture2D(t,clamp(vUv,0.,1.));}`;
  const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
