@@ -69,6 +69,10 @@ h2{font:800 clamp(32px,4.4vw,54px)/1.02 var(--disp);letter-spacing:-.03em;margin
 .never div{display:flex;gap:12px;align-items:baseline;font-size:17px}.never i{font-style:normal;font:700 12px var(--body);color:#fff;background:var(--stop);border-radius:99px;padding:2px 8px}
 .teach{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}@media(max-width:860px){.teach{grid-template-columns:1fr}}
 .teach ul{padding-left:20px;margin:0 0 26px}.teach li{margin:6px 0}
+.sheet{background:#fff;border-radius:28px;padding:30px;box-shadow:0 40px 80px -30px rgba(20,13,31,.35);transform:rotate(1.5deg)}
+.sheet .sh-top{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);border-bottom:2px dashed var(--line);padding-bottom:10px;margin-bottom:14px}
+.sheet h4{font:800 26px var(--disp);margin:0 0 8px;letter-spacing:-.02em}.sheet p{color:var(--mute);margin:0 0 12px;font-size:15px}.sheet ol{padding-left:20px;margin:0 0 16px;font-size:15px}.sheet li{margin:10px 0}
+.sh-key{background:var(--paper2);border-radius:14px;padding:10px 14px;font-weight:600;font-size:14px}
 .honest{background:#fff;border:2px dashed #ffd2ad;border-radius:26px;padding:28px}
 .honest h3{font:700 22px var(--disp);margin:0 0 8px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
@@ -143,9 +147,9 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}footer a{color:var(-
   <h2>A buddy who says yes. <em>And knows when not to.</em></h2>
   <p class="sub">They want to download a game, make slime, start a channel. Tomy answers with a traffic light they get right away, and always explains why.</p>
   <div class="light">
-    <div class="card rv"><h3>Go</h3><p>It's possible and safe. He guides them step by step.</p><q>"Let's go! Grab a sheet of paper and fold it in half…"</q></div>
-    <div class="card rv"><h3>With a grown-up</h3><p>It's possible, but with an adult next to them.</p><q>"Great idea. To download games we need your mom or dad. Shall we ask together?"</q></div>
-    <div class="card rv"><h3>Not this</h3><p>It's not possible. He explains why and suggests something else.</p><q>"That site could have viruses. Let's find it in the official store."</q></div>
+    <div class="card rv"><h3>Go</h3><p>It's possible and safe. He guides them step by step.</p><q>Let's go! Grab a sheet of paper and fold it in half…</q></div>
+    <div class="card rv"><h3>With a grown-up</h3><p>It's possible, but with an adult next to them.</p><q>Great idea. To download games we need your mom or dad. Shall we ask together?</q></div>
+    <div class="card rv"><h3>Not this</h3><p>It's not possible. He explains why and suggests something else.</p><q>That site could have viruses. Let's find it in the official store.</q></div>
   </div>
 </div></section>
 
@@ -176,7 +180,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}footer a{color:var(-
     </ul>
     <a class="btn btn-ink" href="../profe/?lang=en">Open Teacher mode</a>
   </div>
-  <div class="tomy rv" style="animation-delay:-2s"><img src="../conoce/og.jpg" alt="Tomy, the lion cub" style="object-position:50% 50%"></div>
+  <div class="sheet rv" aria-label="Example worksheet made by Tomy"><div class="sh-top"><span>Grade 3 · Science</span><span>Name: ________</span></div><h4>The Water Cycle Adventure</h4><p>Water travels in a big circle! The sun warms it up, it floats into the sky, and it falls back down as rain.</p><ol><li><b>Match each word with its picture.</b><br>evaporation · condensation · precipitation</li><li><b>True or false?</b> Clouds are made of tiny water drops. ______</li><li><b>Draw</b> where the rain goes after it falls.</li></ol><div class="sh-key">🔑 Answer key for the teacher · separate page</div></div>
 </div></section>
 
 <section id="try" style="background:var(--paper2)"><div class="wrap">
