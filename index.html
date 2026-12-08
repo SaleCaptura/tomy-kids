@@ -176,7 +176,7 @@ function APR(){const h=[];const r=k=>{const[u,d]=STY[k];return u+d>=3?d/(u+d):nu
 let ageN=7,KEY='',hist=[],running=false,phase='idle',mood='idle',talking=false,listening=false,audioJaw=-1;
 const film=$('#film'),stage=$('#stage');
 try{ageN=+localStorage.getItem('tomy-ageN')||7;KEY=localStorage.getItem('tomy-gkey')||''}catch(e){}
-for(let i=1;i<=15;i++){const o=document.createElement('option');o.value=i;o.textContent=i+(i===1?' año':' años');$('#age').append(o)}
+for(let i=1;i<=15;i++){const o=document.createElement('option');o.value=i;o.textContent=i+(i===1?L(' año',' year old'):L(' años',' years old'));$('#age').append(o)}
 $('#age').value=ageN;$('#key').value=KEY;
 const norm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const ST={idle:L('Tomy está acá','Tomy is here'),listen:L('Te escucho…','I’m listening…'),think:L('Tomy está pensando','Tomy is thinking'),talk:L('Tomy está hablando','Tomy is talking'),festejo:L('¡Tomy festeja!','Tomy is celebrating!'),happy:L('Tomy está contento','Tomy is happy'),wow:L('¡Se sorprendió!','Wow!'),curioso:L('Tomy tiene curiosidad','Tomy is curious'),triste:L('Tomy te acompaña','Tomy is here for you'),giggle:L('¡Jaja!','Haha!')};
