@@ -225,6 +225,25 @@ export default {
         return new Response('{"ok":true}', { headers: { ...cors, 'Content-Type': 'application/json' } });
       } catch (e) { return new Response('{"ok":false}', { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } }); }
     }
+    if (url.pathname === '/acepto') {
+      // Aceptación de las Reglas de TOMY por un adulto (firma simple: nombre + fecha + versión + huella del texto).
+      // No se guarda la dirección de internet ni nada del chico. Sin ruta de lectura: se ve en Cloudflare > D1 > Console.
+      const J = { ...cors, 'Content-Type': 'application/json' };
+      try {
+        const j = JSON.parse(body); const c = (v, n) => String(v == null ? '' : v).slice(0, n).trim();
+        const r = { aparato: c(j.aparato, 32).replace(/[^a-z0-9-]/gi, ''), v: parseInt(j.v, 10) || 0, hash: c(j.hash, 64).replace(/[^a-f0-9]/g, ''), nombre: c(j.nombre, 80).replace(/\s+/g, ' '), rol: c(j.rol, 20), idioma: j.idioma === 'en' ? 'en' : 'es', tsc: c(j.ts, 30) };
+        if (r.v < 1 || r.nombre.length < 3) return new Response('{"ok":false,"error":"datos"}', { status: 400, headers: J });
+        const d = await db(env); if (!d) return new Response('{"ok":false}', { status: 503, headers: J });
+        await d.prepare('CREATE TABLE IF NOT EXISTS aceptaciones (n INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT, ts_cliente TEXT, aparato TEXT, version INTEGER, hash TEXT, nombre TEXT, rol TEXT, idioma TEXT)').run();
+        const k = 'a:' + await quien(req) + ':' + new Date().toISOString().slice(0, 10);
+        const u = await leer(d, [k]);
+        if ((u[k] || 0) >= 5) return new Response('{"ok":false,"error":"tope"}', { status: 429, headers: J });
+        const ts = new Date().toISOString();
+        const res = await d.batch([sumar(d, k, 1), d.prepare('INSERT INTO aceptaciones (ts, ts_cliente, aparato, version, hash, nombre, rol, idioma) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)').bind(ts, r.tsc, r.aparato, r.v, r.hash, r.nombre, r.rol, r.idioma)]);
+        const n = res[1] && res[1].meta && res[1].meta.last_row_id;
+        return new Response(JSON.stringify({ ok: true, n, ts }), { headers: J });
+      } catch (e) { return new Response('{"ok":false}', { status: 400, headers: J }); }
+    }
     if (url.pathname === '/se') {
       // Mejora continua ANÓNIMA: sólo categorías de listas fijas. Cualquier otra cosa se rechaza.
       try {
