@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOMY rules</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#170c28;--plum:#2a1442;--sun:#ff8a3d;--gold:#ffc24b;--cream:#fff8ee;--ink:#1f1433}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+header{background:linear-gradient(135deg,var(--night),var(--plum));color:#fff;padding:40px 20px 34px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font:800 clamp(28px,5vw,40px)/1.15 Outfit,sans-serif;margin:0 0 8px}
+h2{font:700 22px/1.3 Outfit,sans-serif;margin:34px 0 8px;color:var(--plum)}
+.beta{display:inline-block;background:var(--gold);color:var(--night);font:700 13px Outfit,sans-serif;letter-spacing:.04em;padding:4px 10px;border-radius:99px;margin-bottom:14px}
+.kids{background:#fff;border:2px solid #ffd9b8;border-radius:18px;padding:18px 20px;margin-top:24px}
+main{padding:10px 20px 60px}
+ul{padding-left:22px}
+a{color:#c2501a}
+.small{font-size:14px;opacity:.75;margin-top:40px}
+
+ol.reglas{list-style:none;padding:0;margin:24px 0;counter-reset:r}
+ol.reglas li{counter-increment:r;background:#fff;border:2px solid #ffe2c7;border-radius:18px;padding:16px 18px 16px 66px;margin:0 0 12px;position:relative}
+ol.reglas li:before{content:counter(r);position:absolute;left:16px;top:14px;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--sun),var(--gold));color:#fff;font:800 19px/38px Outfit,sans-serif;text-align:center}
+ol.reglas b{display:block;font:700 19px/1.3 Outfit,sans-serif;color:var(--plum);margin-bottom:2px}
+.lead{font-size:19px;opacity:.9;margin:0}
+</style>
+<script src="reglas.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<span class="beta">10 RULES · NO FINE PRINT</span>
+<h1>TOMY rules</h1>
+<p class="lead">Few, short and clear. Written so any family can read them in two minutes and know exactly what Tomy does and does not do.</p>
+</div></header>
+<main><div class="wrap">
+<ol class="reglas" id="lista"></ol>
+<h2>How they are accepted</h2>
+<p>The first time Tomy is opened on a device, an adult reads these rules, confirms they are of legal age and in charge of the child (or are their teacher), types their name and taps "I accept". That works as their signature: we keep the name they typed, the date and time, and which version of the rules they accepted. We do not keep their internet address or anything about the child. The adult can see their receipt in the "Grown-ups" tab.</p>
+<h2>Who looks after them</h2>
+<p>The legal and child safety area of the TOMY Team reviews these rules every time something changes in the app, the server or the pages. If a rule stops being true, we fix it and tell you first, and only then change the app. We follow Argentine Law 25,326 on personal data, Law 26,061 on children's rights, and the care standard of COPPA (United States).</p>
+<p>For any question, request or to delete data: <a href="mailto:hola@tomykids.app">hola@tomykids.app</a>. More detail in <a href="../privacidad/en.html">Privacy and use</a>.</p>
+<p class="small" id="ver"></p>
+<p class="small"><a href="index.html">Versión en español</a></p>
+</div></main>
+<script>
+(function(){var R=window.TOMY_REGLAS,L='en',ol=document.getElementById('lista');
+R[L].forEach(function(r){var li=document.createElement('li'),b=document.createElement('b');b.textContent=r[0];li.appendChild(b);li.appendChild(document.createTextNode(r[1]));ol.appendChild(li)});
+document.getElementById('ver').textContent='Version '+R.v+' · '+R.fecha[L];})();
+</script>
+</body>
+</html>
