@@ -1,6 +1,6 @@
 // Intermediario de Tomy: cerebro, voz y dibujos con Workers AI (modelos abiertos, sin Google),
 // FRENA EL GASTO con topes (mes, día, aparato) y junta aprendizaje ANÓNIMO.
-const ALLOWED = ['https://salecaptura.github.io', 'https://tomykids.pages.dev'];
+const ALLOWED = ['https://salecaptura.github.io', 'https://tomykids.pages.dev', 'https://tomykids.app', 'https://www.tomykids.app'];
 // Cerebros (neuronas por millón de tokens de entrada / salida, según la lista de precios de Workers AI)
 const CEREBROS = {
   gemma4: { id: '@cf/google/gemma-4-26b-a4b-it', inN: 9091, outN: 27273, vision: true, extra: { chat_template_kwargs: { enable_thinking: false } } },
@@ -65,10 +65,18 @@ const CHARLA_MIN = 60, CHARLA_DIA = 3000;
 
 const EV = ['up', 'down', 'noent', 'turno'], TEMAS = ['tarea', 'juego', 'crear', 'dibujo', 'video', 'ciencia', 'charla'], EDADES = ['1-3', '4-6', '7-9', '10-12', '13-15'], LARGOS = ['corto', 'medio', 'largo'];
 
+// Señales de MEJORA CONTINUA (anónimas, sólo categorías fijas: nunca texto, nombre, foto ni aparato).
+// e = qué pasó · m = materia · a = edad (tramo) · o = dónde (app de chicos, modo profe, para los grandes)
+const SE = ['tarea', 'foto', 'traba', 'logro', 'deja', 'pausa', 'plan', 'ficha', 'eval', 'corregir', 'proyectar', 'grandes'];
+const MATERIAS = ['mate', 'lengua', 'ciencias', 'sociales', 'ingles', 'otra'], ORIGEN = ['app', 'profe', 'grandes'];
+const EDADES_SE = ['1-3', '4-6', '7-9', '10-12', '13-15', 'na'];
+
 let tablaOK = false;
 async function db(env) {
   if (!env.DB) return null;
-  if (!tablaOK) { await env.DB.prepare('CREATE TABLE IF NOT EXISTS cnt (k TEXT PRIMARY KEY, n REAL NOT NULL DEFAULT 0)').run(); tablaOK = true; }
+  if (!tablaOK) { await env.DB.prepare('CREATE TABLE IF NOT EXISTS cnt (k TEXT PRIMARY KEY, n REAL NOT NULL DEFAULT 0)').run();
+    // Ajustes que deja la revisión semanal (texto escrito por la revisión, nunca por los chicos). estado: activo | propuesto | apagado
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS ajustes (id INTEGER PRIMARY KEY, ts TEXT, alcance TEXT, texto TEXT, estado TEXT, motivo TEXT)').run(); tablaOK = true; }
   return env.DB;
 }
 const sumar = (d, k, n) => d.prepare('INSERT INTO cnt (k, n) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET n = n + ?2').bind(k, n);
@@ -133,7 +141,28 @@ async function resumen(env) {
   }
   let gasto = null;
   if (d) { const mes = new Date().toISOString().slice(0, 7); const u = await leer(d, ['g:m:' + mes]); gasto = { neuronasMes: Math.round(u['g:m:' + mes] || 0), topeMes: TOPE_MES }; }
-  return { dias: 7, turnos: sum(k => k[0] === 'turno'), meGusta: sum(k => k[0] === 'up'), noMeGusta: sum(k => k[0] === 'down'), noEntendio: sum(k => k[0] === 'noent'), gustoPorTema: por, consejos: consejos.slice(0, 6), gasto };
+  let ajustes = [];
+  if (d) { try { const r = await d.prepare("SELECT alcance, texto FROM ajustes WHERE estado = 'activo' ORDER BY id DESC LIMIT 12").all(); ajustes = (r.results || []).map(x => ({ alcance: String(x.alcance || 'todos').slice(0, 40), texto: String(x.texto || '').slice(0, 220) })); } catch (e) { } }
+  return { ajustes, dias: 7, turnos: sum(k => k[0] === 'turno'), meGusta: sum(k => k[0] === 'up'), noMeGusta: sum(k => k[0] === 'down'), noEntendio: sum(k => k[0] === 'noent'), gustoPorTema: por, consejos: consejos.slice(0, 6), gasto };
+}
+
+// Tendencias para la REVISIÓN SEMANAL: esta semana contra la anterior, por materia y edad.
+// Sólo números agrupados (nada que identifique a un chico ni a un aparato).
+async function tendencias(env) {
+  const d = await db(env); if (!d) return {};
+  const dia = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  const r = await d.prepare("SELECT k, n FROM cnt WHERE k >= ?1 AND k < 's;'").bind('s:' + dia(13)).all();
+  const sem = [{}, {}], corte = dia(6);
+  for (const x of r.results || []) { const [f, ...p] = x.k.slice(2).split('|'); const o = sem[f >= corte ? 0 : 1]; const k = p.join('|'); o[k] = (o[k] || 0) + x.n; }
+  const tabla = o => { const t = {}; for (const [k, n] of Object.entries(o)) { const [e, m, a, w] = k.split('|'); const id = w === 'app' ? m + '|' + a : w + '|' + m; (t[id] = t[id] || {})[e] = ((t[id] || {})[e] || 0) + n; } return t; };
+  const ahora = tabla(sem[0]), antes = tabla(sem[1]);
+  // Dificultad = trabas + abandonos por cada 10 pasos de tarea; pasos por logro = cuántas pistas hacen falta para llegar.
+  const ind = t => { const tar = t.tarea || 0; return tar < 5 ? null : { pasos: tar, trabasC10: +((t.traba || 0) * 10 / tar).toFixed(1), dejaC10: +((t.deja || 0) * 10 / tar).toFixed(1), pasosPorLogro: t.logro ? +(tar / t.logro).toFixed(1) : null }; };
+  const materias = [];
+  for (const id of Object.keys(ahora)) { if (!/^(mate|lengua|ciencias|sociales|ingles|otra)\|/.test(id)) continue; const i = ind(ahora[id]); if (i) materias.push({ id, ...i, antes: ind(antes[id] || {}) }); }
+  materias.sort((x, y) => (y.trabasC10 + y.dejaC10) - (x.trabasC10 + x.dejaC10));
+  const resto = {}; for (const [id, v] of Object.entries(ahora)) if (!/^(mate|lengua|ciencias|sociales|ingles|otra)\|/.test(id)) resto[id] = v;
+  return { desde: corte, materias, profesYGrandes: resto, gusto: await resumen(env) };
 }
 
 export default {
@@ -145,6 +174,10 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === '/resumen') {
       try { return new Response(JSON.stringify(await resumen(env)), { headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'max-age=300' } }); }
+      catch (e) { return new Response('{}', { headers: { ...cors, 'Content-Type': 'application/json' } }); }
+    }
+    if (url.pathname === '/tendencias') {
+      try { return new Response(JSON.stringify(await tendencias(env)), { headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'max-age=300' } }); }
       catch (e) { return new Response('{}', { headers: { ...cors, 'Content-Type': 'application/json' } }); }
     }
     if (req.method !== 'POST' || !ok) return new Response('No permitido', { status: 403, headers: cors });
@@ -191,6 +224,16 @@ export default {
         await d.batch([sumar(d, k, 1), d.prepare('INSERT INTO lista (ts, nombre, contacto, edades, origen) VALUES (?1, ?2, ?3, ?4, ?5)').bind(new Date().toISOString(), r.nombre, r.contacto, r.edades, r.origen)]);
         return new Response('{"ok":true}', { headers: { ...cors, 'Content-Type': 'application/json' } });
       } catch (e) { return new Response('{"ok":false}', { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } }); }
+    }
+    if (url.pathname === '/se') {
+      // Mejora continua ANÓNIMA: sólo categorías de listas fijas. Cualquier otra cosa se rechaza.
+      try {
+        const e = JSON.parse(body);
+        if (!SE.includes(e.e) || !MATERIAS.includes(e.m) || !EDADES_SE.includes(e.a) || !ORIGEN.includes(e.o)) return new Response('', { status: 400, headers: cors });
+        const d = await db(env);
+        if (d) await sumar(d, 's:' + new Date().toISOString().slice(0, 10) + '|' + [e.e, e.m, e.a, e.o].join('|'), 1).run();
+        return new Response(null, { status: 204, headers: cors });
+      } catch (x) { return new Response('', { status: 400, headers: cors }); }
     }
     if (url.pathname === '/fb') {
       // Aprendizaje global ANÓNIMO: sólo categorías fijas, nunca textos ni datos del chico.
