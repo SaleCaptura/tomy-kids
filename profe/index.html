@@ -246,8 +246,10 @@ function pinta(txt,fin){let[a,b]=txt.split(/={3,}\s*RESPUESTAS\s*={3,}/i);const 
  if(b!==undefined)h+=`<details class="key"${fin?'':' open'}><summary>🔑 Respuestas para el docente (tocá para ver)</summary>${md(clean(b))}</details>`;
  $('#doc').innerHTML=h;$('#bPrintKey').hidden=b===undefined;$('#bListen').hidden=!fin||!listening(txt);return img}
 function listening(txt){const m=(txt||'').match(/#+\s*Listening script[^\n]*\n([\s\S]*?)(?=\n#{1,3}\s|$)/i);return m?m[1].replace(/\[IMAGEN?:[^\]]*\]?/gi,'').replace(/[*_`|>#]/g,'').replace(/^\s*-\s*/gm,'').replace(/\(([^)]*)\)/g,'').trim():''}
+/* mejora continua: sólo qué herramienta y qué materia se usan (anónimo, sin el contenido) */
+function se(){try{if(EN)return;const n=($('#materia').value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const m=/ingles/.test(n)?'ingles':/matem/.test(n)?'mate':/lengua|practicas del lenguaje|literatura/.test(n)?'lengua':/natural|biolog|fisic|quimic/.test(n)?'ciencias':/social|histor|geograf|ciudadan/.test(n)?'sociales':'otra';fetch(PROXY+'/se',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e:{plan:'plan',ficha:'ficha',eval:'eval',corr:'corregir',show:'proyectar'}[modo]||'plan',m,a:'na',o:'profe'}),keepalive:true}).catch(()=>{})}catch(x){}}
 async function genera(again){
- if(running)return;if(modo==='show')return armarShow();
+ if(running)return;if(!again)se();if(modo==='show')return armarShow();
  if(modo==='corr'&&!fotos.length){alert(L('Primero sacale una foto al trabajo.','First take a photo of the work.'));return}
  running=true;$('#go').disabled=true;$('#empty').hidden=true;$('#bar').hidden=true;$('#doc').innerHTML='';
  last={modo,tema:$('#tema').value.trim(),nivel:$('#nivel').value,materia:$('#materia').value,pic:null};
