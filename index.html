@@ -345,7 +345,7 @@ function vadTick(){if(!vadAn||!running||micMuted||typing)return;const live=talki
  if(rms>thr){vadOn+=40}else{vadOn=Math.max(0,vadOn-20);echoLvl=Math.min(.02,echoLvl*.97+rms*.03)}/* aprende cuánto eco queda */
  if(vadOn>=280){vadOn=0;cutIn(true);heardFinal='';lastInterim='';$('#heard').textContent='';try{rec&&rec.start()}catch(e){}}}
 /* cortar a Tomy al instante y pasar a escuchar */
-function cutIn(keep){if(!running)return;shutUp();try{ctl&&ctl.abort()}catch(e){}byeNow=false;setMood('idle');
+function cutIn(keep){if(!running)return;if(hist.length&&hist[hist.length-1].role==='user'&&tomySaid.trim()&&(talking||phase==='speak')){hist.push({role:'model',parts:[{text:tomySaid.trim()+' …'}]});saveHist()}/* lo que alcanzó a decir antes de que lo corten queda en la charla, así no lo repite */shutUp();try{ctl&&ctl.abort()}catch(e){}byeNow=false;setMood('idle');
  if(keep){phase='listen';paint();armSilence();clearTimeout(heardT);heardT=setTimeout(endTurn,1600+(MOBILE?200:0));return}
  listen();note(L('Te escucho. Hablá tranquilo.','I’m listening. Take your time.'))}let rec=null,lastInterim='',heardFinal='',heardT=0,silenceT=0,quietCount=0;
 function makeRec(){rec=new SR();rec.lang=L('es-AR','en-US');rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
@@ -363,7 +363,7 @@ let micMuted=false,speakEnd=0,turnText='';
 const HANG=/\b(y|e|o|u|que|pero|porque|como|cuando|si|entonces|el|la|los|las|un|una|unos|de|del|al|a|en|con|para|por|mi|mis|tu|tus|su|se|me|te|le|lo|es|eh|em|este|esteee|mmm|ehh|osea|tipo|and|the|a|to|of|but|because|um|uh)$/;
 function waitMs(t,interim){let w=interim?1050:700;if(HANG.test(norm(t).replace(/[^a-z0-9ñ ]/g,'').trim()))w+=900;if(ageN<=6)w+=400;if(MOBILE)w+=200;return w}
 const words=t=>norm(t).split(/[^a-z0-9ñ]+/).filter(Boolean);
-function isEcho(t){const w=words(t);if(w.length<4)return false;const mine=new Set(words(tomySaid));return w.filter(x=>mine.has(x)).length/w.length>=.9}
+function isEcho(t){const w=words(t);if(!w.length)return false;const all=words(tomySaid),mine=new Set(all);if(w.length===1)return all.slice(-5).includes(w[0]);return w.filter(x=>mine.has(x)).length/w.length>=.8}
 /* mientras Tomy piensa: ¿el chico siguió hablando? (palabras nuevas, no la repetición de lo que ya dijo) */
 function isMore(t){const had=new Set(words(turnText)),nw=words(t).filter(x=>!had.has(x));return nw.length>=2||nw.some(x=>x.length>=4)}
 function keepTalking(add){const prev=turnText;turnText='';try{ctl&&ctl.abort()}catch(e){}shutUp();if(hist.length&&hist[hist.length-1].role==='user')hist.pop();
@@ -373,7 +373,7 @@ function setMute(m){micMuted=m;const b=$('#muteBtn');b.textContent=m?L('🔇 Mic
  if(m){clearTimeout(heardT);clearTimeout(silenceT);try{rec&&rec.abort()}catch(e){}listening=false;$('#heard').textContent='';paint();note(L('Micrófono apagado. Tomy te espera: tocá el botón cuando quieras seguir.','Microphone off. Tomy is waiting: tap the button whenever you want to keep going.'))}
  else{note('Te escucho.');if(running&&phase!=='think'&&phase!=='speak')listen()}}
 function recLang(){const l=OIR_EN||EN?'en-US':'es-AR';if(rec&&rec.lang!==l){rec.lang=l;try{rec.abort()}catch(e){}}/* al terminar, onend lo vuelve a prender con el idioma nuevo */}
-function listen(){if(!running)return;const wasOn=listening&&BARGE;phase='listen';if(micMuted||typing){paint();return}heardFinal='';lastInterim='';$('#heard').textContent='';recLang();if(wasOn){try{rec.abort()}catch(e){}}/* venía escuchando mientras Tomy hablaba: se reinicia limpio (onend lo vuelve a prender) */else try{rec.start()}catch(e){}paint();armSilence();if(OIR_EN)note('🇬🇧 Ahora te escucho en inglés: decilo en voz alta.')}
+function listen(){if(!running)return;const carry=listening&&BARGE&&heardFinal.trim()&&!isEcho(heardFinal)?heardFinal.trim():'';phase='listen';if(micMuted||typing){paint();return}heardFinal=carry;/* si el chico empezó a contestar mientras Tomy terminaba, no se pierde */$('#heard').textContent=carry;recLang();try{rec.start()}catch(e){}if(carry){clearTimeout(heardT);heardT=setTimeout(endTurn,waitMs(carry,!!lastInterim)+400)}paint();armSilence();if(OIR_EN)note('🇬🇧 Ahora te escucho en inglés: decilo en voz alta.')}
 function armSilence(){clearTimeout(silenceT);silenceT=setTimeout(()=>{if(running&&phase==='listen'&&!typing&&!$('#heard').textContent){if(quietCount<2){quietCount++;turn(null)}else{note(L('Tomy te espera. Cuando quieras, hablale.','Tomy is waiting. Talk whenever you like.'))}}},22000)}
 function endTurn(){const t=$('#heard').textContent.trim();if(!t||phase!=='listen')return;quietCount=0;const en=OIR_EN;OIR_EN=false;turn(en?'(Lo que dijo en inglés, según el micrófono:) '+t:t)}
 function onSpeechDone(){speakEnd=performance.now();if(!running||artBusy)return;if(byeNow){byeNow=false;stopAll();return}setMood('idle');listen()}
