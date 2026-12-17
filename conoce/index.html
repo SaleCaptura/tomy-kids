@@ -501,6 +501,19 @@ footer{position:relative;z-index:2}
 .pbox ul{list-style:none;display:flex;flex-direction:column;gap:11px;font-size:16px}
 .pbox li{position:relative;padding-left:26px}.pbox li::before{content:"✓";position:absolute;left:0;top:0;font-weight:800;color:#7c4dff}
 .pbox .btn{width:100%;margin-top:20px}
+.cupos{margin-top:16px;padding:14px 16px;border-radius:18px;background:#fff4e8;border:2px solid #ffd2a8}
+.cupos .ct{font:800 16px/1.25 var(--body);color:#2b1a3f}.cupos .ct b{color:#ff4f9a}
+.cupos .cbar{display:flex;gap:8px;margin:10px 0 6px}.cupos .cbar i{flex:1;height:12px;border-radius:999px;background:#ffe1c4}
+.cupos .cbar i.ok{background:linear-gradient(135deg,#ff7a1a,#ff4f9a)}
+.cupos .cbar i.ult{animation:cupo 1.4s ease-in-out infinite}
+@keyframes cupo{50%{opacity:.35}}
+.cupos .cx{font-size:13px;opacity:.7}
+.espera{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.espera input{font:600 16px/1 var(--body);padding:14px 16px;border-radius:14px;border:2px solid #e6dcf2;width:100%}
+.espera .fmsg{font-size:14px}
+.cupos[hidden],.espera[hidden],.pbox [hidden]{display:none!important}
+.pill .cpill{color:#ff9ac8;font-weight:800}
+@media(prefers-reduced-motion:reduce){.cupos .cbar i.ult{animation:none}}
 .pbox .fine{font-size:13px;opacity:.6;margin-top:12px;text-align:center}
 .pbox .free{grid-column:1/-1;border-top:1px dashed rgba(0,0,0,.15);padding-top:18px;font-size:15px;opacity:.8;text-align:center}
 @media(max-width:760px){.pbox .in{grid-template-columns:1fr;padding:30px 22px 26px;gap:22px}.pbox .amt{font-size:46px}}
@@ -791,7 +804,9 @@ footer{position:relative;z-index:2}
         <h3>TOMY Plus</h3>
         <div class="amt"><span data-precio>$7.900</span><small>por mes</small></div>
         <p class="old">Por toda la familia, no por chico. <b>7 días gratis</b> para probar.</p>
+        <div class="cupos" id="cupos" hidden><div class="ct" id="cupT"></div><div class="cbar" id="cupD"></div><div class="cx" id="cupX">Abrimos TOMY Plus de a 5 familias por vez para acompañar bien a cada una. El contador es real.</div></div>
         <a class="btn btn-sun" id="buy" href="#plus">Probar 7 días gratis</a>
+        <form class="espera" id="espera" hidden><input name="nombre" placeholder="Tu nombre (opcional)" maxlength="60" autocomplete="given-name"><input name="mail" type="email" required placeholder="Tu mail" maxlength="120" autocomplete="email"><button class="btn btn-sun" id="espB" style="margin-top:4px">Anotarme en la lista de espera</button><p class="fmsg" id="espM"></p></form>
         <p class="fine">Pagás con Mercado Pago (tarjeta o dinero en cuenta). Lo cancelás cuando quieras.</p>
       </div>
       <ul>
@@ -867,7 +882,7 @@ footer{position:relative;z-index:2}
 </main>
 
 <footer><div class="w"><span>© 2026 TOMY KIDS · Hecho en Argentina</span><span>Versión de prueba. Lo que dice "próximamente" todavía no está disponible. <a href="../reglas/">Reglas de TOMY</a> · <a href="../privacidad/">Privacidad</a></span></div></footer>
-<div class="pill"><b>Versión de prueba</b> · <a href="#plus">TOMY Plus</a> · <a href="../privacidad/">Privacidad</a></div>
+<div class="pill"><b>Versión de prueba</b> · <a href="#plus">TOMY Plus</a><span class="cpill" id="cupP"></span> · <a href="../privacidad/">Privacidad</a></div>
 <a class="wa" href="https://m.me/61597269392945" target="_blank" rel="noopener" aria-label="Escribinos"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.4 2 2 6.1 2 11.3c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.3S17.6 2 12 2zm1 12.5-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg></a>
 
 <script>
@@ -881,6 +896,20 @@ function wa(){window.open(MSG,'_blank','noopener')}
 $$('[data-precio]').forEach(e=>e.textContent=PLUS_PRECIO);
 $('#share').addEventListener('click',e=>{e.preventDefault();window.open('https://wa.me/?text='+encodeURIComponent('Mirá esto: Tomy, un leoncito con IA que les explica la tarea a los chicos sin hacérsela. Se prueba gratis: https://tomykids.app/conoce'),'_blank','noopener')});
 $('#buy').addEventListener('click',e=>{e.preventDefault();if(PLUS_LINK){window.open(PLUS_LINK,'_blank','noopener')}else{wa('Hola, quiero TOMY Plus como familia fundadora ('+PLUS_PRECIO+' por mes, 7 días gratis). ¿Cómo sigo?')}});
+// Cupos de a 5: contador real (suscripciones activas o en prueba en Mercado Pago). Si no responde, se ve el botón normal.
+const PAGOS='https://tomy-pagos.elmandamas2012.workers.dev';
+(async()=>{try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);
+ const c=await (await fetch(PAGOS+'/cupos',{signal:ctl.signal})).json();if(!c||!c.tam)return;
+ const n=Math.min(c.tam,c.libres),usados=c.tam-n;
+ $('#cupD').innerHTML=Array.from({length:c.tam},(_,i)=>'<i class="'+(i<usados?'ok':'')+(n===1&&i===usados?' ult':'')+'"></i>').join('');
+ $('#cupos').hidden=false;
+ if(n>0){$('#cupT').innerHTML=(n===1?'¡Queda <b>1 solo cupo</b>':'Quedan <b>'+n+' de '+c.tam+' cupos</b>')+' en esta tanda';$('#cupP').textContent=' · '+(n===1?'¡queda 1 cupo!':'quedan '+n+' cupos')}
+ else{$('#cupT').innerHTML='<b>Tanda completa</b> ('+c.tam+' de '+c.tam+' familias)';$('#cupX').textContent='Anotate y te avisamos por mail apenas abramos los próximos 5 cupos. Tomy sigue gratis mientras tanto.';$('#buy').hidden=true;$('#espera').hidden=false;$('.pbox .fine').hidden=true;$('#cupP').textContent=' · tanda completa'}
+}catch(e){}})();
+$('#espera').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#espM'),b=$('#espB');b.disabled=true;m.className='fmsg';m.textContent='Anotando…';
+ try{const r=await (await fetch(PAGOS+'/espera',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mail:f.mail.value,nombre:f.nombre.value})})).json();
+  if(r.ok){f.reset();m.className='fmsg ok';m.textContent=r.ya?'Ya estabas anotado. Te avisamos apenas haya cupo.':'¡Listo! Estás en la lista. Te avisamos por mail apenas se abran los próximos cupos.'}else{m.className='fmsg err';m.textContent=r.error||'No pudimos anotarte. Probá de nuevo.'}}
+ catch(_){m.className='fmsg err';m.textContent='No pudimos anotarte. Probá de nuevo en un ratito.'}b.disabled=false});
 $$('[data-wa]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();wa()}));
 
 // header
