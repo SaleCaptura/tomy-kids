@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tomy · charla por voz</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff7a1a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Tomy"><meta name="application-name" content="Tomy"><meta name="format-detection" content="telephone=no">
+<title>Tomy, un leoncito con IA para chicos de 1 a 15</title>
+<meta name="description" content="Charla por voz, ayuda con la tarea, juega y crea dibujos y cuentos, con cuidado según la edad. Gratis, sin registrarse."><link rel="canonical" href="https://tomykids.app/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TOMY KIDS"><meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Tomy, un leoncito con IA para chicos de 1 a 15">
+<meta property="og:description" content="Charla por voz, ayuda con la tarea, juega y crea dibujos y cuentos, con cuidado según la edad. Gratis, sin registrarse.">
+<meta property="og:url" content="https://tomykids.app/">
+<meta property="og:image" content="https://tomykids.app/conoce/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Tomy, un leoncito con bufanda, sentado en el pasto">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tomy, un leoncito con IA para chicos de 1 a 15"><meta name="twitter:description" content="Charla por voz, ayuda con la tarea, juega y crea dibujos y cuentos, con cuidado según la edad. Gratis, sin registrarse."><meta name="twitter:image" content="https://tomykids.app/conoce/og.jpg">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff7a1a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Tomy"><meta name="application-name" content="Tomy"><meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--cr:#fff8ef;--ink:#2b1a0e;--or:#ff7a1a;--or2:#ffb23f;--sav:#3cc4ab;--mut:#8a6d55}
@@ -138,9 +146,7 @@ body.tabbed.inapp .top h1{font-size:20px}
    <label style="display:block;margin-top:10px">Tamaño de la letra:</label><select data-p="letra"><option value="0">Normal</option><option value="1">Grande</option><option value="2">Muy grande</option></select>
    <label><input type="checkbox" data-p="hc"> Más contraste</label>
    <p class="small">Se puede cambiar cuando quieras en Grandes › Cómo charlamos.</p></div></details>
-  <label for="key">Clave de Gemini (para que Tomy pueda pensar)</label>
-  <input id="key" type="password" autocomplete="off" placeholder="Pegá acá la clave de Google AI Studio">
-  <p class="small">La clave queda guardada sólo en esta computadora. Para la prueba usamos el plan gratis de Gemini: Google puede usar esas charlas para mejorar sus modelos, así que es para probar entre grandes.</p>
+  <input id="key" type="hidden">
   <button class="big" id="go">Empezar a charlar</button>
   <div class="installCard instOnly" hidden><img src="icon-192.png" alt=""><div><b>Instalá Tomy</b><span>Queda como una app, con su ícono, a pantalla completa.</span></div><button class="instBtn">Instalar</button></div>
   <p class="small" id="setupMsg"></p>
@@ -661,7 +667,6 @@ function openApp(){$('#setup').hidden=true;$('#app').hidden=false;$('#cfg').hidd
 $('#go').onclick=async()=>{const k=$('#key').value.trim();if(!k&&!PROXY){$('#setupMsg').textContent=L('Falta la clave de Gemini.','The Gemini key is missing.');return}KEY=k;ageN=+$('#age').value;
  try{localStorage.setItem('tomy-gkey',k);localStorage.setItem('tomy-ageN',ageN)}catch(e){}openApp();startAll()};
 $('#cfg').onclick=()=>{stopAll();$('#app').hidden=true;$('#setup').hidden=false;$('#tabs').hidden=true;document.body.classList.remove('inapp')};
-if(PROXY){$('#key').closest('.card').querySelectorAll('label[for=key],#key').forEach(e=>e.hidden=true);[...document.querySelectorAll('#setup .small')][0].hidden=true}
 paint();
 
 /* ---------- que se sienta como una app ---------- */
